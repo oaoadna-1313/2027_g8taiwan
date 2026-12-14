@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺灣文青打卡趣 —— 飛閱文學地景・看見臺灣之美</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#faf5ff',
+              100: '#f3e8ff',
+              200: '#e9d5ff',
+              500: '#a855f7',
+              600: '#9333ea',
+              700: '#7e22ce',
+              800: '#6b21a8',
+              900: '#581c87',
+            },
+            taiwan: {
+              sea: '#0284c7',
+              mountain: '#15803d',
+              gold: '#d97706',
+              river: '#0d9488',
+              sunset: '#ea580c'
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            calligraphy: ['"Ma Shan Zheng"', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti for celebrations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* SVG Map styling */
+    .county-polygon {
+      transition: all 0.25s ease-in-out;
+      cursor: pointer;
+    }
+    .county-polygon:hover {
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+      opacity: 0.92;
+    }
+    .county-active {
+      filter: drop-shadow(0 0 12px rgba(147, 51, 234, 0.85)) !important;
+      stroke-width: 3.5 !important;
+      stroke: #7e22ce !important;
+      animation: pulseCounty 2s infinite ease-in-out;
+    }
+    @keyframes pulseCounty {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(147, 51, 234, 0.7)); }
+      50% { filter: drop-shadow(0 0 16px rgba(147, 51, 234, 1)); }
+    }
+
+    /* Interactive Highlighter Styles (圖二特色：不同修辭用不同顏色標示) */
+    .hl-target {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    /* 關鍵景點：翠綠光 (Emerald) */
+    .hl-active-spot {
+      background: linear-gradient(120deg, #dcfce7 0%, #bbf7d0 100%) !important;
+      color: #065f46 !important;
+      font-weight: 700;
+      padding: 1.5px 5px !important;
+      border-radius: 4px;
+      border-bottom: 2.5px solid #10b981;
+      box-shadow: 0 1px 4px rgba(16, 185, 129, 0.25);
+    }
+
+    /* 映襯修辭：琥珀金黃 (Amber) */
+    .hl-active-contrast {
+      background: linear-gradient(120deg, #fef9c3 0%, #fef08a 100%) !important;
+      color: #854d0e !important;
+      font-weight: 700;
+      padding: 1.5px 5px !important;
+      border-radius: 4px;
+      border-bottom: 2.5px solid #f59e0b;
+      box-shadow: 0 1px 4px rgba(245, 158, 11, 0.25);
+    }
+
+    /* 譬喻修辭：天晴粉藍 (Sky Blue) */
+    .hl-active-metaphor {
+      background: linear-gradient(120deg, #e0f2fe 0%, #bae6fd 100%) !important;
+      color: #075985 !important;
+      font-weight: 700;
+      padding: 1.5px 5px !important;
+      border-radius: 4px;
+      border-bottom: 2.5px solid #0284c7;
+      box-shadow: 0 1px 4px rgba(2, 132, 199, 0.25);
+    }
+
+    /* 轉化修辭：薔薇粉紅 (Rose) */
+    .hl-active-person {
+      background: linear-gradient(120deg, #ffe4e6 0%, #fecdd3 100%) !important;
+      color: #9f1239 !important;
+      font-weight: 700;
+      padding: 1.5px 5px !important;
+      border-radius: 4px;
+      border-bottom: 2.5px solid #e11d48;
+      box-shadow: 0 1px 4px rgba(225, 29, 72, 0.25);
+    }
+
+    /* 通感／移覺修辭：紫羅蘭紫 (Violet) */
+    .hl-active-synesthesia {
+      background: linear-gradient(120deg, #f3e8ff 0%, #e9d5ff 100%) !important;
+      color: #581c87 !important;
+      font-weight: 700;
+      padding: 1.5px 5px !important;
+      border-radius: 4px;
+      border-bottom: 2.5px solid #9333ea;
+      box-shadow: 0 1px 4px rgba(147, 51, 234, 0.25);
+    }
+
+    /* 雙關／象徵修辭：翡翠水綠 (Teal) */
+    .hl-active-symbol {
+      background: linear-gradient(120deg, #ccfbf1 0%, #99f6e4 100%) !important;
+      color: #115e59 !important;
+      font-weight: 700;
+      padding: 1.5px 5px !important;
+      border-radius: 4px;
+      border-bottom: 2.5px solid #0d9488;
+      box-shadow: 0 1px 4px rgba(13, 148, 136, 0.25);
+    }
+
+    /* 對偶／類疊／疊字：典雅靛藍 (Indigo) */
+    .hl-active-reduplication {
+      background: linear-gradient(120deg, #e0e7ff 0%, #c7d2fe 100%) !important;
+      color: #3730a3 !important;
+      font-weight: 700;
+      padding: 1.5px 5px !important;
+      border-radius: 4px;
+      border-bottom: 2.5px solid #6366f1;
+      box-shadow: 0 1px 4px rgba(99, 102, 241, 0.25);
+    }
+
+    /* Interactive Chip Buttons */
+    .hl-btn-chip {
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hl-btn-chip:hover {
+      transform: translateY(-1px);
+    }
+    .hl-btn-chip.is-active {
+      box-shadow: 0 0 0 2px currentColor;
+      font-weight: 700;
+    }
+
+    /* Draggable pin */
+    .draggable-pin {
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .draggable-pin:active {
+      cursor: grabbing;
+      transform: scale(0.97);
+    }
+    .pin-selected {
+      ring: 4px;
+      box-shadow: 0 0 0 4px rgba(147, 51, 234, 0.5);
+      border-color: #9333ea !important;
+      background-color: #faf5ff !important;
+    }
+
+    /* Pulse animation */
+    .pin-pulse {
+      animation: pinPulse 2s infinite;
+    }
+    @keyframes pinPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-purple-200 selection:text-purple-900">
+
+<!-- ==================== STICKY HEADER (yuesilongmen-web-title-spec) ==================== -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Brand & Title (閱思龍門標準品牌標題) -->
+    <div class="flex items-center space-x-3">
+      <a href="#hero" class="flex items-center space-x-2 group">
+        <img src="assets/badge-yuesilongmen.png" alt="閱思龍門" class="w-10 h-10 object-contain rounded-full shadow-sm group-hover:rotate-12 transition-transform duration-300">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-serif font-bold text-lg sm:text-xl text-slate-900 tracking-wide">臺灣文青打卡趣</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 border border-purple-200">八下閱思龍門・看見臺灣</span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium hidden md:block">飛閱文學地景，漫遊寶島詩意景點</p>
+        </div>
+      </a>
+    </div>
+
+    <!-- Navigation Links (已移除數位學習單連結) -->
+    <nav class="hidden lg:flex items-center space-x-1 font-medium text-sm text-slate-600">
+      <a href="#theater" class="px-3 py-1.5 rounded-lg hover:text-purple-700 hover:bg-purple-50 transition-colors flex items-center gap-1.5">
+        <i data-lucide="video" class="w-4 h-4"></i>飛閱視界
+      </a>
+      <a href="#texts" class="px-3 py-1.5 rounded-lg hover:text-purple-700 hover:bg-purple-50 transition-colors flex items-center gap-1.5">
+        <i data-lucide="book-open" class="w-4 h-4"></i>文青解碼
+      </a>
+      <a href="#interactive-map" class="px-3 py-1.5 rounded-lg hover:text-purple-700 hover:bg-purple-50 transition-colors flex items-center gap-1.5">
+        <i data-lucide="map" class="w-4 h-4"></i>行政地圖
+      </a>
+      <a href="#pin-challenge" class="px-3 py-1.5 rounded-lg hover:text-purple-700 hover:bg-purple-50 transition-colors flex items-center gap-1.5 text-purple-700 font-semibold bg-purple-50/80">
+        <i data-lucide="map-pin" class="w-4 h-4"></i>打卡挑戰
+      </a>
+      <a href="#quiz-section" class="px-3 py-1.5 rounded-lg hover:text-purple-700 hover:bg-purple-50 transition-colors flex items-center gap-1.5">
+        <i data-lucide="help-circle" class="w-4 h-4"></i>素養測驗
+      </a>
+      <!-- 圖二重點：點選教師專區彈出視窗下載教用/學用學習單 -->
+      <button onclick="openTeacherModal()" class="ml-2 px-3.5 py-1.5 rounded-xl border border-purple-300 text-purple-700 hover:bg-purple-600 hover:text-white transition-all text-xs font-bold flex items-center gap-1.5 shadow-xs">
+        <i data-lucide="folder-down" class="w-4 h-4"></i>教師專區
+      </button>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 text-sm font-medium">
+    <a href="#theater" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md hover:bg-purple-50 hover:text-purple-700">📽️ 飛閱視界（影音欣賞）</a>
+    <a href="#texts" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md hover:bg-purple-50 hover:text-purple-700">📖 文青解碼（名家文本）</a>
+    <a href="#interactive-map" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md hover:bg-purple-50 hover:text-purple-700">🗺️ 行政地圖（臺灣探索）</a>
+    <a href="#pin-challenge" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md hover:bg-purple-50 hover:text-purple-700 font-semibold text-purple-700">📍 打卡挑戰（互動配對）</a>
+    <a href="#quiz-section" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md hover:bg-purple-50 hover:text-purple-700">💡 素養測驗（及時檢核）</a>
+    <button onclick="openTeacherModal(); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-md text-purple-800 bg-purple-50 font-semibold flex items-center gap-1">
+      <i data-lucide="folder-down" class="w-4 h-4"></i> 教師專區（學習單下載）
+    </button>
+  </div>
+</header>
+
+<!-- ==================== HERO SECTION (依據圖一修正：插入 banner-mission.png，移除主頁所有下載按鈕) ==================== -->
+<section id="hero" class="relative overflow-hidden bg-gradient-to-b from-purple-50/70 via-white to-slate-50 border-b border-slate-200 py-10 lg:py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-semibold tracking-wider">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 國中語文領域・跨領域地誌文學探究
+      </div>
+      
+      <!-- 圖一核心修正：縮小成 67% -->
+      <div class="flex justify-center pt-2 pb-1">
+        <img src="assets/banner-mission.png" alt="臺灣文青打卡趣" class="w-[67%] max-w-[385px] h-auto object-contain mx-auto drop-shadow-sm hover:scale-[1.02] transition-transform duration-300">
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
+        從東北角山城到濁水溪平原，由太魯閣斷崖奔向西子灣與菊島石滬。<br class="hidden sm:inline">
+        跟隨五位文學名家的足跡，在山海與文字之間，看見臺灣的壯闊與深情！
+      </p>
+
+      <!-- Mission Box (純淨探究任務框，主頁學習單下載按鈕已完全移除) -->
+      <div class="pt-2">
+        <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-purple-100 max-w-2xl mx-auto text-left space-y-2">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center justify-between">
+            <span class="flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4 text-purple-600"></i>
+              <span>【本單元三大探究任務】</span>
+            </span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">學習目標</span>
+          </h3>
+          <ol class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-decimal list-inside leading-relaxed">
+            <li><b>欣賞臺灣之美</b>：觀賞公共電視「飛閱文學地景」精選空拍影音。</li>
+            <li><b>解碼文本地景</b>：精讀名家筆觸，高亮關鍵字詞與地理特徵線索。</li>
+            <li><b>地圖打卡配對</b>：將五篇文學作品與臺灣行政區進行正確配對，完成地圖打卡任務。</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Quick Step Navigator (更新為 5 階段完整流程) -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-4 max-w-4xl mx-auto text-xs font-semibold">
+        <a href="#theater" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-purple-300 hover:bg-purple-50/50 shadow-sm transition-all flex flex-col items-center gap-1 group">
+          <span class="w-6 h-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-black group-hover:scale-110 transition-transform">1</span>
+          <span class="text-slate-700 group-hover:text-purple-700">飛閱視界</span>
+          <span class="text-[10px] text-slate-400 font-normal">5 部公視精選</span>
+        </a>
+        <a href="#texts" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-purple-300 hover:bg-purple-50/50 shadow-sm transition-all flex flex-col items-center gap-1 group">
+          <span class="w-6 h-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-black group-hover:scale-110 transition-transform">2</span>
+          <span class="text-slate-700 group-hover:text-purple-700">文青解碼</span>
+          <span class="text-[10px] text-slate-400 font-normal">修辭多色螢光筆</span>
+        </a>
+        <a href="#interactive-map" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-purple-300 hover:bg-purple-50/50 shadow-sm transition-all flex flex-col items-center gap-1 group">
+          <span class="w-6 h-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-black group-hover:scale-110 transition-transform">3</span>
+          <span class="text-slate-700 group-hover:text-purple-700">行政地圖</span>
+          <span class="text-[10px] text-slate-400 font-normal">全臺巡禮探索</span>
+        </a>
+        <a href="#pin-challenge" class="p-2.5 rounded-xl bg-purple-50 border border-purple-200 hover:bg-purple-100 shadow-sm transition-all flex flex-col items-center gap-1 group">
+          <span class="w-6 h-6 rounded-full bg-purple-600 text-white flex items-center justify-center text-xs font-black group-hover:scale-110 transition-transform">4</span>
+          <span class="text-purple-900 font-bold">打卡挑戰</span>
+          <span class="text-[10px] text-purple-600 font-medium">拖曳插旗配對</span>
+        </a>
+        <a href="#quiz-section" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-purple-300 hover:bg-purple-50/50 shadow-sm transition-all flex flex-col items-center gap-1 group col-span-2 sm:col-span-1">
+          <span class="w-6 h-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-black group-hover:scale-110 transition-transform">5</span>
+          <span class="text-slate-700 group-hover:text-purple-700">素養測驗</span>
+          <span class="text-[10px] text-slate-400 font-normal">形成性檢核評量</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 1: 【飛閱視界】影音沉浸・看見臺灣之美 ==================== -->
+<section id="theater" class="py-14 bg-white border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-purple-700 text-xs font-bold tracking-wider uppercase mb-1">
+          <i data-lucide="video" class="w-4 h-4"></i> Step 1 ｜ 視聽素養・影音沉浸
+        </div>
+        <h2 class="font-serif font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+          飛閱文學地景・看見臺灣之美
+        </h2>
+        <p class="text-slate-500 text-sm mt-1">欣賞公共電視高空航拍臺灣壯麗地景，感受作家筆下的大山大海與土地心跳。</p>
+      </div>
+
+      <!-- Playback Mode Switcher -->
+      <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl text-xs font-semibold self-start md:self-auto">
+        <span class="text-slate-500 pl-2">播放源：</span>
+        <button id="btn-mode-local" onclick="switchVideoMode('local')" class="px-3 py-1.5 rounded-lg bg-white text-purple-800 shadow-sm transition-all font-bold">
+          ▶ 本地高畫質 MP4
+        </button>
+        <button id="btn-mode-youtube" onclick="switchVideoMode('youtube')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all font-semibold">
+          🌐 YouTube 串流
+        </button>
+      </div>
+    </div>
+
+    <!-- Video Selection Tabs -->
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">
+      <button onclick="selectSpotVideo('hualien')" id="tab-spot-hualien" class="spot-tab p-3 rounded-xl border-2 border-purple-600 bg-purple-50 text-left transition-all flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-1.5 py-0.5 rounded bg-purple-200 text-purple-900 text-[10px] font-black mb-1">文本甲</span>
+          <h4 class="font-bold text-sm text-slate-900 font-serif">我的太魯閣</h4>
+          <p class="text-xs text-purple-700 font-medium">陳列 ｜ 花蓮</p>
+        </div>
+        <span class="text-[10px] text-slate-400 mt-2 flex items-center gap-1"><i data-lucide="mountain" class="w-3 h-3"></i> 峽谷斷崖</span>
+      </button>
+
+      <button onclick="selectSpotVideo('yunlin')" id="tab-spot-yunlin" class="spot-tab p-3 rounded-xl border border-slate-200 bg-white hover:border-purple-300 text-left transition-all flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold mb-1">文本乙</span>
+          <h4 class="font-bold text-sm text-slate-900 font-serif">漫漫洪荒</h4>
+          <p class="text-xs text-slate-600 font-medium">鍾文音 ｜ 雲林</p>
+        </div>
+        <span class="text-[10px] text-slate-400 mt-2 flex items-center gap-1"><i data-lucide="train" class="w-3 h-3"></i> 西螺大橋濁水溪</span>
+      </button>
+
+      <button onclick="selectSpotVideo('newtaipei')" id="tab-spot-newtaipei" class="spot-tab p-3 rounded-xl border border-slate-200 bg-white hover:border-purple-300 text-left transition-all flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold mb-1">文本丙</span>
+          <h4 class="font-bold text-sm text-slate-900 font-serif">少年九份</h4>
+          <p class="text-xs text-slate-600 font-medium">蔣勳 ｜ 新北</p>
+        </div>
+        <span class="text-[10px] text-slate-400 mt-2 flex items-center gap-1"><i data-lucide="gem" class="w-3 h-3"></i> 東北角金礦山城</span>
+      </button>
+
+      <button onclick="selectSpotVideo('kaohsiung')" id="tab-spot-kaohsiung" class="spot-tab p-3 rounded-xl border border-slate-200 bg-white hover:border-purple-300 text-left transition-all flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold mb-1">文本丁</span>
+          <h4 class="font-bold text-sm text-slate-900 font-serif">西子灣在等你</h4>
+          <p class="text-xs text-slate-600 font-medium">余光中 ｜ 高雄</p>
+        </div>
+        <span class="text-[10px] text-slate-400 mt-2 flex items-center gap-1"><i data-lucide="anchor" class="w-3 h-3"></i> 壽山長堤巨舶</span>
+      </button>
+
+      <button onclick="selectSpotVideo('penghu')" id="tab-spot-penghu" class="spot-tab p-3 rounded-xl border border-slate-200 bg-white hover:border-purple-300 text-left transition-all flex flex-col justify-between col-span-2 sm:col-span-1">
+        <div>
+          <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold mb-1">文本戊</span>
+          <h4 class="font-bold text-sm text-slate-900 font-serif">菊島，七月</h4>
+          <p class="text-xs text-slate-600 font-medium">賴文誠 ｜ 澎湖</p>
+        </div>
+        <span class="text-[10px] text-slate-400 mt-2 flex items-center gap-1"><i data-lucide="waves" class="w-3 h-3"></i> 七美雙心石滬</span>
+      </button>
+    </div>
+
+    <!-- Main Video Player & Info Box -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 bg-black rounded-2xl overflow-hidden shadow-xl aspect-video relative flex items-center justify-center">
+        <!-- Local MP4 Player -->
+        <video id="main-video-player" controls class="w-full h-full object-contain" preload="metadata">
+          <source id="video-source-primary" src="videos/飛閱文學地景 Ep 28 - 我的太魯閣.mp4" type="video/mp4">
+          <source id="video-source-secondary" src="../飛閱文學地景 Ep 28 - 我的太魯閣.mp4" type="video/mp4">
+          您的瀏覽器不支援 HTML5 影片播放。
+        </video>
+
+        <!-- YouTube Embed Iframe -->
+        <iframe id="main-youtube-iframe" class="w-full h-full hidden" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+
+      <!-- Spotlight Meta Card -->
+      <div class="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <span id="current-badge-code" class="px-2.5 py-1 rounded-full text-xs font-black bg-purple-100 text-purple-800">
+            文本 (甲)
+          </span>
+          <span id="current-spot-region" class="text-xs font-bold text-slate-500 flex items-center gap-1">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-purple-600"></i> 花蓮縣 ｜ 太魯閣國家公園
+          </span>
+        </div>
+
+        <div>
+          <h3 id="current-video-title" class="font-serif font-black text-xl text-slate-900 leading-snug">
+            我的太魯閣
+          </h3>
+          <p id="current-video-author" class="text-sm font-semibold text-purple-700 mt-0.5">
+            作者：陳列
+          </p>
+        </div>
+
+        <div class="p-3.5 bg-white rounded-xl border border-slate-200/80 shadow-sm text-xs leading-relaxed text-slate-700 space-y-2">
+          <div class="font-bold text-slate-900 flex items-center gap-1.5 text-xs">
+            <i data-lucide="eye" class="w-4 h-4 text-purple-600"></i> 空拍看點與文學意象：
+          </div>
+          <p id="current-video-desc">
+            俯瞰大理石岩層被立霧溪億萬年激越沖刷之壯觀峽谷。群山挺拔硬毅，裸露的灰藍色斷崖浮升於溫暖陽光與煙霧之間，在完全悄無聲息中蘊含暗潮洶湧的大自然生命奧義。
+          </p>
+        </div>
+
+        <!-- Literature Golden Quote -->
+        <div class="p-3.5 bg-purple-50/80 border-l-4 border-purple-600 rounded-r-xl text-xs space-y-1">
+          <span class="font-bold text-purple-900 block text-[11px]">【名句摘錄】</span>
+          <blockquote id="current-golden-quote" class="italic text-purple-800 font-serif">
+            「太魯閣那種有骨有神地揉合了磅礡與靈秀、高廣與幽奇的氣質與境界，一直深深地令我著迷。」
+          </blockquote>
+        </div>
+
+        <!-- Jump to Text button -->
+        <a id="btn-jump-to-text" href="#text-card-hualien" class="w-full py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all">
+          <i data-lucide="arrow-down-circle" class="w-4 h-4"></i> 跳轉細讀此文本與特訓
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 2: 【文青解碼】文本細讀・意象特訓 (含圖三點擊揭曉對照表) ==================== -->
+<section id="texts" class="py-14 bg-slate-50 border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-purple-700 text-xs font-bold tracking-wider uppercase mb-1">
+          <i data-lucide="book-open" class="w-4 h-4"></i> Step 2 ｜ 文本精讀・線索解密
+        </div>
+        <h2 class="font-serif font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+          文青解碼・名家地誌文本特訓
+        </h2>
+        <p class="text-slate-500 text-sm mt-1">
+          點選右側解說的<b>關鍵景點</b>與<b>修辭標籤</b>，即可在左側文本中以專屬顏色螢光筆精準對照標示！
+        </p>
+      </div>
+
+      <!-- Quick Legend & Instructions -->
+      <div class="flex flex-wrap items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 shadow-sm text-xs">
+        <span class="text-slate-500 font-bold flex items-center gap-1"><i data-lucide="palette" class="w-3.5 h-3.5 text-purple-600"></i> 色彩圖例：</span>
+        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold border-b border-emerald-500">關鍵景點</span>
+        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold border-b border-amber-500">映襯</span>
+        <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold border-b border-sky-500">譬喻</span>
+        <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold border-b border-rose-500">轉化</span>
+        <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold border-b border-purple-500">通感/象徵</span>
+      </div>
+    </div>
+
+    <!-- 5 Literature Cards Accordion / Grid -->
+    <div class="space-y-8">
+
+      <!-- Text Card 甲: 陳列《我的太魯閣》 -->
+      <div id="text-card-hualien" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 hover:border-purple-300 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-serif font-black flex items-center justify-center text-sm shadow-sm shrink-0">甲</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-serif font-black text-lg sm:text-xl text-slate-900">
+                  《我的太魯閣》（節錄）
+                </h3>
+                <button onclick="playTextVideo('hualien')" title="回上方播放《我的太魯閣》空拍影音" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-50 hover:bg-purple-600 text-purple-700 hover:text-white border border-purple-200 hover:border-purple-600 transition-all text-xs font-bold shadow-2xs group cursor-pointer">
+                  <i data-lucide="play-circle" class="w-3.5 h-3.5 text-purple-600 group-hover:text-white transition-colors"></i>
+                  <span class="text-[11px]">影音播放</span>
+                </button>
+              </div>
+              <p class="text-xs text-purple-700 font-semibold">陳列 ｜ 散文名篇 ｜ 對應景點：花蓮太魯閣</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleAllCardHighlights('hualien')" id="btn-all-hualien" class="px-3 py-1 rounded-lg border border-purple-200 hover:bg-purple-50 text-xs font-bold text-purple-700 flex items-center gap-1 transition-colors">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 一鍵全部標示
+            </button>
+            <button onclick="readAloud('text-content-甲')" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-medium text-slate-700 flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-purple-600"></i> 語音朗讀
+            </button>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+              目標行政區：花蓮縣
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8">
+            <div id="text-content-甲" class="font-serif text-slate-700 text-sm sm:text-base leading-loose space-y-4">
+              <p>
+                我對山水世界的概念和情懷，到目前為止，大抵都是由<span class="hl-target" data-card="hualien" data-group="spot-taroko">太魯閣</span>一帶那片豐富的天地塑造出來的。<span class="hl-target" data-card="hualien" data-group="spot-taroko">太魯閣</span>那種有骨有神地揉合了磅礡與靈秀、高廣與幽奇的氣質與境界，一直深深地令我著迷。
+              </p>
+              <p>
+                那<span class="hl-target" data-card="hualien" data-group="spot-river">激越的水，那清澄的水</span>，等我五年後再來時，似乎沒什麼改變，青山也是。但我騷動的青春卻好像已隨著當年的流水匯入大海了。
+              </p>
+              <p>
+                雲緩緩走過。正午的時候，也許會有陽光照在某幾個段落的溪水上，而在氣候易變的晨昏，或者也不一定要是氣候易變的晨昏，在不遠的某個山彎水折處，我可能還會看到煙霧在溫暖的光線裡映著<span class="hl-target" data-card="hualien" data-group="spot-cliff">裸露的灰藍色的斷崖浮升</span>，有時激烈地無聲噴騰，有時則<span class="hl-target" data-card="hualien" data-group="rhet-metaphor">如薄薄的棉絮飄忽飛舞</span>。
+              </p>
+              <p>
+                時而抬起頭來，看到的依然是山，挺拔硬毅，繞密厚實，一層疊著一層。而雲，各種風貌的雲，就在大山間遠遠近近地生息幻化，在陽光下，在陰雨中，或者有時還帶著大塊的影子悠緩地移過。我總覺得，那些山，在光影煙雲的烘托下，每一個分秒都呈現出絕佳的姿色，豐繁多變卻又極其單純的美的姿色，而那種美是既<span class="hl-target" data-card="hualien" data-group="rhet-contrast">完全悄無聲息卻又暗潮洶湧</span>的，是一種雄渾無限的氣勢，靜的奧義，大自然生命深沉壯闊的訊息。
+              </p>
+              <p>
+                除了永遠的水聲，<span class="hl-target" data-card="hualien" data-group="rhet-person">群山仍然永遠不語</span>。我站了起來，迎著那逐漸露出山頭的溫暖春陽往回走。我的太魯閣又在<span class="hl-target" data-card="hualien" data-group="rhet-person">開始它億萬個歲月中的另一個新鮮的日子</span>了。
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Interactive Sidebar (圖二規格：點選螢光筆對應標示) -->
+          <div class="lg:col-span-4 bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200/80 text-xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5 text-xs">
+                <i data-lucide="highlighter" class="w-4 h-4 text-purple-600"></i> 地理與寫作特訓解碼
+              </h4>
+              <span class="text-[10px] text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full font-bold">點選標籤高亮</span>
+            </div>
+
+            <!-- Key Landmarks Section -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1">
+                  🔍 <b>關鍵景點：</b>
+                </span>
+                <span class="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">翠綠光</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="toggleHighlight('hualien', 'spot-taroko', 'hl-active-spot')" id="chip-hualien-spot-taroko" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 太魯閣
+                </button>
+                <button onclick="toggleHighlight('hualien', 'spot-river', 'hl-active-spot')" id="chip-hualien-spot-river" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 立霧溪 (激越清澄水)
+                </button>
+                <button onclick="toggleHighlight('hualien', 'spot-cliff', 'hl-active-spot')" id="chip-hualien-spot-cliff" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 灰藍色斷崖 (花蓮縣)
+                </button>
+              </div>
+            </div>
+
+            <!-- Author Bio -->
+            <div class="space-y-1 pt-1">
+              <span class="font-bold text-slate-800 block">🌿 <b>作家簡介：</b></span>
+              <p class="text-slate-600 leading-relaxed text-[11px]">
+                陳列（本名陳瑞麟），臺灣當代自然寫作先鋒，曾任太魯閣國家公園首位駐山作家，文筆凝鍊厚實，著有《地上歲月》、《山中書》。
+              </p>
+            </div>
+
+            <!-- Rhetorical Features Section -->
+            <div class="space-y-2 pt-1 border-t border-slate-200/80">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1">
+                  ✨ <b>修辭特色：</b>
+                </span>
+                <span class="text-[10px] text-amber-700 font-semibold bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">不同修辭不同色</span>
+              </div>
+              <div class="space-y-1.5">
+                <button onclick="toggleHighlight('hualien', 'rhet-contrast', 'hl-active-contrast')" id="chip-hualien-rhet-contrast" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-amber-50/90 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                    <span><b>映襯：</b>悄無聲息 vs 暗潮洶湧</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-amber-600"></i>
+                </button>
+                <button onclick="toggleHighlight('hualien', 'rhet-metaphor', 'hl-active-metaphor')" id="chip-hualien-rhet-metaphor" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-sky-50/90 hover:bg-sky-100 text-sky-900 border border-sky-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>
+                    <span><b>譬喻：</b>如薄薄的棉絮飄忽飛舞</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-sky-600"></i>
+                </button>
+                <button onclick="toggleHighlight('hualien', 'rhet-person', 'hl-active-person')" id="chip-hualien-rhet-person" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-rose-50/90 hover:bg-rose-100 text-rose-900 border border-rose-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+                    <span><b>轉化：</b>群山永遠不語、新鮮日子</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-rose-600"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text Card 乙: 鍾文音《漫漫洪荒》 -->
+      <div id="text-card-yunlin" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 hover:border-purple-300 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-serif font-black flex items-center justify-center text-sm shadow-sm shrink-0">乙</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-serif font-black text-lg sm:text-xl text-slate-900">
+                  《漫漫洪荒》（節錄）
+                </h3>
+                <button onclick="playTextVideo('yunlin')" title="回上方播放《漫漫洪荒》空拍影音" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-50 hover:bg-purple-600 text-purple-700 hover:text-white border border-purple-200 hover:border-purple-600 transition-all text-xs font-bold shadow-2xs group cursor-pointer">
+                  <i data-lucide="play-circle" class="w-3.5 h-3.5 text-purple-600 group-hover:text-white transition-colors"></i>
+                  <span class="text-[11px]">影音播放</span>
+                </button>
+              </div>
+              <p class="text-xs text-purple-700 font-semibold">鍾文音 ｜ 散文名篇 ｜ 對應景點：雲林西螺大橋、濁水溪</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleAllCardHighlights('yunlin')" id="btn-all-yunlin" class="px-3 py-1 rounded-lg border border-purple-200 hover:bg-purple-50 text-xs font-bold text-purple-700 flex items-center gap-1 transition-colors">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 一鍵全部標示
+            </button>
+            <button onclick="readAloud('text-content-乙')" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-medium text-slate-700 flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-purple-600"></i> 語音朗讀
+            </button>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+              目標行政區：雲林縣
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8">
+            <div id="text-content-乙" class="font-serif text-slate-700 text-sm sm:text-base leading-loose space-y-4">
+              <p>
+                <span class="hl-target" data-card="yunlin" data-group="spot-yunlin">雲林</span>，雲端之地，雲霧森林，<span class="hl-target" data-card="yunlin" data-group="rhet-metaphor">密密之林如浮雲般</span>地總伴著海風淡入莊稼人的感官。
+              </p>
+              <p>
+                進入彰雲兩縣，不管時日遷移，我總是會盯著日落裡透著<span class="hl-target" data-card="yunlin" data-group="spot-bridge">紅腥色鐵欄杆的西螺大橋</span>。
+              </p>
+              <p>
+                <span class="hl-target" data-card="yunlin" data-group="spot-train">小火車奔馳在甘蔗田園間</span>，黃昏時，一個孤絕之景，昭昭然著。留下來的鐵道，就成了往後<span class="hl-target" data-card="yunlin" data-group="spot-yunlin">雲林</span>人成長的一部分。
+              </p>
+              <p>
+                <span class="hl-target" data-card="yunlin" data-group="spot-river">濁水溪</span>，這條溪在我的記憶海裡<span class="hl-target" data-card="yunlin" data-group="rhet-contrast">可一點也不濁；相反的，它以一種接近澄澈的畫面</span>在我的腦海裡浮映閃爍，<span class="hl-target" data-card="yunlin" data-group="rhet-synesthesia">像是會飄出強烈氣味的某種燃料。像鄉愁般的莽莽氣味</span>。
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Interactive Sidebar -->
+          <div class="lg:col-span-4 bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200/80 text-xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5 text-xs">
+                <i data-lucide="highlighter" class="w-4 h-4 text-purple-600"></i> 地理與寫作特訓解碼
+              </h4>
+              <span class="text-[10px] text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full font-bold">點選標籤高亮</span>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1">
+                  🔍 <b>關鍵景點：</b>
+                </span>
+                <span class="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">翠綠光</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="toggleHighlight('yunlin', 'spot-yunlin', 'hl-active-spot')" id="chip-yunlin-spot-yunlin" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 雲林
+                </button>
+                <button onclick="toggleHighlight('yunlin', 'spot-bridge', 'hl-active-spot')" id="chip-yunlin-spot-bridge" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 西螺大橋 (紅鐵欄)
+                </button>
+                <button onclick="toggleHighlight('yunlin', 'spot-river', 'hl-active-spot')" id="chip-yunlin-spot-river" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 濁水溪
+                </button>
+                <button onclick="toggleHighlight('yunlin', 'spot-train', 'hl-active-spot')" id="chip-yunlin-spot-train" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 甘蔗田園五分車
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1 pt-1">
+              <span class="font-bold text-slate-800 block">🌿 <b>作家簡介：</b></span>
+              <p class="text-slate-600 leading-relaxed text-[11px]">
+                鍾文音，生於雲林二崙，當代著名小說家與散文家。曾獲吳三連文學獎、時報文學獎，擅以濃烈深情的筆觸描寫臺灣中南部故鄉地景與家族記憶。
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-slate-200/80">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1">
+                  ✨ <b>修辭特色：</b>
+                </span>
+                <span class="text-[10px] text-purple-700 font-semibold bg-purple-50 px-1.5 py-0.5 rounded border border-purple-200">不同修辭不同色</span>
+              </div>
+              <div class="space-y-1.5">
+                <button onclick="toggleHighlight('yunlin', 'rhet-metaphor', 'hl-active-metaphor')" id="chip-yunlin-rhet-metaphor" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-sky-50/90 hover:bg-sky-100 text-sky-900 border border-sky-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>
+                    <span><b>譬喻：</b>密密之林如浮雲般</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-sky-600"></i>
+                </button>
+                <button onclick="toggleHighlight('yunlin', 'rhet-synesthesia', 'hl-active-synesthesia')" id="chip-yunlin-rhet-synesthesia" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-purple-50/90 hover:bg-purple-100 text-purple-900 border border-purple-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-purple-500 shrink-0"></span>
+                    <span><b>通感(移覺)：</b>視覺化為燃料與鄉愁氣味</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-purple-600"></i>
+                </button>
+                <button onclick="toggleHighlight('yunlin', 'rhet-contrast', 'hl-active-contrast')" id="chip-yunlin-rhet-contrast" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-amber-50/90 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                    <span><b>映襯：</b>一點也不濁 vs 接近澄澈</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-amber-600"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text Card 丙: 蔣勳《少年九份》 -->
+      <div id="text-card-newtaipei" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 hover:border-purple-300 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-serif font-black flex items-center justify-center text-sm shadow-sm shrink-0">丙</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-serif font-black text-lg sm:text-xl text-slate-900">
+                  《少年九份》（節錄）
+                </h3>
+                <button onclick="playTextVideo('newtaipei')" title="回上方播放《少年九份》空拍影音" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-50 hover:bg-purple-600 text-purple-700 hover:text-white border border-purple-200 hover:border-purple-600 transition-all text-xs font-bold shadow-2xs group cursor-pointer">
+                  <i data-lucide="play-circle" class="w-3.5 h-3.5 text-purple-600 group-hover:text-white transition-colors"></i>
+                  <span class="text-[11px]">影音播放</span>
+                </button>
+              </div>
+              <p class="text-xs text-purple-700 font-semibold">蔣勳 ｜ 散文名篇 ｜ 對應景點：新北市瑞芳區九份山城</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleAllCardHighlights('newtaipei')" id="btn-all-newtaipei" class="px-3 py-1 rounded-lg border border-purple-200 hover:bg-purple-50 text-xs font-bold text-purple-700 flex items-center gap-1 transition-colors">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 一鍵全部標示
+            </button>
+            <button onclick="readAloud('text-content-丙')" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-medium text-slate-700 flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-purple-600"></i> 語音朗讀
+            </button>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+              目標行政區：新北市
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8">
+            <div id="text-content-丙" class="font-serif text-slate-700 text-sm sm:text-base leading-loose space-y-4">
+              <p>
+                <span class="hl-target" data-card="newtaipei" data-group="spot-stairs">石塊砌磊起來的階梯，構成窄長陡斜的巷道</span>，<span class="hl-target" data-card="newtaipei" data-group="rhet-reduplication">紆曲盤旋</span>在山坡上。
+              </p>
+              <p>
+                <span class="hl-target" data-card="newtaipei" data-group="spot-house">一幢一幢石頭建的房屋也迂迴次第依山路修建</span>，形成<span class="hl-target" data-card="newtaipei" data-group="spot-city">島嶼東北角上一個景觀獨特的山城</span>。
+              </p>
+              <p>
+                在世紀初，由殖民者發現的<span class="hl-target" data-card="newtaipei" data-group="spot-gold">金礦</span>，一度使山城變得繁榮起來。
+              </p>
+              <p>
+                或許你相信，所有山脈間隱藏的黃金，都已隨大雨沖刷，流入大海，在黃昏時分，山城的每一個向西的斜坡上，都可見<span class="hl-target" data-card="newtaipei" data-group="rhet-symbol">沉靜如黃金一般的大海</span>，使原來匆忙走在山坡階梯上的行人，都一一停下來看望與讚嘆。
+              </p>
+              <p>
+                也許是在將近一百年的荒廢中，繁華有機會沉澱成一種<span class="hl-target" data-card="newtaipei" data-group="rhet-symbol">真正的富裕罷</span>。
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Interactive Sidebar -->
+          <div class="lg:col-span-4 bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200/80 text-xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5 text-xs">
+                <i data-lucide="highlighter" class="w-4 h-4 text-purple-600"></i> 地理與寫作特訓解碼
+              </h4>
+              <span class="text-[10px] text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full font-bold">點選標籤高亮</span>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1">
+                  🔍 <b>關鍵景點：</b>
+                </span>
+                <span class="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">翠綠光</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="toggleHighlight('newtaipei', 'spot-city', 'hl-active-spot')" id="chip-newtaipei-spot-city" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 東北角山城
+                </button>
+                <button onclick="toggleHighlight('newtaipei', 'spot-stairs', 'hl-active-spot')" id="chip-newtaipei-spot-stairs" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 窄長陡斜石階(九份)
+                </button>
+                <button onclick="toggleHighlight('newtaipei', 'spot-house', 'hl-active-spot')" id="chip-newtaipei-spot-house" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 石頭房屋
+                </button>
+                <button onclick="toggleHighlight('newtaipei', 'spot-gold', 'hl-active-spot')" id="chip-newtaipei-spot-gold" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 殖民金礦
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1 pt-1">
+              <span class="font-bold text-slate-800 block">🌿 <b>作家簡介：</b></span>
+              <p class="text-slate-600 leading-relaxed text-[11px]">
+                蔣勳，當代著名美學家、畫家與作家。以溫柔敏銳的筆觸推廣生活美學，引導讀者在自然地景與歷史記憶中尋回心靈的寧靜富裕。
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-slate-200/80">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1">
+                  ✨ <b>修辭特色：</b>
+                </span>
+                <span class="text-[10px] text-teal-700 font-semibold bg-teal-50 px-1.5 py-0.5 rounded border border-teal-200">不同修辭不同色</span>
+              </div>
+              <div class="space-y-1.5">
+                <button onclick="toggleHighlight('newtaipei', 'rhet-symbol', 'hl-active-symbol')" id="chip-newtaipei-rhet-symbol" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-teal-50/90 hover:bg-teal-100 text-teal-900 border border-teal-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-teal-500 shrink-0"></span>
+                    <span><b>雙關/象徵：</b>黃金大海、真正富裕</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-teal-600"></i>
+                </button>
+                <button onclick="toggleHighlight('newtaipei', 'rhet-reduplication', 'hl-active-reduplication')" id="chip-newtaipei-rhet-reduplication" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-indigo-50/90 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0"></span>
+                    <span><b>類疊/摹狀：</b>紆曲盤旋、迂迴次第</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-indigo-600"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text Card 丁: 余光中《西子灣在等你》 -->
+      <div id="text-card-kaohsiung" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 hover:border-purple-300 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-serif font-black flex items-center justify-center text-sm shadow-sm shrink-0">丁</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-serif font-black text-lg sm:text-xl text-slate-900">
+                  《西子灣在等你》
+                </h3>
+                <button onclick="playTextVideo('kaohsiung')" title="回上方播放《西子灣在等你》空拍影音" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-50 hover:bg-purple-600 text-purple-700 hover:text-white border border-purple-200 hover:border-purple-600 transition-all text-xs font-bold shadow-2xs group cursor-pointer">
+                  <i data-lucide="play-circle" class="w-3.5 h-3.5 text-purple-600 group-hover:text-white transition-colors"></i>
+                  <span class="text-[11px]">影音播放</span>
+                </button>
+              </div>
+              <p class="text-xs text-purple-700 font-semibold">余光中 ｜ 現代詩名作 ｜ 對應景點：高雄市西子灣、壽山、高雄港</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleAllCardHighlights('kaohsiung')" id="btn-all-kaohsiung" class="px-3 py-1 rounded-lg border border-purple-200 hover:bg-purple-50 text-xs font-bold text-purple-700 flex items-center gap-1 transition-colors">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 一鍵全部標示
+            </button>
+            <button onclick="readAloud('text-content-丁')" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-medium text-slate-700 flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-purple-600"></i> 語音朗讀
+            </button>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+              目標行政區：高雄市
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8">
+            <div id="text-content-丁" class="font-serif text-slate-700 text-sm sm:text-base leading-loose space-y-2">
+              <p><span class="hl-target" data-card="kaohsiung" data-group="spot-strait">海峽浩蕩是前景</span></p>
+              <p><span class="hl-target" data-card="kaohsiung" data-group="spot-mountain">壽山巍峨是後台</span></p>
+              <p><span class="hl-target" data-card="kaohsiung" data-group="rhet-metaphor">日月與眾星是大壁畫</span></p>
+              <p><span class="hl-target" data-card="kaohsiung" data-group="rhet-person">更有長堤舉起了燈塔</span></p>
+              <p><span class="hl-target" data-card="kaohsiung" data-group="spot-port">把七海的巨舶都迎來</span></p>
+              <p><span class="hl-target" data-card="kaohsiung" data-group="rhet-metaphor">這壯闊的舞台正等待</span></p>
+              <p>一位主角來演出</p>
+              <p><span class="hl-target" data-card="kaohsiung" data-group="rhet-person">天風與海潮都在呼喚</span></p>
+              <p>美麗的預言正在等待</p>
+              <p>來吧！</p>
+              <p><span class="hl-target" data-card="kaohsiung" data-group="spot-bay">西子灣等你到來</span></p>
+            </div>
+          </div>
+
+          <!-- Right Interactive Sidebar -->
+          <div class="lg:col-span-4 bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200/80 text-xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5 text-xs">
+                <i data-lucide="highlighter" class="w-4 h-4 text-purple-600"></i> 地理與寫作特訓解碼
+              </h4>
+              <span class="text-[10px] text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full font-bold">點選標籤高亮</span>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1">
+                  🔍 <b>關鍵景點：</b>
+                </span>
+                <span class="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">翠綠光</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="toggleHighlight('kaohsiung', 'spot-bay', 'hl-active-spot')" id="chip-kaohsiung-spot-bay" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 西子灣
+                </button>
+                <button onclick="toggleHighlight('kaohsiung', 'spot-mountain', 'hl-active-spot')" id="chip-kaohsiung-spot-mountain" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 壽山 (後台)
+                </button>
+                <button onclick="toggleHighlight('kaohsiung', 'spot-strait', 'hl-active-spot')" id="chip-kaohsiung-spot-strait" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 臺灣海峽 (前景)
+                </button>
+                <button onclick="toggleHighlight('kaohsiung', 'spot-port', 'hl-active-spot')" id="chip-kaohsiung-spot-port" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 高雄港長堤巨舶
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1 pt-1">
+              <span class="font-bold text-slate-800 block">🌿 <b>作家簡介：</b></span>
+              <p class="text-slate-600 leading-relaxed text-[11px]">
+                余光中（1928-2017），現代詩巨擘、散文大家。曾長年任教國立中山大學，居於西子灣畔，為高雄寫下極具海洋氣魄與人文深度的山海篇章。
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-slate-200/80">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1">
+                  ✨ <b>修辭特色：</b>
+                </span>
+                <span class="text-[10px] text-sky-700 font-semibold bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200">不同修辭不同色</span>
+              </div>
+              <div class="space-y-1.5">
+                <button onclick="toggleHighlight('kaohsiung', 'rhet-metaphor', 'hl-active-metaphor')" id="chip-kaohsiung-rhet-metaphor" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-sky-50/90 hover:bg-sky-100 text-sky-900 border border-sky-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>
+                    <span><b>譬喻(劇場隱喻)：</b>前景海峽/後台壽山/壯闊舞台</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-sky-600"></i>
+                </button>
+                <button onclick="toggleHighlight('kaohsiung', 'rhet-person', 'hl-active-person')" id="chip-kaohsiung-rhet-person" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-rose-50/90 hover:bg-rose-100 text-rose-900 border border-rose-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+                    <span><b>轉化(擬人)：</b>長堤舉燈塔、海潮呼喚</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-rose-600"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text Card 戊: 賴文誠《菊島，七月》 -->
+      <div id="text-card-penghu" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 hover:border-purple-300 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-serif font-black flex items-center justify-center text-sm shadow-sm shrink-0">戊</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-serif font-black text-lg sm:text-xl text-slate-900">
+                  《菊島，七月》（節錄）
+                </h3>
+                <button onclick="playTextVideo('penghu')" title="回上方播放《菊島，七月》空拍影音" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-50 hover:bg-purple-600 text-purple-700 hover:text-white border border-purple-200 hover:border-purple-600 transition-all text-xs font-bold shadow-2xs group cursor-pointer">
+                  <i data-lucide="play-circle" class="w-3.5 h-3.5 text-purple-600 group-hover:text-white transition-colors"></i>
+                  <span class="text-[11px]">影音播放</span>
+                </button>
+              </div>
+              <p class="text-xs text-purple-700 font-semibold">賴文誠 ｜ 現代詩 ｜ 對應景點：澎湖群島、七美雙心石滬</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleAllCardHighlights('penghu')" id="btn-all-penghu" class="px-3 py-1 rounded-lg border border-purple-200 hover:bg-purple-50 text-xs font-bold text-purple-700 flex items-center gap-1 transition-colors">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 一鍵全部標示
+            </button>
+            <button onclick="readAloud('text-content-戊')" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-medium text-slate-700 flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-purple-600"></i> 語音朗讀
+            </button>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+              目標行政區：澎湖縣
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8">
+            <div id="text-content-戊" class="font-serif text-slate-700 text-sm sm:text-base leading-loose space-y-2">
+              <p>那一年，我們將自己圍成<span class="hl-target" data-card="penghu" data-group="spot-weir">圈圈石滬</span>，</p>
+              <p>以湛藍的海水，充填我們空靈的心房。</p>
+              <p>彷彿我們是一只有著，</p>
+              <p>淺淺憂鬱的<span class="hl-target" data-card="penghu" data-group="spot-ring">雙子戒環</span>，</p>
+              <p>緊緊扣住彼此如潮汐般規律的心跳。</p>
+              <p>海平面旁，那<span class="hl-target" data-card="penghu" data-group="spot-island">小小島嶼</span><span class="hl-target" data-card="penghu" data-group="rhet-person">撲通地跳入遼闊的海裡</span>，</p>
+              <p>濺起了，<span class="hl-target" data-card="penghu" data-group="rhet-person">一波波感動的藍色的淚</span>。</p>
+              <p>於是，我願成為一隻<span class="hl-target" data-card="penghu" data-group="rhet-metaphor">甘心擱淺於石滬裡的游魚</span>，</p>
+              <p>一口一口喝下彼此心中，</p>
+              <p>那纏綿悱惻的、藍藍的</p>
+              <p>永不會乾涸的淚。</p>
+            </div>
+          </div>
+
+          <!-- Right Interactive Sidebar -->
+          <div class="lg:col-span-4 bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200/80 text-xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5 text-xs">
+                <i data-lucide="highlighter" class="w-4 h-4 text-purple-600"></i> 地理與寫作特訓解碼
+              </h4>
+              <span class="text-[10px] text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full font-bold">點選標籤高亮</span>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1">
+                  🔍 <b>關鍵景點：</b>
+                </span>
+                <span class="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">翠綠光</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="toggleHighlight('penghu', 'spot-weir', 'hl-active-spot')" id="chip-penghu-spot-weir" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 石滬 (傳統玄武岩捕魚)
+                </button>
+                <button onclick="toggleHighlight('penghu', 'spot-ring', 'hl-active-spot')" id="chip-penghu-spot-ring" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 雙子戒環 (七美雙心石滬)
+                </button>
+                <button onclick="toggleHighlight('penghu', 'spot-island', 'hl-active-spot')" id="chip-penghu-spot-island" class="hl-btn-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 菊島 (澎湖群島)
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1 pt-1">
+              <span class="font-bold text-slate-800 block">🌿 <b>作家簡介：</b></span>
+              <p class="text-slate-600 leading-relaxed text-[11px]">
+                賴文誠，臺灣當代優秀詩人，任職於教育界。詩作意象純淨凝鍊，情感真摯綿長，擅長以海島自然風物抒發深厚人文情懷。
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-slate-200/80">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1">
+                  ✨ <b>修辭特色：</b>
+                </span>
+                <span class="text-[10px] text-rose-700 font-semibold bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">不同修辭不同色</span>
+              </div>
+              <div class="space-y-1.5">
+                <button onclick="toggleHighlight('penghu', 'rhet-metaphor', 'hl-active-metaphor')" id="chip-penghu-rhet-metaphor" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-sky-50/90 hover:bg-sky-100 text-sky-900 border border-sky-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>
+                    <span><b>譬喻：</b>化為甘心擱淺於石滬裡的游魚</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-sky-600"></i>
+                </button>
+                <button onclick="toggleHighlight('penghu', 'rhet-person', 'hl-active-person')" id="chip-penghu-rhet-person" class="hl-btn-chip w-full text-left p-2 rounded-xl bg-rose-50/90 hover:bg-rose-100 text-rose-900 border border-rose-300 text-xs font-medium flex items-center justify-between transition-all">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+                    <span><b>轉化(擬人)：</b>小島跳入海裡、濺起藍色淚</span>
+                  </span>
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5 text-rose-600"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Summary Clue Table (圖三精準實現：正確行政區改成點選之後再出現答案，以螢光筆黃色高亮) -->
+    <div class="mt-8 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+      <div class="bg-gradient-to-r from-purple-700 to-indigo-800 px-6 py-4 text-white flex flex-col sm:flex-row items-center justify-between gap-3">
+        <h3 class="font-serif font-bold text-base sm:text-lg flex items-center gap-2">
+          <i data-lucide="table" class="w-5 h-5"></i> 五大文本地景線索解碼快速對照表
+        </h3>
+        <div class="flex items-center gap-2">
+          <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full font-medium hidden sm:inline">學習單關鍵配對依據</span>
+          <button onclick="toggleAllClueAnswers()" id="btn-toggle-clue-answers" class="text-xs bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow-sm transition-all">
+            <i data-lucide="highlighter" class="w-3.5 h-3.5"></i> 一鍵螢光揭曉答案
+          </button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+            <tr>
+              <th class="p-3.5 sm:px-6">代號</th>
+              <th class="p-3.5 sm:px-6">篇名與作者</th>
+              <th class="p-3.5 sm:px-6">文本核心地景線索</th>
+              <th class="p-3.5 sm:px-6">代表景點</th>
+              <th class="p-3.5 sm:px-6 font-black text-purple-700">正確行政區（點擊揭曉）</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <!-- 甲: 花蓮縣 -->
+            <tr class="hover:bg-purple-50/40 transition-colors">
+              <td class="p-3.5 sm:px-6 font-bold text-purple-700">甲</td>
+              <td class="p-3.5 sm:px-6 font-serif font-bold">陳列《我的太魯閣》</td>
+              <td class="p-3.5 sm:px-6">激越清澄的溪水、山彎水折、灰藍色斷崖浮升、挺拔硬毅的大山</td>
+              <td class="p-3.5 sm:px-6">太魯閣國家公園、立霧溪</td>
+              <td class="p-3.5 sm:px-6">
+                <button onclick="revealAnswer('clue-ans-甲')" id="btn-reveal-甲" class="px-2.5 py-1 rounded-lg bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 text-xs font-bold flex items-center gap-1 transition-all">
+                  <i data-lucide="eye" class="w-3 h-3 text-yellow-600"></i> 點選揭曉
+                </button>
+                <span id="clue-ans-甲" class="clue-ans-pill hidden px-3 py-1 rounded-md bg-yellow-200 text-yellow-950 font-black text-xs sm:text-sm border-b-2 border-yellow-500 shadow-xs">
+                  花蓮縣
+                </span>
+              </td>
+            </tr>
+            <!-- 乙: 雲林縣 -->
+            <tr class="hover:bg-purple-50/40 transition-colors">
+              <td class="p-3.5 sm:px-6 font-bold text-purple-700">乙</td>
+              <td class="p-3.5 sm:px-6 font-serif font-bold">鍾文音《漫漫洪荒》</td>
+              <td class="p-3.5 sm:px-6">紅腥色鐵欄杆西螺大橋、甘蔗田園小火車、濁水溪莽莽鄉愁</td>
+              <td class="p-3.5 sm:px-6">西螺大橋、濁水溪</td>
+              <td class="p-3.5 sm:px-6">
+                <button onclick="revealAnswer('clue-ans-乙')" id="btn-reveal-乙" class="px-2.5 py-1 rounded-lg bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 text-xs font-bold flex items-center gap-1 transition-all">
+                  <i data-lucide="eye" class="w-3 h-3 text-yellow-600"></i> 點選揭曉
+                </button>
+                <span id="clue-ans-乙" class="clue-ans-pill hidden px-3 py-1 rounded-md bg-yellow-200 text-yellow-950 font-black text-xs sm:text-sm border-b-2 border-yellow-500 shadow-xs">
+                  雲林縣
+                </span>
+              </td>
+            </tr>
+            <!-- 丙: 新北市 -->
+            <tr class="hover:bg-purple-50/40 transition-colors">
+              <td class="p-3.5 sm:px-6 font-bold text-purple-700">丙</td>
+              <td class="p-3.5 sm:px-6 font-serif font-bold">蔣勳《少年九份》</td>
+              <td class="p-3.5 sm:px-6">石塊砌磊陡斜階梯、依山石頭屋、殖民金礦、向西斜坡黃金大海</td>
+              <td class="p-3.5 sm:px-6">九份老街、東北角山城</td>
+              <td class="p-3.5 sm:px-6">
+                <button onclick="revealAnswer('clue-ans-丙')" id="btn-reveal-丙" class="px-2.5 py-1 rounded-lg bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 text-xs font-bold flex items-center gap-1 transition-all">
+                  <i data-lucide="eye" class="w-3 h-3 text-yellow-600"></i> 點選揭曉
+                </button>
+                <span id="clue-ans-丙" class="clue-ans-pill hidden px-3 py-1 rounded-md bg-yellow-200 text-yellow-950 font-black text-xs sm:text-sm border-b-2 border-yellow-500 shadow-xs">
+                  新北市
+                </span>
+              </td>
+            </tr>
+            <!-- 丁: 高雄市 -->
+            <tr class="hover:bg-purple-50/40 transition-colors">
+              <td class="p-3.5 sm:px-6 font-bold text-purple-700">丁</td>
+              <td class="p-3.5 sm:px-6 font-serif font-bold">余光中《西子灣在等你》</td>
+              <td class="p-3.5 sm:px-6">浩蕩海峽、巍峨壽山、長堤燈塔、七海巨舶、壯闊舞台</td>
+              <td class="p-3.5 sm:px-6">西子灣、壽山、高雄港</td>
+              <td class="p-3.5 sm:px-6">
+                <button onclick="revealAnswer('clue-ans-丁')" id="btn-reveal-丁" class="px-2.5 py-1 rounded-lg bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 text-xs font-bold flex items-center gap-1 transition-all">
+                  <i data-lucide="eye" class="w-3 h-3 text-yellow-600"></i> 點選揭曉
+                </button>
+                <span id="clue-ans-丁" class="clue-ans-pill hidden px-3 py-1 rounded-md bg-yellow-200 text-yellow-950 font-black text-xs sm:text-sm border-b-2 border-yellow-500 shadow-xs">
+                  高雄市
+                </span>
+              </td>
+            </tr>
+            <!-- 戊: 澎湖縣 -->
+            <tr class="hover:bg-purple-50/40 transition-colors">
+              <td class="p-3.5 sm:px-6 font-bold text-purple-700">戊</td>
+              <td class="p-3.5 sm:px-6 font-serif font-bold">賴文誠《菊島，七月》</td>
+              <td class="p-3.5 sm:px-6">菊島、圈圈石滬、雙子戒環、小小島嶼、甘心擱淺的游魚</td>
+              <td class="p-3.5 sm:px-6">七美雙心石滬、澎湖群島</td>
+              <td class="p-3.5 sm:px-6">
+                <button onclick="revealAnswer('clue-ans-戊')" id="btn-reveal-戊" class="px-2.5 py-1 rounded-lg bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 text-xs font-bold flex items-center gap-1 transition-all">
+                  <i data-lucide="eye" class="w-3 h-3 text-yellow-600"></i> 點選揭曉
+                </button>
+                <span id="clue-ans-戊" class="clue-ans-pill hidden px-3 py-1 rounded-md bg-yellow-200 text-yellow-950 font-black text-xs sm:text-sm border-b-2 border-yellow-500 shadow-xs">
+                  澎湖縣
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 3: 【行政地圖】臺灣行政地圖巡禮 ==================== -->
+<section id="interactive-map" class="py-14 bg-white border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-purple-700 text-xs font-bold tracking-wider uppercase mb-1">
+          <i data-lucide="map" class="w-4 h-4"></i> Step 3 ｜ 空間地理・行政區定位
+        </div>
+        <h2 class="font-serif font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+          臺灣行政地圖巡禮
+        </h2>
+        <p class="text-slate-500 text-sm mt-1">點擊地圖上的行政區，探索各縣市地理風貌與文學地景故事。</p>
+      </div>
+
+      <!-- Map View Modes -->
+      <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+        <button id="btn-map-vector" onclick="switchMapMode('vector')" class="px-3 py-1.5 rounded-lg bg-white text-purple-800 shadow-sm transition-all font-bold">
+          🗺️ 向量互動地圖
+        </button>
+        <button id="btn-map-sheet" onclick="switchMapMode('sheet')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all font-semibold">
+          📜 教材原圖比對
+        </button>
+      </div>
+    </div>
+
+    <!-- Map Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left 7 cols: SVG Map Container -->
+      <div id="vector-map-wrapper" class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm flex flex-col items-center relative">
+        <div class="w-full flex items-center justify-between text-xs text-slate-500 mb-2">
+          <span class="flex items-center gap-1"><i data-lucide="hand" class="w-3.5 h-3.5 text-purple-600"></i> 點選縣市查看地誌檔案</span>
+          <span id="map-hint-text" class="text-purple-700 font-bold">目前選取：花蓮縣</span>
+        </div>
+
+        <!-- SVG Map of Taiwan -->
+        <div class="w-full max-w-[480px] aspect-[5/6] relative">
+          <svg viewBox="0 0 520 660" class="w-full h-full select-none" id="taiwan-svg-map">
+            <defs>
+              <filter id="map-glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+
+            <!-- Ocean Background Grid -->
+            <rect width="100%" height="100%" fill="#f8fafc" rx="16" />
+
+            <!-- Latitude & Longitude Hints -->
+            <text x="30" y="35" font-size="11" fill="#94a3b8" font-family="sans-serif">25°N 臺灣海峽</text>
+            <text x="400" y="35" font-size="11" fill="#94a3b8" font-family="sans-serif">太平洋</text>
+            <text x="30" y="630" font-size="11" fill="#94a3b8" font-family="sans-serif">22°N 巴士海峽</text>
+
+            <!-- County Path Elements -->
+            <!-- 1. 新北市 (丙) Target -->
+            <path id="svg-county-newtaipei" onclick="inspectCounty('newtaipei')" class="county-polygon"
+                  d="M 330,85 L 365,65 L 400,60 L 435,70 L 450,95 L 430,120 L 415,135 L 375,150 L 350,140 L 330,120 Z"
+                  fill="#e0e7ff" stroke="#6366f1" stroke-width="2" />
+            <text x="390" y="85" font-size="12" font-weight="bold" fill="#312e81" text-anchor="middle" pointer-events="none">新北市</text>
+            <text x="390" y="100" font-size="10" fill="#4338ca" text-anchor="middle" pointer-events="none">【丙 少年九份】</text>
+
+            <!-- 臺北市 & 基隆市 (Context) -->
+            <path id="svg-county-taipei" onclick="inspectCounty('taipei')" class="county-polygon"
+                  d="M 370,85 L 390,75 L 400,90 L 385,105 L 370,95 Z"
+                  fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="385" y="92" font-size="9" font-weight="bold" fill="#475569" text-anchor="middle" pointer-events="none">臺北</text>
+
+            <path id="svg-county-keelung" onclick="inspectCounty('keelung')" class="county-polygon"
+                  d="M 405,62 L 420,60 L 425,72 L 410,75 Z"
+                  fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="415" y="70" font-size="8" font-weight="bold" fill="#475569" text-anchor="middle" pointer-events="none">基隆</text>
+
+            <!-- 桃園市 -->
+            <path id="svg-county-taoyuan" onclick="inspectCounty('taoyuan')" class="county-polygon"
+                  d="M 330,85 L 350,140 L 320,165 L 290,130 L 310,95 Z"
+                  fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="320" y="125" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle" pointer-events="none">桃園市</text>
+
+            <!-- 新竹縣市 -->
+            <path id="svg-county-hsinchu" onclick="inspectCounty('hsinchu')" class="county-polygon"
+                  d="M 290,130 L 320,165 L 305,200 L 265,170 Z"
+                  fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="290" y="170" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle" pointer-events="none">新竹縣市</text>
+
+            <!-- 苗栗縣 -->
+            <path id="svg-county-miaoli" onclick="inspectCounty('miaoli')" class="county-polygon"
+                  d="M 265,170 L 305,200 L 295,245 L 245,210 Z"
+                  fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="275" y="210" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle" pointer-events="none">苗栗縣</text>
+
+            <!-- 臺中市 -->
+            <path id="svg-county-taichung" onclick="inspectCounty('taichung')" class="county-polygon"
+                  d="M 245,210 L 295,245 L 340,240 L 330,285 L 230,260 Z"
+                  fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="280" y="255" font-size="12" font-weight="bold" fill="#64748b" text-anchor="middle" pointer-events="none">臺中市</text>
+
+            <!-- 彰化縣 -->
+            <path id="svg-county-changhua" onclick="inspectCounty('changhua')" class="county-polygon"
+                  d="M 230,260 L 270,270 L 260,315 L 215,295 Z"
+                  fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="245" y="290" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle" pointer-events="none">彰化縣</text>
+
+            <!-- 南投縣 -->
+            <path id="svg-county-nantou" onclick="inspectCounty('nantou')" class="county-polygon"
+                  d="M 270,270 L 330,285 L 340,360 L 280,365 L 260,315 Z"
+                  fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="300" y="325" font-size="12" font-weight="bold" fill="#64748b" text-anchor="middle" pointer-events="none">南投縣</text>
+
+            <!-- 2. 雲林縣 (乙) Target -->
+            <path id="svg-county-yunlin" onclick="inspectCounty('yunlin')" class="county-polygon"
+                  d="M 215,295 L 260,315 L 255,355 L 195,340 Z"
+                  fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="225" y="325" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle" pointer-events="none">雲林縣</text>
+            <text x="225" y="340" font-size="10" fill="#b45309" text-anchor="middle" pointer-events="none">【乙 西螺濁水】</text>
+
+            <!-- 嘉義縣市 -->
+            <path id="svg-county-chiayi" onclick="inspectCounty('chiayi')" class="county-polygon"
+                  d="M 195,340 L 255,355 L 280,365 L 270,410 L 185,395 Z"
+                  fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="230" y="380" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle" pointer-events="none">嘉義縣市</text>
+
+            <!-- 臺南市 -->
+            <path id="svg-county-tainan" onclick="inspectCounty('tainan')" class="county-polygon"
+                  d="M 185,395 L 270,410 L 255,465 L 180,450 Z"
+                  fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="220" y="435" font-size="12" font-weight="bold" fill="#64748b" text-anchor="middle" pointer-events="none">臺南市</text>
+
+            <!-- 3. 高雄市 (丁) Target -->
+            <path id="svg-county-kaohsiung" onclick="inspectCounty('kaohsiung')" class="county-polygon"
+                  d="M 180,450 L 255,465 L 290,440 L 310,480 L 260,535 L 210,530 L 195,490 Z"
+                  fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+            <text x="240" y="495" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle" pointer-events="none">高雄市</text>
+            <text x="240" y="510" font-size="10" fill="#b91c1c" text-anchor="middle" pointer-events="none">【丁 西子灣】</text>
+
+            <!-- 屏東縣 -->
+            <path id="svg-county-pingtung" onclick="inspectCounty('pingtung')" class="county-polygon"
+                  d="M 210,530 L 260,535 L 275,600 L 255,640 L 235,590 Z"
+                  fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="245" y="575" font-size="12" font-weight="bold" fill="#64748b" text-anchor="middle" pointer-events="none">屏東縣</text>
+
+            <!-- 宜蘭縣 -->
+            <path id="svg-county-yilan" onclick="inspectCounty('yilan')" class="county-polygon"
+                  d="M 430,120 L 450,95 L 435,170 L 370,185 L 375,150 L 415,135 Z"
+                  fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="410" y="150" font-size="12" font-weight="bold" fill="#64748b" text-anchor="middle" pointer-events="none">宜蘭縣</text>
+
+            <!-- 4. 花蓮縣 (甲) Target -->
+            <path id="svg-county-hualien" onclick="inspectCounty('hualien')" class="county-polygon county-active"
+                  d="M 370,185 L 435,170 L 415,260 L 380,360 L 340,360 L 340,240 Z"
+                  fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="380" y="255" font-size="13" font-weight="bold" fill="#075985" text-anchor="middle" pointer-events="none">花蓮縣</text>
+            <text x="380" y="272" font-size="10.5" font-weight="bold" fill="#0369a1" text-anchor="middle" pointer-events="none">【甲 太魯閣】</text>
+
+            <!-- 臺東縣 -->
+            <path id="svg-county-taitung" onclick="inspectCounty('taitung')" class="county-polygon"
+                  d="M 340,360 L 380,360 L 360,470 L 320,550 L 275,600 L 260,535 L 290,440 Z"
+                  fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="330" y="470" font-size="12" font-weight="bold" fill="#64748b" text-anchor="middle" pointer-events="none">臺東縣</text>
+
+            <!-- 5. 澎湖縣 (戊) Target -->
+            <g id="svg-group-penghu" onclick="inspectCounty('penghu')" class="county-polygon cursor-pointer">
+              <rect x="50" y="320" width="85" height="100" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3,3" />
+              <path d="M 85,340 C 90,345 88,360 85,365 C 80,360 82,345 85,340 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5" />
+              <circle cx="95" cy="355" r="4" fill="#86efac" stroke="#15803d" stroke-width="1" />
+              <circle cx="78" cy="380" r="3.5" fill="#86efac" stroke="#15803d" stroke-width="1" />
+              <path d="M 90,395 C 95,392 98,398 94,405 C 88,402 87,395 90,395 Z" fill="#86efac" stroke="#15803d" stroke-width="1" />
+              <text x="92" y="335" font-size="11" font-weight="bold" fill="#14532d" text-anchor="middle" pointer-events="none">澎湖縣</text>
+              <text x="92" y="415" font-size="9.5" font-weight="bold" fill="#166534" text-anchor="middle" pointer-events="none">【戊 菊島石滬】</text>
+            </g>
+
+            <!-- 金門 & 馬祖 (Context boxes) -->
+            <g id="svg-group-kinmen" onclick="inspectCounty('kinmen')" class="cursor-pointer">
+              <rect x="25" y="80" width="60" height="45" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+              <text x="55" y="105" font-size="9" font-weight="bold" fill="#64748b" text-anchor="middle">金門縣</text>
+            </g>
+            <g id="svg-group-matsu" onclick="inspectCounty('matsu')" class="cursor-pointer">
+              <rect x="25" y="25" width="60" height="45" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+              <text x="55" y="50" font-size="9" font-weight="bold" fill="#64748b" text-anchor="middle">連江縣(馬祖)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-100 border border-blue-500"></span> 花蓮 (甲)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-100 border border-amber-500"></span> 雲林 (乙)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-100 border border-indigo-500"></span> 新北 (丙)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-100 border border-red-500"></span> 高雄 (丁)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-green-100 border border-green-500"></span> 澎湖 (戊)</span>
+        </div>
+      </div>
+
+      <!-- Left alternative: Learning Sheet Image Mode (Initially hidden) -->
+      <div id="sheet-map-wrapper" class="hidden lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm flex flex-col items-center">
+        <div class="w-full flex items-center justify-between text-xs text-slate-500 mb-3">
+          <span class="font-bold text-slate-700">📜 學習單原版行政地圖</span>
+          <button onclick="openImageLightbox('assets/map-taiwan-student.jpg', '臺灣文青打卡趣・原學習單地圖')" class="text-purple-700 hover:text-purple-900 font-bold flex items-center gap-1">
+            <i data-lucide="maximize" class="w-3.5 h-3.5"></i> 點擊全螢幕放大檢視
+          </button>
+        </div>
+        <div class="w-full max-w-[460px] bg-white rounded-xl shadow-inner border border-slate-200 overflow-hidden cursor-zoom-in group" onclick="openImageLightbox('assets/map-taiwan-student.jpg', '臺灣文青打卡趣・原學習單地圖')">
+          <img src="assets/map-taiwan-student.jpg" alt="學習單行政地圖" class="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300">
+        </div>
+        <p class="text-xs text-slate-400 mt-3 text-center">可對照紙本學習單進行行政區位置確認與標記。</p>
+      </div>
+
+      <!-- Right 5 cols: County Literature Dossier Card -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="p-2 rounded-xl bg-purple-50 text-purple-700">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <h3 id="dossier-county-name" class="font-serif font-black text-xl text-slate-900">
+                花蓮縣
+              </h3>
+              <p id="dossier-alias" class="text-xs text-purple-700 font-semibold">東部大山大海 ｜ 洄瀾之鄉</p>
+            </div>
+          </div>
+          <span id="dossier-code" class="px-2.5 py-1 rounded-full text-xs font-black bg-purple-100 text-purple-800">
+            文本 (甲)
+          </span>
+        </div>
+
+        <!-- Geographic Profile -->
+        <div class="space-y-2 text-xs leading-relaxed text-slate-600">
+          <p id="dossier-geo">
+            <b>📍 地理格局：</b>西倚壯麗的中央山脈，東臨浩瀚的太平洋。境內立霧溪切割大理石地層，形成鬼斧神工的太魯閣世界級峽谷奇觀。
+          </p>
+          <p id="dossier-lit">
+            <b>📚 本單元選篇：</b>陳列《我的太魯閣》（散文名作）。
+          </p>
+          <div class="p-3 bg-purple-50 rounded-xl border border-purple-100 space-y-1">
+            <span class="font-bold text-purple-900 block text-[11px]">【地景核心意象】</span>
+            <p id="dossier-keywords" class="text-purple-800 font-medium">
+              太魯閣峽谷、激越清澄的流水、灰藍色斷崖浮升、挺拔硬毅的群山、大自然深沉壯闊的永恆奧義。
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Action: Jump to Pinning -->
+        <div class="pt-2">
+          <a href="#pin-challenge" onclick="preselectPinFromCounty()" class="w-full py-2.5 px-4 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 font-bold text-xs flex items-center justify-center gap-1.5 border border-purple-200 transition-all">
+            <i data-lucide="check-circle" class="w-4 h-4 text-purple-600"></i> 在下方插旗挑戰中選取此縣市
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 4: 【打卡挑戰】互動打卡任務與配對挑戰 ==================== -->
+<section id="pin-challenge" class="py-14 bg-gradient-to-b from-purple-50/50 via-white to-slate-50 border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-purple-700 text-xs font-bold tracking-wider uppercase mb-1">
+          <i data-lucide="map-pin" class="w-4 h-4"></i> Step 4 ｜ 互動任務・地圖插旗打卡
+        </div>
+        <h2 class="font-serif font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+          臺灣文青打卡配對挑戰
+        </h2>
+        <p class="text-slate-500 text-sm mt-1">
+          請根據影片與文本線索，將打卡標籤<b>拖曳</b>或<b>點選</b>配對至臺灣地圖上的正確行政區！
+        </p>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border border-purple-100 shadow-sm self-start md:self-auto">
+        <div class="text-xs">
+          <span class="text-slate-500">挑戰進度：</span>
+          <span id="challenge-progress-count" class="font-bold text-purple-700 text-sm">0 / 5</span> 景點
+        </div>
+        <div class="h-4 w-px bg-slate-200"></div>
+        <div class="text-xs">
+          <span class="text-slate-500">當前得分：</span>
+          <span id="challenge-score" class="font-bold text-emerald-600 text-sm">0</span> 分
+        </div>
+        <button onclick="resetPinChallenge()" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors" title="重新挑戰">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Challenge Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left 7 cols: Interactive Droppable Map -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-purple-200 shadow-md p-6 relative flex flex-col items-center">
+        <div class="w-full flex items-center justify-between text-xs text-slate-500 mb-3">
+          <span class="flex items-center gap-1.5 font-semibold text-purple-800">
+            <i data-lucide="crosshair" class="w-4 h-4 text-purple-600"></i> 地圖打卡目標區（點擊目標縣市進行插旗）
+          </span>
+          <span id="pin-prompt-msg" class="text-slate-500 italic">請先在右側點選或拖曳一張打卡小卡</span>
+        </div>
+
+        <!-- Target SVG Map with Dropzones -->
+        <div class="w-full max-w-[480px] aspect-[5/6] relative">
+          <svg viewBox="0 0 520 660" class="w-full h-full select-none" id="challenge-drop-svg">
+            <rect width="100%" height="100%" fill="#f8fafc" rx="16" />
+
+            <!-- 新北市 Dropzone -->
+            <path id="drop-poly-newtaipei" onclick="handleZoneClick('newtaipei')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'newtaipei')"
+                  d="M 330,85 L 365,65 L 400,60 L 435,70 L 450,95 L 430,120 L 415,135 L 375,150 L 350,140 L 330,120 Z"
+                  fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" class="cursor-pointer transition-all hover:fill-purple-100" />
+            <text x="390" y="88" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle" pointer-events="none">新北市</text>
+            <g id="slot-newtaipei" transform="translate(375, 100) scale(0.95)" class="hidden"></g>
+
+            <path d="M 370,85 L 390,75 L 400,90 L 385,105 L 370,95 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1" />
+            <path d="M 405,62 L 420,60 L 425,72 L 410,75 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1" />
+            <path d="M 330,85 L 350,140 L 320,165 L 290,130 L 310,95 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+            <path d="M 290,130 L 320,165 L 305,200 L 265,170 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+            <path d="M 265,170 L 305,200 L 295,245 L 245,210 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+            <path d="M 245,210 L 295,245 L 340,240 L 330,285 L 230,260 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+            <path d="M 230,260 L 270,270 L 260,315 L 215,295 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+            <path d="M 270,270 L 330,285 L 340,360 L 280,365 L 260,315 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+
+            <!-- 雲林縣 Dropzone -->
+            <path id="drop-poly-yunlin" onclick="handleZoneClick('yunlin')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'yunlin')"
+                  d="M 215,295 L 260,315 L 255,355 L 195,340 Z"
+                  fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" class="cursor-pointer transition-all hover:fill-purple-100" />
+            <text x="225" y="325" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle" pointer-events="none">雲林縣</text>
+            <g id="slot-yunlin" transform="translate(210, 335) scale(0.95)" class="hidden"></g>
+
+            <path d="M 195,340 L 255,355 L 280,365 L 270,410 L 185,395 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+            <path d="M 185,395 L 270,410 L 255,465 L 180,450 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+
+            <!-- 高雄市 Dropzone -->
+            <path id="drop-poly-kaohsiung" onclick="handleZoneClick('kaohsiung')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'kaohsiung')"
+                  d="M 180,450 L 255,465 L 290,440 L 310,480 L 260,535 L 210,530 L 195,490 Z"
+                  fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" class="cursor-pointer transition-all hover:fill-purple-100" />
+            <text x="240" y="495" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle" pointer-events="none">高雄市</text>
+            <g id="slot-kaohsiung" transform="translate(225, 505) scale(0.95)" class="hidden"></g>
+
+            <path d="M 210,530 L 260,535 L 275,600 L 255,640 L 235,590 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+            <path d="M 430,120 L 450,95 L 435,170 L 370,185 L 375,150 L 415,135 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+
+            <!-- 花蓮縣 Dropzone -->
+            <path id="drop-poly-hualien" onclick="handleZoneClick('hualien')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'hualien')"
+                  d="M 370,185 L 435,170 L 415,260 L 380,360 L 340,360 L 340,240 Z"
+                  fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" class="cursor-pointer transition-all hover:fill-purple-100" />
+            <text x="380" y="260" font-size="13" font-weight="bold" fill="#475569" text-anchor="middle" pointer-events="none">花蓮縣</text>
+            <g id="slot-hualien" transform="translate(365, 275) scale(0.95)" class="hidden"></g>
+
+            <path d="M 340,360 L 380,360 L 360,470 L 320,550 L 275,600 L 260,535 L 290,440 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+
+            <!-- 澎湖縣 Dropzone -->
+            <g id="drop-poly-penghu" onclick="handleZoneClick('penghu')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'penghu')" class="cursor-pointer">
+              <rect x="50" y="320" width="85" height="100" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3,3" />
+              <path d="M 85,340 C 90,345 88,360 85,365 C 80,360 82,345 85,340 Z" fill="#cbd5e1" />
+              <circle cx="95" cy="355" r="4" fill="#cbd5e1" />
+              <circle cx="78" cy="380" r="3.5" fill="#cbd5e1" />
+              <text x="92" y="335" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle" pointer-events="none">澎湖縣</text>
+              <g id="slot-penghu" transform="translate(77, 360) scale(0.95)" class="hidden"></g>
+            </g>
+          </svg>
+        </div>
+
+        <div id="drop-feedback-toast" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+          <span id="drop-feedback-text">打卡成功！</span>
+        </div>
+      </div>
+
+      <!-- Right 5 cols: Pin Depot -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif font-black text-lg text-slate-900 flex items-center gap-2">
+              <i data-lucide="layers" class="w-5 h-5 text-purple-600"></i> 待打卡標籤庫
+            </h3>
+            <span class="text-xs text-slate-400">點選或拖曳插旗</span>
+          </div>
+          <p class="text-xs text-slate-500">
+            點選下方任何一張文青打卡小卡，然後點擊地圖上的對應縣市；或者直接將小卡拖曳到地圖中！
+          </p>
+
+          <div class="space-y-3 pt-2" id="pins-container">
+            <!-- Pin 甲 -->
+            <div id="pin-card-甲" draggable="true" ondragstart="handleDragStart(event, '甲')" onclick="selectPinCard('甲')"
+                 class="draggable-pin p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 shadow-sm flex items-center justify-between group">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-800 font-serif font-black flex items-center justify-center text-xs">甲</span>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900 group-hover:text-purple-700 transition-colors">陳列《我的太魯閣》</h4>
+                  <p class="text-xs text-slate-500">太魯閣、斷崖浮升、立霧溪</p>
+                </div>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-semibold group-hover:bg-purple-600 group-hover:text-white transition-all">配對花蓮</span>
+            </div>
+
+            <!-- Pin 乙 -->
+            <div id="pin-card-乙" draggable="true" ondragstart="handleDragStart(event, '乙')" onclick="selectPinCard('乙')"
+                 class="draggable-pin p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 shadow-sm flex items-center justify-between group">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-800 font-serif font-black flex items-center justify-center text-xs">乙</span>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900 group-hover:text-purple-700 transition-colors">鍾文音《漫漫洪荒》</h4>
+                  <p class="text-xs text-slate-500">西螺大橋、濁水溪、甘蔗田</p>
+                </div>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-semibold group-hover:bg-purple-600 group-hover:text-white transition-all">配對雲林</span>
+            </div>
+
+            <!-- Pin 丙 -->
+            <div id="pin-card-丙" draggable="true" ondragstart="handleDragStart(event, '丙')" onclick="selectPinCard('丙')"
+                 class="draggable-pin p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 shadow-sm flex items-center justify-between group">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-800 font-serif font-black flex items-center justify-center text-xs">丙</span>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900 group-hover:text-purple-700 transition-colors">蔣勳《少年九份》</h4>
+                  <p class="text-xs text-slate-500">東北角山城、石階、黃金大海</p>
+                </div>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-semibold group-hover:bg-purple-600 group-hover:text-white transition-all">配對新北</span>
+            </div>
+
+            <!-- Pin 丁 -->
+            <div id="pin-card-丁" draggable="true" ondragstart="handleDragStart(event, '丁')" onclick="selectPinCard('丁')"
+                 class="draggable-pin p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 shadow-sm flex items-center justify-between group">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-red-100 text-red-800 font-serif font-black flex items-center justify-center text-xs">丁</span>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900 group-hover:text-purple-700 transition-colors">余光中《西子灣在等你》</h4>
+                  <p class="text-xs text-slate-500">壽山後台、長堤燈塔、海峽浩蕩</p>
+                </div>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-semibold group-hover:bg-purple-600 group-hover:text-white transition-all">配對高雄</span>
+            </div>
+
+            <!-- Pin 戊 -->
+            <div id="pin-card-戊" draggable="true" ondragstart="handleDragStart(event, '戊')" onclick="selectPinCard('戊')"
+                 class="draggable-pin p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 shadow-sm flex items-center justify-between group">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 font-serif font-black flex items-center justify-center text-xs">戊</span>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900 group-hover:text-purple-700 transition-colors">賴文誠《菊島，七月》</h4>
+                  <p class="text-xs text-slate-500">菊島、圈圈石滬、雙子戒環</p>
+                </div>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-semibold group-hover:bg-purple-600 group-hover:text-white transition-all">配對澎湖</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Victory Banner -->
+        <div id="victory-card" class="hidden p-6 rounded-2xl bg-gradient-to-r from-purple-700 via-indigo-700 to-purple-800 text-white shadow-xl text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-full bg-white/20 flex items-center justify-center">
+            <i data-lucide="award" class="w-7 h-7 text-amber-300"></i>
+          </div>
+          <h3 class="font-serif font-black text-xl">🎉 恭喜達成「臺灣文青大滿貫」！</h3>
+          <p class="text-xs text-purple-100 leading-relaxed max-w-sm mx-auto">
+            你已成功解鎖五大經典地誌文學與行政區定位！快前往完成素養測驗吧！
+          </p>
+          <div class="pt-2 flex justify-center gap-3">
+            <a href="#quiz-section" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs shadow-md transition-all">
+              前往素養測驗 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 5: 【素養測驗】文青地誌素養闖關 ==================== -->
+<section id="quiz-section" class="py-14 bg-white border-b border-slate-200">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center space-y-2 mb-10">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-semibold">
+        <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Step 5 ｜ 形成性評量・素養檢核
+      </div>
+      <h2 class="font-serif font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+        文青地誌素養闖關測驗
+      </h2>
+      <p class="text-slate-500 text-sm">檢驗你對作品地貌、修辭技巧、象徵意涵與地理人文的理解程度！</p>
+    </div>
+
+    <!-- Quiz Card -->
+    <div class="bg-slate-50 rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="flex items-center justify-between text-xs font-bold text-slate-500 pb-3 border-b border-slate-200">
+        <span>題目進度：第 <span id="quiz-curr-idx" class="text-purple-700 text-sm">1</span> / <span id="quiz-total-idx">6</span> 題</span>
+        <span>當前累計得分：<span id="quiz-score-val" class="text-emerald-600 text-sm">0</span> 分</span>
+      </div>
+
+      <!-- Question Title -->
+      <div class="space-y-2">
+        <span id="quiz-tag" class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">
+          地景特徵辨識
+        </span>
+        <h3 id="quiz-question-title" class="font-serif font-black text-base sm:text-lg text-slate-900 leading-snug">
+          題目加載中...
+        </h3>
+      </div>
+
+      <!-- Options List -->
+      <div id="quiz-options-container" class="space-y-3"></div>
+
+      <!-- Feedback & Explanation Box -->
+      <div id="quiz-feedback-box" class="hidden p-4 rounded-2xl border text-xs leading-relaxed space-y-2">
+        <div id="quiz-feedback-title" class="font-bold flex items-center gap-1.5 text-sm"></div>
+        <p id="quiz-feedback-explanation" class="text-slate-700"></p>
+        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="mt-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-sm transition-all">
+          下一題 →
+        </button>
+      </div>
+
+      <!-- Result Screen -->
+      <div id="quiz-result-box" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-purple-100 text-purple-700 flex items-center justify-center">
+          <i data-lucide="award" class="w-9 h-9"></i>
+        </div>
+        <h3 class="font-serif font-black text-2xl text-slate-900">素養測驗完成！</h3>
+        <p id="quiz-final-text" class="text-sm text-slate-600 max-w-md mx-auto"></p>
+        <div class="text-3xl font-black text-purple-700" id="quiz-final-score">100 分</div>
+        <button onclick="restartQuiz()" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 font-bold text-xs text-slate-700 transition-all">
+          重新作答
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TEACHER MODAL (圖二修正：自適應螢幕高度、防出框、優雅滾動與緊湊版面) ==================== -->
+<div id="teacher-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4" onclick="if(event.target === this) closeTeacherModal()">
+  <div class="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl border border-purple-100 overflow-hidden animate-in fade-in duration-200" onclick="event.stopPropagation()">
+    <!-- Modal Header (Fixed at top) -->
+    <div class="shrink-0 px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-purple-50/50">
+      <div class="flex items-center gap-2.5">
+        <span class="p-2 rounded-xl bg-purple-600 text-white shadow-xs">
+          <i data-lucide="folder-down" class="w-4 h-4"></i>
+        </span>
+        <div>
+          <h3 class="font-serif font-black text-base sm:text-lg text-slate-900 leading-tight">教師專區・學習單下載</h3>
+          <p class="text-[11px] text-slate-500 font-medium">提供教師下載教用與學用版實體學習單</p>
+        </div>
+      </div>
+      <button onclick="closeTeacherModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-white hover:text-slate-700 transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Modal Body (Scrollable if height exceeds) -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
+      <!-- Option 1: Teacher Edition (教用版) -->
+      <div class="p-3 sm:p-3.5 bg-purple-50/80 rounded-xl border border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded bg-purple-200 text-purple-900 text-[10px] font-black">教師用</span>
+            <span class="text-xs font-bold text-purple-800">含完整解答與定位圖</span>
+          </div>
+          <h4 class="font-bold text-xs sm:text-sm text-slate-900 font-serif leading-tight">臺灣文青打卡趣_學習單(教師版).pdf</h4>
+          <p class="text-[10px] sm:text-[11px] text-slate-500">含五篇作品解答標籤、打卡配對位置圖與教學提示</p>
+        </div>
+        <a href="assets/[八下閱思龍門]臺灣文青打卡趣_學習單(教師版).pdf" download="[八下閱思龍門]臺灣文青打卡趣_學習單(教師版).pdf" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-1.5 shrink-0">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> 下載教用版 (PDF)
+        </a>
+      </div>
+
+      <!-- Option 2: Student Edition (學用版) -->
+      <div class="p-3 sm:p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 text-[10px] font-black">學生用</span>
+            <span class="text-xs font-bold text-slate-600">空白作答與剪貼版</span>
+          </div>
+          <h4 class="font-bold text-xs sm:text-sm text-slate-900 font-serif leading-tight">臺灣文青打卡趣_學習單(學生版).pdf</h4>
+          <p class="text-[10px] sm:text-[11px] text-slate-500">供學生紙本作答、剪下打卡符號剪貼於行政地圖</p>
+        </div>
+        <a href="assets/[八下閱思龍門]臺灣文青打卡趣_學習單(學生版).pdf" download="[八下閱思龍門]臺灣文青打卡趣_學習單(學生版).pdf" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-1.5 shrink-0">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> 下載學用版 (PDF)
+        </a>
+      </div>
+
+      <!-- Teacher Answer Map Preview (緊湊橫式預覽卡片，避免過度拉高) -->
+      <div class="p-3 rounded-xl border border-slate-200 bg-white flex items-center gap-3">
+        <div class="w-20 h-20 rounded-lg overflow-hidden border border-slate-200 shrink-0 bg-slate-50 cursor-pointer group flex items-center justify-center" onclick="openImageLightbox('assets/map-taiwan-teacher.jpg', '臺灣文青打卡趣・教師版完整解答地圖')">
+          <img src="assets/map-taiwan-teacher.jpg" alt="教師版詳解地圖" class="w-full h-full object-contain group-hover:scale-105 transition-transform">
+        </div>
+        <div class="flex-1 min-w-0 space-y-1">
+          <span class="text-[10px] text-purple-700 font-bold bg-purple-50 px-1.5 py-0.5 rounded border border-purple-200">教學輔助</span>
+          <h5 class="font-bold text-xs sm:text-sm text-slate-900 leading-tight">教師版詳解地圖原圖檢視</h5>
+          <p class="text-[11px] text-slate-500 truncate">點擊右側或縮圖可直接放大全螢幕檢視</p>
+        </div>
+        <button onclick="openImageLightbox('assets/map-taiwan-teacher.jpg', '臺灣文青打卡趣・教師版完整解答地圖')" class="px-3 py-1.5 rounded-lg border border-purple-300 text-purple-700 hover:bg-purple-50 text-xs font-bold flex items-center gap-1 shrink-0 transition-colors">
+          <i data-lucide="maximize" class="w-3.5 h-3.5"></i> 放大
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Footer (Fixed at bottom) -->
+    <div class="shrink-0 px-5 py-3 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
+      <span class="text-[11px] text-slate-400 font-medium">點擊背景外圍或按 ESC 即可關閉</span>
+      <button onclick="closeTeacherModal()" class="px-4 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition-colors shadow-2xs">
+        關閉視窗
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== IMAGE LIGHTBOX MODAL ==================== -->
+<div id="image-lightbox" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="closeImageLightbox()">
+  <div class="max-w-4xl max-h-[90vh] flex flex-col items-center space-y-3" onclick="event.stopPropagation()">
+    <img id="lightbox-img" src="" alt="放大圖" class="max-h-[80vh] w-auto object-contain rounded-xl shadow-2xl border border-white/20">
+    <div class="flex items-center justify-between w-full text-white text-xs px-2">
+      <span id="lightbox-caption" class="font-bold"></span>
+      <button onclick="closeImageLightbox()" class="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 transition-colors">
+        關閉 (ESC)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER (依據圖四：版權與黃于珊老師AI協作宣告) ==================== -->
+<footer class="bg-slate-100 text-slate-600 py-6 border-t border-slate-200 no-print">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <!-- Left: Logo, Title & Tagline -->
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 text-center sm:text-left">
+        <div class="flex items-center space-x-2">
+          <img src="assets/badge-yuesilongmen.png" alt="閱思龍門" class="w-8 h-8 rounded-full shadow-sm">
+          <span class="font-serif font-bold text-slate-800 text-base">八下閱思龍門・臺灣文青打卡趣</span>
+        </div>
+        <span class="hidden sm:inline-flex text-slate-300">|</span>
+        <span class="text-xs text-slate-500 font-medium">飛閱文學地景，漫遊寶島詩意景點</span>
+      </div>
+
+      <!-- Right: Copyright & Teacher Collaboration Slogan (圖四紅框精準實現) -->
+      <div class="text-center sm:text-right space-y-1">
+        <div class="text-xs text-slate-500 font-medium">
+          © 2026 學思軒
+        </div>
+        <div class="text-[11px] text-slate-400 font-mono tracking-wider select-none">
+          &gt;&lt;&gt; &gt;&lt;&gt; &gt;&lt;&gt; ˙˙˙本網頁由黃于珊老師與AI協作生成，僅供教學使用。˙˙˙&lt;&gt;&lt; &lt;&gt;&lt; &lt;&gt;&lt;
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== JAVASCRIPT LOGIC ==================== -->
+<script>
+  // Initialize Lucide icons
+  document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+  });
+
+  // Mobile menu toggle
+  function toggleMobileMenu() {
+    const m = document.getElementById('mobile-menu');
+    m.classList.toggle('hidden');
+  }
+
+  // ==================== 1. VIDEO THEATER DATA & CONTROLS ====================
+  const videoData = {
+    hualien: {
+      code: '文本 (甲)',
+      title: '我的太魯閣',
+      author: '作者：陳列',
+      region: '花蓮縣 ｜ 太魯閣國家公園',
+      localFile: 'videos/飛閱文學地景 Ep 28 - 我的太魯閣.mp4',
+      altLocalFile: '../飛閱文學地景 Ep 28 - 我的太魯閣.mp4',
+      youtubeId: 'm689-UDtN-w',
+      desc: '俯瞰大理石岩層被立霧溪億萬年激越沖刷之壯觀峽谷。群山挺拔硬毅，裸露的灰藍色斷崖浮升於溫暖陽光與煙霧之間，在完全悄無聲息中蘊含暗潮洶湧的大自然生命奧義。',
+      quote: '「太魯閣那種有骨有神地揉合了磅礡與靈秀、高廣與幽奇的氣質與境界，一直深深地令我著迷。」',
+      cardId: 'text-card-hualien'
+    },
+    yunlin: {
+      code: '文本 (乙)',
+      title: '漫漫洪荒',
+      author: '作者：鍾文音',
+      region: '雲林縣 ｜ 西螺大橋與濁水溪',
+      localFile: 'videos/飛閱文學地景 V Ep 41 - 漫漫洪荒 鍾文音.mp4',
+      altLocalFile: '../飛閱文學地景 V Ep 41 - 漫漫洪荒 鍾文音.mp4',
+      youtubeId: 'uZu83Gpc4cg',
+      desc: '紅腥色的西螺大橋橫跨歷史濁水溪，甘蔗田園間奔馳的小火車，將農業莊稼人的成長記憶化作如燃料般強烈、似鄉愁般的莽莽氣味。',
+      quote: '「進入彰雲兩縣，不管時日遷移，我總是會盯著日落裡透著紅腥色鐵欄杆的西螺大橋。」',
+      cardId: 'text-card-yunlin'
+    },
+    newtaipei: {
+      code: '文本 (丙)',
+      title: '少年九份',
+      author: '作者：蔣勳',
+      region: '新北市 ｜ 瑞芳區九份山城',
+      localFile: 'videos/飛閱文學地景Ⅲ Ep 02 - 少年九份 蔣勳.mp4',
+      altLocalFile: '../飛閱文學地景Ⅲ Ep 02 - 少年九份 蔣勳.mp4',
+      youtubeId: 'sjB-2hNNdnI',
+      desc: '依傍山勢層疊構築的石頭民屋與陡斜窄巷，世紀初的淘金熱潮沉澱後，在向西斜坡上凝望黃昏如金的大海，將荒廢昇華為心靈真正的富裕。',
+      quote: '「在黃昏時分，山城的每一個向西的斜坡上，都可見沉靜如黃金一般的大海……」',
+      cardId: 'text-card-newtaipei'
+    },
+    kaohsiung: {
+      code: '文本 (丁)',
+      title: '西子灣在等你',
+      author: '作者：余光中',
+      region: '高雄市 ｜ 西子灣・壽山・高雄港',
+      localFile: 'videos/飛閱文學地景Ⅱ Ep 01 - 西子灣在等你 余光中.mp4',
+      altLocalFile: '../飛閱文學地景Ⅱ Ep 01 - 西子灣在等你 余光中.mp4',
+      youtubeId: 'mMI5Y1yMBg8',
+      desc: '以大劇院舞臺譬喻高雄山海格局：前景為浩蕩的臺灣海峽，後臺是巍峨挺立的壽山，長堤燈塔迎送七海巨舶，召喚讀者走入青春的壯闊舞臺。',
+      quote: '「海峽浩蕩是前景，壽山巍峨是後台……來吧！西子灣等你到來。」',
+      cardId: 'text-card-kaohsiung'
+    },
+    penghu: {
+      code: '文本 (戊)',
+      title: '菊島，七月',
+      author: '作者：賴文誠',
+      region: '澎湖縣 ｜ 七美雙心石滬',
+      localFile: 'videos/飛閱文學地景Ⅵ Ep 13 - 菊島，七月 賴文誠.mp4',
+      altLocalFile: '../飛閱文學地景Ⅵ Ep 13 - 菊島，七月 賴文誠.mp4',
+      youtubeId: 'uNp-efsB3sc',
+      desc: '以澄澈如寶石的湛藍海水為心房，將七美傳統捕魚陷阱雙心石滬譬喻為深情扣合的雙子戒環，甘心化為游魚，共飲潮汐間永不乾涸的愛淚。',
+      quote: '「彷彿我們是一只有著，淺淺憂鬱的雙子戒環，緊緊扣住彼此如潮汐般規律的心跳。」',
+      cardId: 'text-card-penghu'
+    }
+  };
+
+  let currentVideoKey = 'hualien';
+  let currentVideoMode = 'local';
+
+  function switchVideoMode(mode) {
+    currentVideoMode = mode;
+    const btnLocal = document.getElementById('btn-mode-local');
+    const btnYt = document.getElementById('btn-mode-youtube');
+    const vPlayer = document.getElementById('main-video-player');
+    const ytIframe = document.getElementById('main-youtube-iframe');
+
+    if (mode === 'local') {
+      btnLocal.className = 'px-3 py-1.5 rounded-lg bg-white text-purple-800 shadow-sm transition-all font-bold';
+      btnYt.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all font-semibold';
+      ytIframe.classList.add('hidden');
+      ytIframe.src = '';
+      vPlayer.classList.remove('hidden');
+      updateVideoSource();
+    } else {
+      btnYt.className = 'px-3 py-1.5 rounded-lg bg-white text-purple-800 shadow-sm transition-all font-bold';
+      btnLocal.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all font-semibold';
+      vPlayer.pause();
+      vPlayer.classList.add('hidden');
+      ytIframe.classList.remove('hidden');
+      const data = videoData[currentVideoKey];
+      ytIframe.src = `https://www.youtube.com/embed/${data.youtubeId}`;
+    }
+  }
+
+  function selectSpotVideo(key) {
+    currentVideoKey = key;
+    document.querySelectorAll('.spot-tab').forEach(tab => {
+      tab.classList.remove('border-2', 'border-purple-600', 'bg-purple-50');
+      tab.classList.add('border', 'border-slate-200', 'bg-white');
+    });
+    const activeTab = document.getElementById(`tab-spot-${key}`);
+    if (activeTab) {
+      activeTab.classList.remove('border', 'border-slate-200', 'bg-white');
+      activeTab.classList.add('border-2', 'border-purple-600', 'bg-purple-50');
+    }
+
+    const data = videoData[key];
+    document.getElementById('current-badge-code').textContent = data.code;
+    document.getElementById('current-spot-region').innerHTML = `<i data-lucide="map-pin" class="w-3.5 h-3.5 text-purple-600"></i> ${data.region}`;
+    document.getElementById('current-video-title').textContent = data.title;
+    document.getElementById('current-video-author').textContent = data.author;
+    document.getElementById('current-video-desc').textContent = data.desc;
+    document.getElementById('current-golden-quote').textContent = data.quote;
+    document.getElementById('btn-jump-to-text').href = `#${data.cardId}`;
+
+    lucide.createIcons();
+
+    if (currentVideoMode === 'local') {
+      updateVideoSource();
+    } else {
+      const ytIframe = document.getElementById('main-youtube-iframe');
+      ytIframe.src = `https://www.youtube.com/embed/${data.youtubeId}`;
+    }
+  }
+
+  function updateVideoSource() {
+    const vPlayer = document.getElementById('main-video-player');
+    const s1 = document.getElementById('video-source-primary');
+    const s2 = document.getElementById('video-source-secondary');
+    const data = videoData[currentVideoKey];
+    vPlayer.pause();
+    s1.src = data.localFile;
+    s2.src = data.altLocalFile;
+    vPlayer.load();
+  }
+
+  // 從下方文本標題旁點擊「影音播放」按鈕，切換至對應影音、平滑捲動回上方 #theater（不自動播放，由使用者手動點選播放）
+  function playTextVideo(key) {
+    selectSpotVideo(key);
+    const theater = document.getElementById('theater');
+    if (theater) {
+      theater.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // ==================== 2. INTERACTIVE MULTI-COLOR HIGHLIGHTER (圖二精準實現) ====================
+  const highlightStates = {};
+
+  function toggleHighlight(cardKey, groupKey, colorClass) {
+    const stateKey = `${cardKey}_${groupKey}`;
+    const newState = !highlightStates[stateKey];
+    highlightStates[stateKey] = newState;
+
+    const chipBtn = document.getElementById(`chip-${cardKey}-${groupKey}`);
+    if (chipBtn) {
+      if (newState) {
+        chipBtn.classList.add('is-active', 'ring-2', 'ring-offset-1');
+      } else {
+        chipBtn.classList.remove('is-active', 'ring-2', 'ring-offset-1');
+      }
+    }
+
+    const targets = document.querySelectorAll(`.hl-target[data-card="${cardKey}"][data-group="${groupKey}"]`);
+    targets.forEach(span => {
+      if (newState) {
+        span.classList.add(colorClass);
+      } else {
+        span.classList.remove(colorClass);
+      }
+    });
+  }
+
+  function toggleAllCardHighlights(cardKey) {
+    const cardChips = document.querySelectorAll(`[id^="chip-${cardKey}-"]`);
+    const btnAll = document.getElementById(`btn-all-${cardKey}`);
+    
+    let allActive = true;
+    cardChips.forEach(chip => {
+      if (!chip.classList.contains('is-active')) allActive = false;
+    });
+
+    if (allActive) {
+      cardChips.forEach(chip => {
+        if (chip.classList.contains('is-active')) chip.click();
+      });
+      if (btnAll) btnAll.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 一鍵全部標示`;
+    } else {
+      cardChips.forEach(chip => {
+        if (!chip.classList.contains('is-active')) chip.click();
+      });
+      if (btnAll) btnAll.innerHTML = `<i data-lucide="eraser" class="w-3.5 h-3.5"></i> 清除全部標示`;
+    }
+    lucide.createIcons();
+  }
+
+  function readAloud(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    const text = el.innerText;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-TW';
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+    } else {
+      alert('您的瀏覽器不支援語音合成朗讀功能。');
+    }
+  }
+
+  // ==================== 2.1 圖三：對照表點選之後出現螢光筆答案 ====================
+  function revealAnswer(id) {
+    const code = id.replace('clue-ans-', '');
+    const btn = document.getElementById(`btn-reveal-${code}`);
+    const ans = document.getElementById(id);
+    if (btn && ans) {
+      btn.classList.add('hidden');
+      ans.classList.remove('hidden');
+    }
+  }
+
+  function toggleAllClueAnswers() {
+    const pills = document.querySelectorAll('.clue-ans-pill');
+    const btnToggle = document.getElementById('btn-toggle-clue-answers');
+    let anyHidden = false;
+    pills.forEach(p => {
+      if (p.classList.contains('hidden')) anyHidden = true;
+    });
+
+    if (anyHidden) {
+      pills.forEach(p => {
+        p.classList.remove('hidden');
+        const code = p.id.replace('clue-ans-', '');
+        const btn = document.getElementById(`btn-reveal-${code}`);
+        if (btn) btn.classList.add('hidden');
+      });
+      if (btnToggle) btnToggle.innerHTML = `<i data-lucide="eye-off" class="w-3.5 h-3.5"></i> 隱藏全部答案`;
+    } else {
+      pills.forEach(p => {
+        p.classList.add('hidden');
+        const code = p.id.replace('clue-ans-', '');
+        const btn = document.getElementById(`btn-reveal-${code}`);
+        if (btn) btn.classList.remove('hidden');
+      });
+      if (btnToggle) btnToggle.innerHTML = `<i data-lucide="highlighter" class="w-3.5 h-3.5"></i> 一鍵螢光揭曉答案`;
+    }
+    lucide.createIcons();
+  }
+
+  // ==================== 3. ADMINISTRATIVE MAP INSPECTOR ====================
+  const countyData = {
+    hualien: {
+      name: '花蓮縣',
+      alias: '東部大山大海 ｜ 洄瀾之鄉',
+      code: '文本 (甲)',
+      geo: '西倚壯麗的中央山脈，東臨浩瀚的太平洋。境內立霧溪切割大理石地層，形成鬼斧神工的太魯閣世界級峽谷奇觀。',
+      lit: '陳列《我的太魯閣》（散文名作）。',
+      keywords: '太魯閣峽谷、激越清澄的流水、灰藍色斷崖浮升、挺拔硬毅的群山、大自然深沉壯闊的永恆奧義。'
+    },
+    yunlin: {
+      name: '雲林縣',
+      alias: '臺灣糧倉農業大縣 ｜ 濁水溪南岸',
+      code: '文本 (乙)',
+      geo: '位於臺灣中西部嘉南平原北端，濁水溪流經北界。甘蔗田園、西螺大橋、糖廠小火車構成臺灣農業黃金年代的重要縮影。',
+      lit: '鍾文音《漫漫洪荒》（散文名作）。',
+      keywords: '西螺大橋紅腥色鐵欄杆、奔馳在甘蔗田園的五分車、濁水溪莽莽鄉愁。'
+    },
+    newtaipei: {
+      name: '新北市',
+      alias: '環抱首善之區 ｜ 山海共融之城',
+      code: '文本 (丙)',
+      geo: '東北角海岸依山傍海，瑞芳區九份與金瓜石曾為亞洲著名金都。狹窄盤旋的石階、石頭老屋與面朝大海的斜坡，人文氛圍濃郁。',
+      lit: '蔣勳《少年九份》（散文名作）。',
+      keywords: '石塊砌磊階梯、窄長陡斜巷道、石頭建房屋、東北角山城、黃昏如黃金般沉靜的大海、沉澱的真正富裕。'
+    },
+    kaohsiung: {
+      name: '高雄市',
+      alias: '海洋首都 ｜ 壯闊港都之城',
+      code: '文本 (丁)',
+      geo: '坐擁世界級高雄港與天然屏障壽山。西子灣北靠壽山、南臨高雄港門戶，長堤燈塔迎送各國巨舶，黃昏夕照絢爛萬千。',
+      lit: '余光中《西子灣在等你》（現代詩名篇）。',
+      keywords: '前景浩蕩海峽、後台巍峨壽山、長堤燈塔、七海巨舶、等待青春主角演出的壯闊舞臺。'
+    },
+    penghu: {
+      name: '澎湖縣',
+      alias: '海上明珠 ｜ 菊島玄武岩故鄉',
+      code: '文本 (戊)',
+      geo: '由近百座島嶼組成之火山玄武岩群島。先民就地取材堆砌石滬利用潮汐捕魚，七美雙心石滬宛如相扣雙環，兼具生態智慧與浪漫意象。',
+      lit: '賴文誠《菊島，七月》（現代詩名作）。',
+      keywords: '菊島、圈圈石滬、湛藍海水、雙子戒環、如潮汐般的心跳、甘心擱淺的游魚。'
+    },
+    taipei: {
+      name: '臺北市',
+      alias: '首都盆地 ｜ 文化與歷史薈萃',
+      code: '地理參考',
+      geo: '四面環山之盆地，淡水河穿流而過。城中老區與現代信義區交錯，文青咖啡與獨立書店林立。',
+      lit: '舒國治《臺北小吃札記》、林海音《城南舊事》等。',
+      keywords: '盆地山景、古蹟城門、城市漫遊。'
+    },
+    keelung: {
+      name: '基隆市',
+      alias: '雨港之都 ｜ 北臺灣門戶',
+      code: '地理參考',
+      geo: '三面環山一面臨海之天然良港，潮濕多雨，擁有豐富的海蝕地質與砲台歷史。',
+      lit: '鄭愁予《雨說》等詩作。',
+      keywords: '基隆嶼、廟口、海港漁火。'
+    },
+    taoyuan: {
+      name: '桃園市',
+      alias: '千塘之鄉 ｜ 國門之都',
+      code: '地理參考',
+      geo: '臺地地形，埤塘星羅棋布，臺灣國際機場所在。',
+      lit: '鍾肇政《魯冰花》等大河小說。',
+      keywords: '大漢溪、龍潭池、客家文化。'
+    },
+    hsinchu: {
+      name: '新竹縣市',
+      alias: '風城 ｜ 科技矽谷',
+      code: '地理參考',
+      geo: '九降風聞名，南寮漁港與客家古道交織。',
+      lit: '吳濁流《亞細亞的孤兒》等。',
+      keywords: '九降風、米粉貢丸、客家老街。'
+    },
+    miaoli: {
+      name: '苗栗縣',
+      alias: '山城 ｜ 桐花故鄉',
+      code: '地理參考',
+      geo: '丘陵地形為主，舊山線鐵道與木雕工藝傳承百年。',
+      lit: '客家現代詩與生態散文。',
+      keywords: '龍騰斷橋、勝興車站、油桐花。'
+    },
+    taichung: {
+      name: '臺中市',
+      alias: '文化城 ｜ 臺灣心臟',
+      code: '地理參考',
+      geo: '氣候宜人，柳川、綠川穿城，兼具自然大坑山區與港口梧棲。',
+      lit: '楊逵《送報伕》等。',
+      keywords: '中央山脈、中社花市、高美濕地。'
+    },
+    changhua: {
+      name: '彰化縣',
+      alias: '半線故都 ｜ 八卦山麓',
+      code: '地理參考',
+      geo: '八卦臺地與彰化平原，鹿港小鎮見證「一府二鹿三艋舺」之昔日風華。',
+      lit: '賴和（臺灣新文學之父）故鄉。',
+      keywords: '八卦山大佛、鹿港九曲巷、濁水溪北岸。'
+    },
+    nantou: {
+      name: '南投縣',
+      alias: '臺灣唯二不靠海縣市 ｜ 玉山群嶽',
+      code: '地理參考',
+      geo: '玉山、日月潭所在地，中央山脈雄踞，高山茶園與原住民文化豐富。',
+      lit: '布農族文學與山林寫作。',
+      keywords: '玉山主峰、日月潭、清境合歡山。'
+    },
+    chiayi: {
+      name: '嘉義縣市',
+      alias: '阿里山門戶 ｜ 諸羅古城',
+      code: '地理參考',
+      geo: '阿里山森林鐵路與北回歸線穿過，嘉南平原農產豐饒。',
+      lit: '張文環文學、阿里山詩抄。',
+      keywords: '阿里山神木、雲海日出、鐵道。'
+    },
+    tainan: {
+      name: '臺南市',
+      alias: '文化古都 ｜ 臺灣歷史源頭',
+      code: '地理參考',
+      geo: '臺灣歷史文化發祥地，古蹟廟宇密度全臺第一，美食小吃聞名。',
+      lit: '葉石濤名言：「這是個適合人們做夢、幹活、戀愛、結婚，悠然過日子的好地方。」',
+      keywords: '安平古堡、赤崁樓、孔廟、鹽田。'
+    },
+    pingtung: {
+      name: '屏東縣',
+      alias: '國境之南 ｜ 熱帶陽光之鄉',
+      code: '地理參考',
+      geo: '臺灣最南端，大武山與墾丁珊瑚礁海岸，落山風與洋流環繞。',
+      lit: '陳冠學《田園之秋》、李敏勇詩作。',
+      keywords: '鵝鑾鼻燈塔、大武山、墾丁海濱。'
+    },
+    yilan: {
+      name: '宜蘭縣',
+      alias: '雨水之鄉 ｜ 蘭陽平原',
+      code: '地理參考',
+      geo: '三面背山一面臨海，龜山島守護蘭陽平原，水田水圳縱橫。',
+      lit: '吳敏顯《老宜蘭的歲月痕跡》、黃春明文學。',
+      keywords: '龜山島、冬山河、蘭陽溪。'
+    },
+    taitung: {
+      name: '臺東縣',
+      alias: '後山日光 ｜ 太平洋之濱',
+      code: '地理參考',
+      geo: '花東縱谷與海岸山脈並行，三仙台、綠島、蘭嶼點綴其間。',
+      lit: '夏曼・藍波安海洋文學。',
+      keywords: '伯朗大道、金針山、太平洋長浪。'
+    },
+    kinmen: {
+      name: '金門縣',
+      alias: '閩南僑鄉 ｜ 戰地坑道島嶼',
+      code: '離島特區',
+      geo: '花崗岩島嶼，紅磚燕尾古厝與戰地坑道碉堡並存。',
+      lit: '洛夫《石室之死亡》在金門太武山坑道寫就。',
+      keywords: '風獅爺、太武山、莒光樓。'
+    },
+    matsu: {
+      name: '連江縣(馬祖)',
+      alias: '閩東之珠 ｜ 藍眼淚奇蹟',
+      code: '離島特區',
+      geo: '花崗岩斷崖峭壁、芹壁聚落石屋，春夏之際藍眼淚夜光璀璨。',
+      lit: '謝昭華馬祖地誌詩文。',
+      keywords: '芹壁聚落、藍眼淚、北海坑道。'
+    }
+  };
+
+  function inspectCounty(key) {
+    const data = countyData[key];
+    if (!data) return;
+
+    document.querySelectorAll('.county-polygon').forEach(p => p.classList.remove('county-active'));
+    const poly = document.getElementById(`svg-county-${key}`);
+    if (poly) poly.classList.add('county-active');
+
+    document.getElementById('dossier-county-name').textContent = data.name;
+    document.getElementById('dossier-alias').textContent = data.alias;
+    document.getElementById('dossier-code').textContent = data.code;
+    document.getElementById('dossier-geo').innerHTML = `<b>📍 地理格局：</b>${data.geo}`;
+    document.getElementById('dossier-lit').innerHTML = `<b>📚 文學關聯：</b>${data.lit}`;
+    document.getElementById('dossier-keywords').textContent = data.keywords;
+    document.getElementById('map-hint-text').textContent = `目前選取：${data.name}`;
+  }
+
+  function switchMapMode(mode) {
+    const btnVector = document.getElementById('btn-map-vector');
+    const btnSheet = document.getElementById('btn-map-sheet');
+    const vWrapper = document.getElementById('vector-map-wrapper');
+    const sWrapper = document.getElementById('sheet-map-wrapper');
+
+    if (mode === 'vector') {
+      btnVector.className = 'px-3 py-1.5 rounded-lg bg-white text-purple-800 shadow-sm transition-all font-bold';
+      btnSheet.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all font-semibold';
+      vWrapper.classList.remove('hidden');
+      sWrapper.classList.add('hidden');
+    } else {
+      btnSheet.className = 'px-3 py-1.5 rounded-lg bg-white text-purple-800 shadow-sm transition-all font-bold';
+      btnVector.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all font-semibold';
+      vWrapper.classList.add('hidden');
+      sWrapper.classList.remove('hidden');
+    }
+  }
+
+  function preselectPinFromCounty() {
+    const cName = document.getElementById('dossier-county-name').textContent.trim();
+    if (cName.includes('花蓮')) selectPinCard('甲');
+    else if (cName.includes('雲林')) selectPinCard('乙');
+    else if (cName.includes('新北')) selectPinCard('丙');
+    else if (cName.includes('高雄')) selectPinCard('丁');
+    else if (cName.includes('澎湖')) selectPinCard('戊');
+  }
+
+  // ==================== 4. INTERACTIVE PIN CHALLENGE ====================
+  const correctMatch = {
+    '甲': 'hualien',
+    '乙': 'yunlin',
+    '丙': 'newtaipei',
+    '丁': 'kaohsiung',
+    '戊': 'penghu'
+  };
+
+  const pinDetails = {
+    '甲': { title: '陳列《我的太魯閣》', county: '花蓮縣', color: '#0284c7' },
+    '乙': { title: '鍾文音《漫漫洪荒》', county: '雲林縣', color: '#d97706' },
+    '丙': { title: '蔣勳《少年九份》', county: '新北市', color: '#6366f1' },
+    '丁': { title: '余光中《西子灣在等你》', county: '高雄市', color: '#dc2626' },
+    '戊': { title: '賴文誠《菊島，七月》', county: '澎湖縣', color: '#16a34a' }
+  };
+
+  let selectedPinCode = null;
+  let matchedResults = {};
+  let currentScore = 0;
+
+  function selectPinCard(code) {
+    if (Object.values(matchedResults).includes(code)) return;
+
+    selectedPinCode = code;
+    document.querySelectorAll('.draggable-pin').forEach(el => el.classList.remove('pin-selected'));
+    const card = document.getElementById(`pin-card-${code}`);
+    if (card) card.classList.add('pin-selected');
+
+    const prompt = document.getElementById('pin-prompt-msg');
+    prompt.innerHTML = `<span class="text-purple-700 font-bold">已選取【${code}】${pinDetails[code].title}，請點選地圖上的目標行政區！</span>`;
+  }
+
+  function handleZoneClick(countyId) {
+    if (!selectedPinCode) {
+      alert('請先在右側「待打卡標籤庫」中點選一張打卡小卡！');
+      return;
+    }
+    verifyPlacement(selectedPinCode, countyId);
+  }
+
+  function handleDragStart(ev, code) {
+    selectedPinCode = code;
+    ev.dataTransfer.setData('text/plain', code);
+    selectPinCard(code);
+  }
+
+  function handleDragOver(ev) {
+    ev.preventDefault();
+  }
+
+  function handleDrop(ev, countyId) {
+    ev.preventDefault();
+    const code = ev.dataTransfer.getData('text/plain') || selectedPinCode;
+    if (code) {
+      verifyPlacement(code, countyId);
+    }
+  }
+
+  function playTone(freq = 600, duration = 0.15) {
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch(e) {}
+  }
+
+  function verifyPlacement(code, targetCountyId) {
+    const expectedCounty = correctMatch[code];
+    const toast = document.getElementById('drop-feedback-toast');
+    const toastText = document.getElementById('drop-feedback-text');
+
+    if (targetCountyId === expectedCounty) {
+      matchedResults[targetCountyId] = code;
+      currentScore += 20;
+      playTone(880, 0.2);
+
+      renderSvgSlot(targetCountyId, code);
+
+      const card = document.getElementById(`pin-card-${code}`);
+      if (card) {
+        card.classList.remove('pin-selected');
+        card.classList.add('opacity-40', 'pointer-events-none', 'bg-emerald-50', 'border-emerald-300');
+        card.innerHTML += `<span class="text-xs font-black text-emerald-700 flex items-center gap-1"><i data-lucide="check" class="w-4 h-4"></i> 已完成</span>`;
+      }
+
+      const count = Object.keys(matchedResults).length;
+      document.getElementById('challenge-progress-count').textContent = `${count} / 5`;
+      document.getElementById('challenge-score').textContent = currentScore;
+
+      toast.className = 'mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-2';
+      toastText.textContent = `🎯 太棒了！【${code}】${pinDetails[code].title} 正確打卡於 ${pinDetails[code].county}！(+20分)`;
+      toast.classList.remove('hidden');
+
+      selectedPinCode = null;
+      document.getElementById('pin-prompt-msg').textContent = '請繼續選取下一張小卡進行配對！';
+      lucide.createIcons();
+
+      if (count === 5) {
+        triggerVictory();
+      }
+    } else {
+      playTone(280, 0.25);
+      toast.className = 'mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center gap-2';
+      toastText.textContent = `❌ 哎呀！這個作品描述的地景不是這裡喔，請再仔細閱讀文本線索再試試看！`;
+      toast.classList.remove('hidden');
+    }
+  }
+
+  function renderSvgSlot(countyId, code) {
+    const slot = document.getElementById(`slot-${countyId}`);
+    if (!slot) return;
+    const poly = document.getElementById(`drop-poly-${countyId}`);
+    if (poly) {
+      poly.setAttribute('fill', '#dcfce7');
+      poly.setAttribute('stroke', '#16a34a');
+      poly.setAttribute('stroke-width', '2.5');
+    }
+
+    slot.innerHTML = `
+      <g class="pin-pulse">
+        <circle cx="15" cy="15" r="14" fill="#9333ea" stroke="#ffffff" stroke-width="2" />
+        <text x="15" y="20" font-size="12" font-weight="900" fill="#ffffff" text-anchor="middle" font-family="'Noto Serif TC', serif">${code}</text>
+      </g>
+    `;
+    slot.classList.remove('hidden');
+  }
+
+  function triggerVictory() {
+    document.getElementById('victory-card').classList.remove('hidden');
+    if (typeof confetti === 'function') {
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }
+  }
+
+  function resetPinChallenge() {
+    matchedResults = {};
+    currentScore = 0;
+    selectedPinCode = null;
+    document.getElementById('challenge-progress-count').textContent = '0 / 5';
+    document.getElementById('challenge-score').textContent = '0';
+    document.getElementById('victory-card').classList.add('hidden');
+    document.getElementById('drop-feedback-toast').classList.add('hidden');
+    document.getElementById('pin-prompt-msg').textContent = '請先在右側點選或拖曳一張打卡小卡';
+
+    ['newtaipei', 'yunlin', 'kaohsiung', 'hualien', 'penghu'].forEach(c => {
+      const slot = document.getElementById(`slot-${c}`);
+      if (slot) slot.classList.add('hidden');
+      const poly = document.getElementById(`drop-poly-${c}`);
+      if (poly) {
+        poly.setAttribute('fill', '#f1f5f9');
+        poly.setAttribute('stroke', '#cbd5e1');
+        poly.setAttribute('stroke-width', '2');
+      }
+    });
+
+    const container = document.getElementById('pins-container');
+    container.innerHTML = `
+      <div id="pin-card-甲" draggable="true" ondragstart="handleDragStart(event, '甲')" onclick="selectPinCard('甲')"
+           class="draggable-pin p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 shadow-sm flex items-center justify-between group">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-800 font-serif font-black flex items-center justify-center text-xs">甲</span>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900 group-hover:text-purple-700 transition-colors">陳列《我的太魯閣》</h4>
+            <p class="text-xs text-slate-500">太魯閣、斷崖浮升、立霧溪</p>
+          </div>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-semibold group-hover:bg-purple-600 group-hover:text-white transition-all">配對花蓮</span>
+      </div>
+
+      <div id="pin-card-乙" draggable="true" ondragstart="handleDragStart(event, '乙')" onclick="selectPinCard('乙')"
+           class="draggable-pin p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 shadow-sm flex items-center justify-between group">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-800 font-serif font-black flex items-center justify-center text-xs">乙</span>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900 group-hover:text-purple-700 transition-colors">鍾文音《漫漫洪荒》</h4>
+            <p class="text-xs text-slate-500">西螺大橋、濁水溪、甘蔗田</p>
+          </div>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-semibold group-hover:bg-purple-600 group-hover:text-white transition-all">配對雲林</span>
+      </div>
+
+      <div id="pin-card-丙" draggable="true" ondragstart="handleDragStart(event, '丙')" onclick="selectPinCard('丙')"
+           class="draggable-pin p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 shadow-sm flex items-center justify-between group">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-800 font-serif font-black flex items-center justify-center text-xs">丙</span>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900 group-hover:text-purple-700 transition-colors">蔣勳《少年九份》</h4>
+            <p class="text-xs text-slate-500">東北角山城、石階、黃金大海</p>
+          </div>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-semibold group-hover:bg-purple-600 group-hover:text-white transition-all">配對新北</span>
+      </div>
+
+      <div id="pin-card-丁" draggable="true" ondragstart="handleDragStart(event, '丁')" onclick="selectPinCard('丁')"
+           class="draggable-pin p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 shadow-sm flex items-center justify-between group">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-red-100 text-red-800 font-serif font-black flex items-center justify-center text-xs">丁</span>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900 group-hover:text-purple-700 transition-colors">余光中《西子灣在等你》</h4>
+            <p class="text-xs text-slate-500">壽山後台、長堤燈塔、海峽浩蕩</p>
+          </div>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-semibold group-hover:bg-purple-600 group-hover:text-white transition-all">配對高雄</span>
+      </div>
+
+      <div id="pin-card-戊" draggable="true" ondragstart="handleDragStart(event, '戊')" onclick="selectPinCard('戊')"
+           class="draggable-pin p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 shadow-sm flex items-center justify-between group">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 font-serif font-black flex items-center justify-center text-xs">戊</span>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900 group-hover:text-purple-700 transition-colors">賴文誠《菊島，七月》</h4>
+            <p class="text-xs text-slate-500">菊島、圈圈石滬、雙子戒環</p>
+          </div>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-semibold group-hover:bg-purple-600 group-hover:text-white transition-all">配對澎湖</span>
+      </div>
+    `;
+    lucide.createIcons();
+  }
+
+  // ==================== 5. FORMATION QUIZ SYSTEM ====================
+  const quizQuestions = [
+    {
+      category: '地景特徵判讀',
+      title: '在陳列《我的太魯閣》中，作者描繪「裸露的灰藍色的斷崖浮升……激烈地無聲噴騰」，此處所描寫的具體自然地理景觀為何？',
+      options: [
+        'A. 花蓮立霧溪下切大理石岩層所形成之崇山深谷絕壁與煙雲',
+        'B. 阿里山祝山觀日平臺上的原始紅檜神木群落',
+        'C. 墾丁國家公園風吹沙海岸的珊瑚礁崩崖',
+        'D. 澎湖七美玄武岩柱狀節理海蝕平臺'
+      ],
+      correct: 0,
+      explanation: '太魯閣國家公園以立霧溪切穿大理石岩層形成之峽谷斷崖聞名，作者以「灰藍色斷崖」、「挺拔硬毅」的大山與煙霧烘托出東部自然之壯闊大美。'
+    },
+    {
+      category: '歷史地標意象',
+      title: '鍾文音《漫漫洪荒》中寫到：「日落裡透著紅腥色鐵欄杆的……」，此處所指的臺灣歷史交通地標為何？',
+      options: [
+        'A. 臺北關渡大橋',
+        'B. 橫跨彰化與雲林濁水溪的西螺大橋',
+        'C. 跨越高屏溪的下淡水溪鐵橋',
+        'D. 宜蘭南方澳跨海大橋'
+      ],
+      correct: 1,
+      explanation: '西螺大橋橫跨濁水溪，曾為遠東第一長橋，其鮮明之紅色鋼架桁架（紅腥色鐵欄杆）是雲林人成長的重要視覺記憶。'
+    },
+    {
+      category: '文學雙關與象徵',
+      title: '蔣勳《少年九份》描述黃昏時分在向西的斜坡上可見「沉靜如黃金一般的大海」，文中的「黃金」具有哪兩層深刻象徵意涵？',
+      options: [
+        'A. 海水污染造成的金黃沉積物與海中金目鱸魚群',
+        'B. 採金時代的暴富炫耀與現代觀光金飾商店',
+        'C. 夕陽落日映照海面的燦爛波光，以及九份昔日淘金歲月所沉澱的心靈精神財富',
+        'D. 臺灣東北角海岸豐富的天然氣與深海黃金礦藏'
+      ],
+      correct: 2,
+      explanation: '蔣勳善於在山海景致中融入歷史滄桑，「黃金大海」兼具黃昏斜陽波光的視覺寫實，以及採金繁華落盡後沉澱為心靈美學的「精神富裕」。'
+    },
+    {
+      category: '修辭與劇場隱喻',
+      title: '余光中在《西子灣在等你》一詩中，以壯闊宏大的「劇場舞臺」為全詩核心隱喻，其中將何者比喻為「巍峨的後台」？',
+      options: [
+        'A. 高雄壽山（柴山）',
+        'B. 高雄旗津燈塔',
+        'C. 國立中山大學體育館',
+        'D. 屏東大武山'
+      ],
+      correct: 0,
+      explanation: '全詩空間佈局：「海峽浩蕩是前景，壽山巍峨是後台，日月與眾星是大壁畫」，將高雄山海之形勝立體化為大劇院。'
+    },
+    {
+      category: '海洋人文景觀',
+      title: '賴文誠在《菊島，七月》中寫道「彷彿我們是一只有著，淺淺憂鬱的雙子戒環」，詩句所吟詠的澎湖代表性人文漁撈景觀為？',
+      options: [
+        'A. 馬公外海的海上箱網養殖場',
+        'B. 望安綠蠵龜產卵生態保護區',
+        'C. 跨海大橋下的激流浪花',
+        'D. 七美島著名的雙心石滬'
+      ],
+      correct: 3,
+      explanation: '澎湖先民利用玄武岩砌築石滬捕魚，七美鄉之「雙心石滬」兩心相連造型如指環，在詩人筆下化為象徵愛戀相扣的「雙子戒環」。'
+    },
+    {
+      category: '綜合走讀規劃',
+      title: '（綜合判讀題）若學校國文科規劃一趟「臺灣文學地景環島走讀走讀之旅」，行程路線依序為：【新北九份山城 ➔ 雲林西螺平原 ➔ 高雄西子灣畔 ➔ 澎湖菊島石滬 ➔ 花蓮太魯閣峽谷】，則對應的文本閱讀學習順序應為？',
+      options: [
+        'A. 甲 ➔ 乙 ➔ 丙 ➔ 丁 ➔ 戊',
+        'B. 丙 ➔ 乙 ➔ 丁 ➔ 戊 ➔ 甲',
+        'C. 戊 ➔ 丁 ➔ 丙 ➔ 乙 ➔ 甲',
+        'D. 乙 ➔ 丙 ➔ 甲 ➔ 丁 ➔ 戊'
+      ],
+      correct: 1,
+      explanation: '新北九份(丙) ➔ 雲林西螺濁水溪(乙) ➔ 高雄西子灣(丁) ➔ 澎湖菊島石滬(戊) ➔ 花蓮太魯閣(甲)，故正確順序為 丙 ➔ 乙 ➔ 丁 ➔ 戊 ➔ 甲。'
+    }
+  ];
+
+  let currentQuizIdx = 0;
+  let currentQuizScore = 0;
+
+  function loadQuizQuestion(idx) {
+    if (idx >= quizQuestions.length) {
+      document.getElementById('quiz-options-container').classList.add('hidden');
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+      document.getElementById('quiz-question-title').parentElement.classList.add('hidden');
+      document.getElementById('quiz-result-box').classList.remove('hidden');
+      document.getElementById('quiz-final-score').textContent = `${currentQuizScore} 分`;
+
+      let evalText = '';
+      if (currentQuizScore === 100) evalText = '🏆 滿分！太厲害了！你對臺灣文學地景的地理、人文與修辭掌握得無懈可擊，是真正的臺灣文青大師！';
+      else if (currentQuizScore >= 80) evalText = '🌟 表現優異！你對臺灣各大文學名作已具備高度素養，能精準洞察地貌與文字之美！';
+      else evalText = '💪 繼續加油！建議回顧「飛閱視界」影音與「文青解碼」螢光筆特訓，再次體會各名篇的精妙處！';
+      document.getElementById('quiz-final-text').textContent = evalText;
+      return;
+    }
+
+    const q = quizQuestions[idx];
+    document.getElementById('quiz-curr-idx').textContent = idx + 1;
+    document.getElementById('quiz-total-idx').textContent = quizQuestions.length;
+    document.getElementById('quiz-score-val').textContent = currentQuizScore;
+    document.getElementById('quiz-tag').textContent = q.category;
+    document.getElementById('quiz-question-title').textContent = q.title;
+
+    const optBox = document.getElementById('quiz-options-container');
+    optBox.innerHTML = '';
+    optBox.classList.remove('hidden');
+    document.getElementById('quiz-feedback-box').classList.add('hidden');
+
+    q.options.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt-btn w-full p-4 rounded-2xl bg-white border border-slate-200 hover:border-purple-300 hover:bg-purple-50/50 text-left text-xs sm:text-sm font-medium text-slate-800 transition-all flex items-start gap-3 shadow-sm';
+      btn.innerHTML = `<span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">${String.fromCharCode(65 + oIdx)}</span><span>${optText}</span>`;
+      btn.onclick = () => selectQuizAnswer(oIdx, q.correct, q.explanation);
+      optBox.appendChild(btn);
+    });
+  }
+
+  function selectQuizAnswer(chosenIdx, correctIdx, explanation) {
+    const btns = document.querySelectorAll('.quiz-opt-btn');
+    btns.forEach(b => b.classList.add('pointer-events-none'));
+
+    const fbBox = document.getElementById('quiz-feedback-box');
+    const fbTitle = document.getElementById('quiz-feedback-title');
+    const fbExp = document.getElementById('quiz-feedback-explanation');
+
+    if (chosenIdx === correctIdx) {
+      btns[chosenIdx].classList.remove('bg-white', 'border-slate-200');
+      btns[chosenIdx].classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+      currentQuizScore += Math.round(100 / quizQuestions.length);
+      document.getElementById('quiz-score-val').textContent = currentQuizScore;
+
+      fbBox.className = 'p-4 rounded-2xl border bg-emerald-50/80 border-emerald-200 text-emerald-900 text-xs leading-relaxed space-y-2';
+      fbTitle.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i> 回答完全正確！`;
+    } else {
+      btns[chosenIdx].classList.remove('bg-white', 'border-slate-200');
+      btns[chosenIdx].classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+      btns[correctIdx].classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+
+      fbBox.className = 'p-4 rounded-2xl border bg-rose-50/80 border-rose-200 text-rose-900 text-xs leading-relaxed space-y-2';
+      fbTitle.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 text-rose-600"></i> 答案不正確喔！正確答案是 (${String.fromCharCode(65 + correctIdx)})`;
+    }
+
+    fbExp.textContent = explanation;
+    fbBox.classList.remove('hidden');
+    lucide.createIcons();
+  }
+
+  function nextQuizQuestion() {
+    currentQuizIdx++;
+    loadQuizQuestion(currentQuizIdx);
+  }
+
+  function restartQuiz() {
+    currentQuizIdx = 0;
+    currentQuizScore = 0;
+    document.getElementById('quiz-result-box').classList.add('hidden');
+    document.getElementById('quiz-question-title').parentElement.classList.remove('hidden');
+    loadQuizQuestion(0);
+  }
+
+  loadQuizQuestion(0);
+
+  // ==================== 6. TEACHER MODAL (圖二：點擊直接出現下載視窗) ====================
+  function openTeacherModal() {
+    document.getElementById('teacher-modal').classList.remove('hidden');
+    lucide.createIcons();
+  }
+
+  function closeTeacherModal() {
+    document.getElementById('teacher-modal').classList.add('hidden');
+  }
+
+  // ==================== 7. LIGHTBOX MODAL ====================
+  function openImageLightbox(src, caption) {
+    const box = document.getElementById('image-lightbox');
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-caption').textContent = caption;
+    box.classList.remove('hidden');
+  }
+
+  function closeImageLightbox() {
+    document.getElementById('image-lightbox').classList.add('hidden');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeImageLightbox();
+      closeTeacherModal();
+    }
+  });
+</script>
+</body>
+</html>

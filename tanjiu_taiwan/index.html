@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>八下閱思龍門・探究臺灣 教學指引與布展工作坊</title>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            amberland: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              500: '#f59e0b',
+              700: '#b45309',
+            },
+            taiwan: {
+              clay: '#c2410c', // 磚瓦紅
+              forest: '#14532d', // 山林深綠
+              ocean: '#0369a1', // 蔚藍海域
+              paper: '#fdfbf7', // 暖米宣紙底色
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      font-family: 'Noto Sans TC', sans-serif;
+      color: #1e293b;
+      background-image: radial-gradient(#e2e8f0 0.8px, transparent 0.8px);
+      background-size: 24px 24px;
+    }
+    .font-serif-title {
+      font-family: 'Noto Serif TC', serif;
+    }
+    .custom-shadow {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    /* 列印樣式優化 */
+    @media print {
+      header, footer, .no-print, #nav-menu {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+        background-image: none !important;
+        color: black !important;
+      }
+      .print-page-break {
+        page-break-before: always;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg, .custom-shadow {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- ==================== STICKY HEADER (完全遵循 yuesilongmen-web-title-spec) ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand & Title (閱思龍門標準品牌標題) -->
+      <div class="flex items-center space-x-3">
+        <a href="#hero" class="flex items-center space-x-2 group">
+          <img src="assets/badge-yuesilongmen.png" alt="閱思龍門" class="w-10 h-10 object-contain rounded-full shadow-sm group-hover:rotate-12 transition-transform duration-300">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="font-serif font-bold text-lg sm:text-xl text-slate-900 tracking-wide">探究臺灣</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">八下閱思龍門・看見臺灣</span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-medium hidden md:block">以六何法深究島嶼脈絡・發想臺灣博覽會創意布展</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav id="nav-menu" class="hidden lg:flex items-center space-x-1 font-medium text-sm text-slate-600">
+        <a href="#step1-issue" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition">① 議題與子題</a>
+        <a href="#step2-5w1h" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition">② 六何法透鏡</a>
+        <a href="#step3-blueprint" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition">③ 探究架構圖</a>
+        <a href="#step4-expo" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition">④ 博覽會布展</a>
+        <a href="#workshop-section" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition shadow-sm ml-2 flex items-center gap-1.5">
+          <i class="fa-solid fa-pen-ruler"></i> 小組工作坊
+        </a>
+        <a href="[八下閱思龍門]探究臺灣_學習單.pdf" download="[八下閱思龍門]探究臺灣_學習單.pdf" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-semibold transition shadow-sm flex items-center gap-1.5 ml-1" title="點擊下載【探究臺灣】學習單 PDF">
+          <i class="fa-solid fa-file-pdf"></i> 下載學習單
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex items-center lg:hidden">
+        <a href="#workshop-section" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-semibold mr-1.5">
+          工作坊
+        </a>
+        <a href="[八下閱思龍門]探究臺灣_學習單.pdf" download="[八下閱思龍門]探究臺灣_學習單.pdf" target="_blank" class="px-2.5 py-1 rounded-md bg-amber-500 text-white text-xs font-semibold mr-2 flex items-center gap-1">
+          <i class="fa-solid fa-file-pdf"></i> 學習單
+        </a>
+        <button id="mobileMenuBtn" class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileDropdown" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
+      <a href="#step1-issue" class="block py-1.5 text-sm font-medium text-slate-700 hover:text-emerald-600">① 議題與子題</a>
+      <a href="#step2-5w1h" class="block py-1.5 text-sm font-medium text-slate-700 hover:text-emerald-600">② 六何法透鏡</a>
+      <a href="#step3-blueprint" class="block py-1.5 text-sm font-medium text-slate-700 hover:text-emerald-600">③ 探究架構圖</a>
+      <a href="#step4-expo" class="block py-1.5 text-sm font-medium text-slate-700 hover:text-emerald-600">④ 博覽會布展</a>
+      <a href="#workshop-section" class="block py-1.5 text-sm font-semibold text-emerald-600 flex items-center gap-1.5">
+        <i class="fa-solid fa-pen-ruler"></i> 小組工作坊實作
+      </a>
+      <a href="[八下閱思龍門]探究臺灣_學習單.pdf" download="[八下閱思龍門]探究臺灣_學習單.pdf" target="_blank" class="block py-1.5 text-sm font-semibold text-amber-700 flex items-center gap-1.5">
+        <i class="fa-solid fa-file-pdf"></i> 下載【探究臺灣】學習單 (PDF)
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative overflow-hidden pt-10 pb-16 md:pt-14 md:pb-20 border-b border-slate-200 bg-gradient-to-b from-emerald-50/60 via-white to-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100/90 text-emerald-900 border border-emerald-200 mb-4 shadow-sm">
+          <i class="fa-solid fa-compass text-emerald-600"></i> 八年級下學期第 15-17 週數位閱讀與專案探究
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 font-serif-title tracking-tight mb-4 leading-tight">
+          從島嶼發現問題，<br class="hidden sm:inline">用<span class="text-emerald-700 underline decoration-emerald-300 decoration-wavy decoration-4 underline-offset-8">探究架構</span>策展臺灣
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto mb-8 font-normal">
+          我們生活在美麗的臺灣，但你是否曾深入探究身邊的土地、生態、飲食與文化挑戰？本單元將帶領各組運用<strong class="text-slate-800 font-semibold">六何法 (5W1H)</strong>，將關心的議題拆解成具體的探究子題，並在期末的<strong class="text-emerald-800 font-semibold">「臺灣博覽會」</strong>化身熱血策展人，向全校展現你們的洞見！
+        </p>
+
+        <!-- Action Quick Links -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="#workshop-section" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-base shadow-md hover:shadow-lg transition">
+            <i class="fa-solid fa-users"></i> 開始小組協作與布展規劃
+          </a>
+          <a href="#step1-issue" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-medium text-base shadow-sm transition">
+            <i class="fa-solid fa-compass text-emerald-600"></i> 瀏覽四大探究關卡
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Metrics / Features -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12 max-w-4xl mx-auto">
+        <div class="bg-white/80 backdrop-blur rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center space-x-3">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl flex-shrink-0">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <div>
+            <div class="font-bold text-slate-800 text-sm">任務一：定義問題</div>
+            <div class="text-xs text-slate-500">訂定核心大問題與3個向度子題</div>
+          </div>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center space-x-3">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl flex-shrink-0">
+            <i class="fa-solid fa-diagram-project"></i>
+          </div>
+          <div>
+            <div class="font-bold text-slate-800 text-sm">任務二：六何探究架構</div>
+            <div class="text-xs text-slate-500">運用 5W1H 深度剖析並繪製樹狀圖</div>
+          </div>
+        </div>
+
+        <div class="bg-white/80 backdrop-blur rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center space-x-3">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl flex-shrink-0">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div>
+            <div class="font-bold text-slate-800 text-sm">任務三：博覽會布展</div>
+            <div class="text-xs text-slate-500">展位命名、三折板、五感互動體驗</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 1: ISSUE DISCOVERY & SUB-QUESTIONS ==================== -->
+  <section id="step1-issue" class="py-16 bg-slate-50/50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 關卡一・議題雷達與問題定義
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold font-serif-title text-slate-900">
+            精準鎖定臺灣議題，訂定「核心大問題」與「三層次子題」
+          </h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+            探究不是泛泛抄資料，而是提出一個<strong class="text-slate-800">「有爭議、有價值、需要深思解方」</strong>的大問題，再拆成三個面向逐層推進。
+          </p>
+        </div>
+        <div class="flex-shrink-0">
+          <span class="text-xs bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium">
+            💡 點選下方範例，可自動載入至工作區！
+          </span>
+        </div>
+      </div>
+
+      <!-- Problem-Setting Rule Explanations -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-emerald-700 text-lg font-bold mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> 避免「題目太廣」
+          </div>
+          <div class="text-xs text-slate-600 space-y-2">
+            <p><span class="text-rose-600 font-semibold">❌ 迷思範例：</span>「臺灣的海洋污染問題」（太大太廣，不知從何查起）</p>
+            <p><span class="text-emerald-700 font-semibold">⭕ 聚焦優化：</span>「東北角海域廢棄漁網與刺網對底棲生態的衝擊與清除困境」</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-emerald-700 text-lg font-bold mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-circle-question text-blue-500"></i> 避免「只有事實答案」
+          </div>
+          <div class="text-xs text-slate-600 space-y-2">
+            <p><span class="text-rose-600 font-semibold">❌ 迷思範例：</span>「石虎住在哪裡？臺灣有多少隻石虎？」（Google一秒查到數字，缺乏探究深度）</p>
+            <p><span class="text-emerald-700 font-semibold">⭕ 聚焦優化：</span>「苗栗淺山石虎路殺熱點，在農路開發與動物通道設計上如何取得平衡？」</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-emerald-700 text-lg font-bold mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-sitemap text-indigo-500"></i> 三向度子題開展金三角
+          </div>
+          <div class="text-xs text-slate-600 space-y-1">
+            <p><strong>子題 1 (現況與現象)：</strong>到底發生了什麼？問題的嚴重程度與爭議焦點在哪？</p>
+            <p><strong>子題 2 (深層成因)：</strong>為什麼會這樣？牽涉到哪些利害關係人與結構難題？</p>
+            <p><strong>子題 3 (行動解方)：</strong>目前有何嘗試？我們青少年公民可以如何推動改變？</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Big Taiwanese Themes Gallery -->
+      <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-lightbulb text-amber-500"></i> 六大臺灣探究範例資料庫（點擊「載入此範本」可直接在工作坊演練）
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="topic-gallery">
+        
+        <!-- Topic 1: Ecology -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 card-hover shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">生態保育</span>
+              <span class="text-xs text-slate-400">主題 01</span>
+            </div>
+            <h4 class="font-bold text-base text-slate-900 mb-2">石虎的夜行哀歌：苗栗淺山棲地與路殺防制</h4>
+            <div class="text-xs text-slate-600 space-y-2 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <p><strong>🎯 核心大問題：</strong>在鄉村道路擴建與生態廊道之間，苗栗淺山如何實現石虎與人類的安全共存？</p>
+              <ul class="list-disc list-inside text-slate-500 space-y-1">
+                <li>子題1：苗栗淺山石虎路殺頻繁發生的時空分布與關鍵熱點？</li>
+                <li>子題2：農路拓寬開發背後的地方需求與動保團體的爭端成因？</li>
+                <li>子題3：聲光圍欄、動物地下通道與「石虎米」友善農作的實際效益？</li>
+              </ul>
+            </div>
+          </div>
+          <button onclick="loadPresetTopic(0)" class="w-full py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 text-xs font-semibold border border-emerald-200 transition text-center flex items-center justify-center gap-1">
+            <i class="fa-solid fa-file-import"></i> 載入此範本至小組工作坊
+          </button>
+        </div>
+
+        <!-- Topic 2: Tea & Agriculture -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 card-hover shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900">飲食風土</span>
+              <span class="text-xs text-slate-400">主題 02</span>
+            </div>
+            <h4 class="font-bold text-base text-slate-900 mb-2">神農茶香新篇章：臺灣高山茶轉型與青年返鄉</h4>
+            <div class="text-xs text-slate-600 space-y-2 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <p><strong>🎯 核心大問題：</strong>面對手搖飲進口混茶與採茶工老齡化，臺灣傳統茶園如何透過文創與精品化逆轉勝？</p>
+              <ul class="list-disc list-inside text-slate-500 space-y-1">
+                <li>子題1：外來茶混充高山茶對臺灣在地茶農造成的經濟與信譽衝擊？</li>
+                <li>子題2：採茶工高齡化斷層的困境，以及青年返鄉接班面臨的技術門檻？</li>
+                <li>子題3：產地身分證(溯源系統)、精品茶包裝與食農體驗的創新契機？</li>
+              </ul>
+            </div>
+          </div>
+          <button onclick="loadPresetTopic(1)" class="w-full py-2 px-3 rounded-lg bg-amber-50 hover:bg-amber-600 hover:text-white text-amber-800 text-xs font-semibold border border-amber-200 transition text-center flex items-center justify-center gap-1">
+            <i class="fa-solid fa-file-import"></i> 載入此範本至小組工作坊
+          </button>
+        </div>
+
+        <!-- Topic 3: Heritage -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 card-hover shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">歷史文資</span>
+              <span class="text-xs text-slate-400">主題 03</span>
+            </div>
+            <h4 class="font-bold text-base text-slate-900 mb-2">糖業時光的甜蜜重逢：百年糖廠與糖鐵文創活化</h4>
+            <div class="text-xs text-slate-600 space-y-2 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <p><strong>🎯 核心大問題：</strong>當臺灣糖業輝煌不再，閒置的糖廠與五分車鐵道如何轉化為傳承記憶的文化綠洲？</p>
+              <ul class="list-disc list-inside text-slate-500 space-y-1">
+                <li>子題1：臺灣糖廠從日治全盛時期到停產關閉的歷史軌跡與現狀？</li>
+                <li>子題2：糖廠轉型僅販售枝仔冰的「商業同質化」危機與反思？</li>
+                <li>子題3：如橋頭糖廠、蒜頭糖廠成功導入藝術家駐村與五分車觀光的模式？</li>
+              </ul>
+            </div>
+          </div>
+          <button onclick="loadPresetTopic(2)" class="w-full py-2 px-3 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-700 text-xs font-semibold border border-rose-200 transition text-center flex items-center justify-center gap-1">
+            <i class="fa-solid fa-file-import"></i> 載入此範本至小組工作坊
+          </button>
+        </div>
+
+        <!-- Topic 4: Marine & Plastic -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 card-hover shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">海洋危機</span>
+              <span class="text-xs text-slate-400">主題 04</span>
+            </div>
+            <h4 class="font-bold text-base text-slate-900 mb-2">島嶼的塑命圍城：臺灣海岸海廢寶特瓶與源頭減量</h4>
+            <div class="text-xs text-slate-600 space-y-2 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <p><strong>🎯 核心大問題：</strong>臺灣四面環海，為何淨灘永遠撿不完海廢？如何從生產端與循環經濟達成源頭減廢？</p>
+              <ul class="list-disc list-inside text-slate-500 space-y-1">
+                <li>子題1：全臺海岸線廢棄物組成調查（洋流漂流垃圾 vs 境內生活垃圾）？</li>
+                <li>子題2：夜市外帶與手搖杯文化造成一次性塑膠氾濫的結構性成因？</li>
+                <li>子題3：海廢塑膠抽絲製成球衣、押金環保杯租借系統的具體實踐成果？</li>
+              </ul>
+            </div>
+          </div>
+          <button onclick="loadPresetTopic(3)" class="w-full py-2 px-3 rounded-lg bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-700 text-xs font-semibold border border-blue-200 transition text-center flex items-center justify-center gap-1">
+            <i class="fa-solid fa-file-import"></i> 載入此範本至小組工作坊
+          </button>
+        </div>
+
+        <!-- Topic 5: Indigenous & Language -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 card-hover shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800">多元族群</span>
+              <span class="text-xs text-slate-400">主題 05</span>
+            </div>
+            <h4 class="font-bold text-base text-slate-900 mb-2">山林傳唱的歌謠：臺灣原住民族語流失與數位復振</h4>
+            <div class="text-xs text-slate-600 space-y-2 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <p><strong>🎯 核心大問題：</strong>面對都市化與耆老凋零，新一代原住民青年如何透過流行音樂與新媒體找回母語之根？</p>
+              <ul class="list-disc list-inside text-slate-500 space-y-1">
+                <li>子題1：聯合國瀕危語言名單中，臺灣原住民多個語族面臨的傳承斷層現狀？</li>
+                <li>子題2：都會區原民青年缺乏自然母語溝通環境與家庭代溝成因？</li>
+                <li>子題3：母語嘻哈音樂、YouTube族語頻道、沉浸式部落學校的活化案例？</li>
+              </ul>
+            </div>
+          </div>
+          <button onclick="loadPresetTopic(4)" class="w-full py-2 px-3 rounded-lg bg-purple-50 hover:bg-purple-600 hover:text-white text-purple-700 text-xs font-semibold border border-purple-200 transition text-center flex items-center justify-center gap-1">
+            <i class="fa-solid fa-file-import"></i> 載入此範本至小組工作坊
+          </button>
+        </div>
+
+        <!-- Topic 6: Tech & Urban -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 card-hover shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-100 text-cyan-800">科技聚落</span>
+              <span class="text-xs text-slate-400">主題 06</span>
+            </div>
+            <h4 class="font-bold text-base text-slate-900 mb-2">矽島的光與影：半導體科學園區與周邊土地水電平衡</h4>
+            <div class="text-xs text-slate-600 space-y-2 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <p><strong>🎯 核心大問題：</strong>臺灣半導體舉世聞名，但在高用水用電需求下，如何與農田灌溉、居民生活形成綠色衡平？</p>
+              <ul class="list-disc list-inside text-slate-500 space-y-1">
+                <li>子題1：科學園區每日用水電規模與乾旱季節農業停灌的矛盾現況？</li>
+                <li>子題2：高科技經濟成長與地方環境承載力之間的價值權衡？</li>
+                <li>子題3：再生水廠、100%綠電採購(RE100)與智慧減碳科技的落實策略？</li>
+              </ul>
+            </div>
+          </div>
+          <button onclick="loadPresetTopic(5)" class="w-full py-2 px-3 rounded-lg bg-cyan-50 hover:bg-cyan-600 hover:text-white text-cyan-800 text-xs font-semibold border border-cyan-200 transition text-center flex items-center justify-center gap-1">
+            <i class="fa-solid fa-file-import"></i> 載入此範本至小組工作坊
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 2: 5W1H SIX INQUIRY LENSES ==================== -->
+  <section id="step2-5w1h" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 關卡二・六何法透鏡 (5W1H Matrix)
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-serif-title text-slate-900 mb-3">
+          運用六何法，立體解剖議題的「因果網絡」
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          不要只看單一表面報導！透過六個探究面向，找出「誰受影響、發生了什麼、何時爆發、在何處顯著、為什麼難解、有何解決策略」。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- WHO -->
+        <div class="p-6 rounded-2xl bg-amber-50/50 border border-amber-200 relative overflow-hidden">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-500 text-white font-black text-sm flex items-center justify-center shadow-sm">WHO</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">何人（利害關係人）</h3>
+              <span class="text-xs text-amber-700 font-medium">誰身處其中？誰是關鍵推手？</span>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2">
+            <p><strong>💡 探究提問鷹架：</strong></p>
+            <ul class="list-disc list-inside space-y-1 text-slate-600">
+              <li>此議題的主要受影響群體是誰？（如：老農、石虎、消費者、居民）</li>
+              <li>決策者與執法者是誰？（如：林業署、縣市政府、環保局）</li>
+              <li>民間推動改善倡議的是誰？（如：在地協會、返鄉青年、NPO）</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- WHAT -->
+        <div class="p-6 rounded-2xl bg-emerald-50/50 border border-emerald-200 relative overflow-hidden">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-sm flex items-center justify-center shadow-sm">WHAT</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">何事（現象與事實）</h3>
+              <span class="text-xs text-emerald-700 font-medium">究竟發生了什麼核心事件？</span>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2">
+            <p><strong>💡 探究提問鷹架：</strong></p>
+            <ul class="list-disc list-inside space-y-1 text-slate-600">
+              <li>具體的現象與數據統計是什麼？（如：年均路殺幾隻？茶葉進口噸數？）</li>
+              <li>衝突或爭論的焦點是什麼？（如：生態保護 vs 道路便捷）</li>
+              <li>專業名詞或專有名詞如何定義？（如：淺山生態系、友善農法）</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- WHEN -->
+        <div class="p-6 rounded-2xl bg-blue-50/50 border border-blue-200 relative overflow-hidden">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-black text-sm flex items-center justify-center shadow-sm">WHEN</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">何時（時間與演進）</h3>
+              <span class="text-xs text-blue-700 font-medium">時間軸上的轉折與迫切性？</span>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2">
+            <p><strong>💡 探究提問鷹架：</strong></p>
+            <ul class="list-disc list-inside space-y-1 text-slate-600">
+              <li>這個問題何時開始被社會注意？歷史背景為何？</li>
+              <li>是否有特定的時間週期？（如：秋冬夜間動物活動旺季、春茶產季）</li>
+              <li>如果現在不採取行動，未來 5-10 年可能面臨什麼後果？</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- WHERE -->
+        <div class="p-6 rounded-2xl bg-rose-50/50 border border-rose-200 relative overflow-hidden">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-xl bg-rose-600 text-white font-black text-sm flex items-center justify-center shadow-sm">WHERE</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">何地（空間與場域）</h3>
+              <span class="text-xs text-rose-700 font-medium">發生在哪個地理空間或行政區？</span>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2">
+            <p><strong>💡 探究提問鷹架：</strong></p>
+            <ul class="list-disc list-inside space-y-1 text-slate-600">
+              <li>核心地理區域在哪？（如：苗栗通霄、南投鹿谷、高雄橋頭）</li>
+              <li>是否有城鄉差距或特定地形限制？（如：淺山丘陵、海岸沿岸）</li>
+              <li>地理環境如何影響了問題的發生與解決？</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- WHY -->
+        <div class="p-6 rounded-2xl bg-purple-50/50 border border-purple-200 relative overflow-hidden">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-black text-sm flex items-center justify-center shadow-sm">WHY</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">何因（深層原因）</h3>
+              <span class="text-xs text-purple-700 font-medium">為什麼會這樣？根本動機為何？</span>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2">
+            <p><strong>💡 探究提問鷹架：</strong></p>
+            <ul class="list-disc list-inside space-y-1 text-slate-600">
+              <li>背後的經濟誘因、法規漏洞或文化觀念是什麼？</li>
+              <li>為何不同族群會有截然不同的利益考量？</li>
+              <li>為什麼舊有的解決方式無法徹底改善？</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- HOW -->
+        <div class="p-6 rounded-2xl bg-teal-50/50 border border-teal-200 relative overflow-hidden">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-xl bg-teal-600 text-white font-black text-sm flex items-center justify-center shadow-sm">HOW</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">如何（解方與行動）</h3>
+              <span class="text-xs text-teal-700 font-medium">如何解決？我們能做什麼？</span>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 space-y-2">
+            <p><strong>💡 探究提問鷹架：</strong></p>
+            <ul class="list-disc list-inside space-y-1 text-slate-600">
+              <li>目前政府與民間採取了哪些具體技術或政策措施？</li>
+              <li>這些方案有何優缺點？是否有他國成功經驗可借鏡？</li>
+              <li>作為國中生公民，我們在博覽會上能提出何種行動倡議？</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 3: INQUIRY BLUEPRINT ARCHITECTURE ==================== -->
+  <section id="step3-blueprint" class="py-16 bg-slate-50/50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 關卡三・探究架構可視化
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-serif-title text-slate-900 mb-2">
+          繪製探究心智樹狀圖（Inquiry Blueprint）
+        </h2>
+        <p class="text-sm text-slate-600">
+          將「大問題 ➔ 3大子題 ➔ 6何支撐與佐證」化為條理分明的階層樹狀架構，作為博覽會布展與口語發表的骨架！
+        </p>
+      </div>
+
+      <!-- Live Dynamic Tree Preview -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span class="text-xs font-mono text-slate-400 ml-2">探究架構即時連動渲染 (Live Blueprint Preview)</span>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200">
+            樹狀層次結構
+          </span>
+        </div>
+
+        <div class="overflow-x-auto pb-4">
+          <div class="min-w-[650px] flex flex-col items-center">
+            
+            <!-- Root: Big Question -->
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-800 to-teal-900 text-white shadow-md text-center max-w-xl w-full border-2 border-emerald-300">
+              <span class="text-[10px] tracking-wider uppercase font-bold px-2 py-0.5 rounded bg-emerald-700/80 mb-1 inline-block">
+                ROOT 核心探究大問題 (BIG QUESTION)
+              </span>
+              <div id="tree-root-display" class="font-bold text-sm sm:text-base leading-snug">
+                （請由下方點選範本載入，或自行填寫核心探究大問題）
+              </div>
+            </div>
+
+            <!-- Stem Line -->
+            <div class="w-0.5 h-6 bg-slate-300 my-1"></div>
+
+            <!-- Branch Split Bar -->
+            <div class="grid grid-cols-3 gap-4 w-full max-w-4xl pt-2 relative">
+              <!-- Sub-Question 1 -->
+              <div class="flex flex-col items-center">
+                <div class="w-full bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 shadow-sm flex flex-col justify-between h-full">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">子題一：現象聚焦</span>
+                      <span class="text-[10px] text-amber-700 font-mono">What / Where</span>
+                    </div>
+                    <p id="tree-sub1-display" class="text-xs font-bold text-slate-800 leading-relaxed mb-3">
+                      （子題一：現象聚焦）
+                    </p>
+                  </div>
+                  <div class="text-[11px] text-slate-500 bg-white/80 p-2.5 rounded-xl border border-amber-100">
+                    <p><strong>🔎 探究焦點：</strong>事故路段航照圖、官方資料庫比對、現場時空分布。</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-Question 2 -->
+              <div class="flex flex-col items-center">
+                <div class="w-full bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 shadow-sm flex flex-col justify-between h-full">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-200 text-rose-900">子題二：成因爭議</span>
+                      <span class="text-[10px] text-rose-700 font-mono">Who / Why</span>
+                    </div>
+                    <p id="tree-sub2-display" class="text-xs font-bold text-slate-800 leading-relaxed mb-3">
+                      （子題二：成因爭議）
+                    </p>
+                  </div>
+                  <div class="text-[11px] text-slate-500 bg-white/80 p-2.5 rounded-xl border border-rose-100">
+                    <p><strong>🔎 探究焦點：</strong>利害關係人立場衝突、法規體制與經濟效益價值衡平。</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-Question 3 -->
+              <div class="flex flex-col items-center">
+                <div class="w-full bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 shadow-sm flex flex-col justify-between h-full">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900">子題三：解方行動</span>
+                      <span class="text-[10px] text-emerald-700 font-mono">When / How</span>
+                    </div>
+                    <p id="tree-sub3-display" class="text-xs font-bold text-slate-800 leading-relaxed mb-3">
+                      （子題三：解方行動）
+                    </p>
+                  </div>
+                  <div class="text-[11px] text-slate-500 bg-white/80 p-2.5 rounded-xl border border-emerald-100">
+                    <p><strong>🔎 探究焦點：</strong>科技應用改善策略、民間倡議實踐成效、公民行動方案。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 4: TAIWAN EXPO BOOTH DESIGN ==================== -->
+  <section id="step4-expo" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 關卡四・臺灣博覽會創意布展策劃
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-serif-title text-slate-900 mb-3">
+          打造高人氣「臺灣博覽會」展位！
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          不只是貼海報，更要規劃「主題視覺、多媒體視聽、五感互動、說書人口語表達」四位一體！把探究成果化為最生動的沉浸式展場。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Booth Element 1 -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-flag"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1">展位命名與 Slogan</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-3">
+            用具備故事感或對比張力的標題抓住眼球。
+          </p>
+          <div class="text-xs bg-white p-3 rounded-xl border border-slate-200 text-slate-600">
+            <strong>示範：</strong>《夜行者的守護者：別讓石虎在黑暗中迷路》
+          </div>
+        </div>
+
+        <!-- Booth Element 2 -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-table-columns"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1">三折視覺展板配置</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-3">
+            左板現象警示 ➔ 中板核心探究 ➔ 右板翻轉解方。
+          </p>
+          <div class="text-xs bg-white p-3 rounded-xl border border-slate-200 text-slate-600">
+            <strong>佈局：</strong>航照圖、5W1H結構、紅外線相機紀錄、手繪倡議漫畫。
+          </div>
+        </div>
+
+        <!-- Booth Element 3 -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1">五感沉浸式互動</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-3">
+            創造讓同學「看得到、聽得到、摸得到」的體驗。
+          </p>
+          <div class="text-xs bg-white p-3 rounded-xl border border-slate-200 text-slate-600">
+            <strong>亮點：</strong>石虎夜行視角VR鏡/暗箱摸索、安全駕駛踩煞車反應測試器、投票貼紙。
+          </div>
+        </div>
+
+        <!-- Booth Element 4 -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-microphone-lines"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1">進階口語說書人技巧</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-3">
+            30秒電梯簡報 Hook、故事化切入、主動拋出提問。
+          </p>
+          <div class="text-xs bg-white p-3 rounded-xl border border-slate-200 text-slate-600">
+            <strong>Hook 台詞：</strong>「你有想過，開車時速60公里，對一隻不到5公斤的石虎來說是什麼感覺嗎？」
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Rubrics / Assessment Preview -->
+      <div class="mt-10 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+        <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-clipboard-check text-emerald-600"></i> 博覽會評量規準（Rubrics 自評與互評四度空間）
+        </h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <div class="font-bold text-emerald-800 mb-1">① 問題聚焦度 (25%)</div>
+            <p class="text-slate-500">大問題具爭議與深度，三個子題層次分明、不重疊。</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <div class="font-bold text-emerald-800 mb-1">② 六何探究深度 (25%)</div>
+            <p class="text-slate-500">5W1H 剖析詳實，數據真實、佐證充分，具批判性思考。</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <div class="font-bold text-emerald-800 mb-1">③ 展位創意與體驗 (25%)</div>
+            <p class="text-slate-500">三折板視覺美觀，具備高人氣互動體驗或試吃/DIY機制。</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <div class="font-bold text-emerald-800 mb-1">④ 口語表達與風度 (25%)</div>
+            <p class="text-slate-500">台風自信、掌握30秒 Hook、善用提問與參觀者熱情互動。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE WORKSHOP & SCRATCHPAD ==================== -->
+  <section id="workshop-section" class="py-16 bg-slate-100/70 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-200 mb-2">
+            <i class="fa-solid fa-pen-to-square text-emerald-700"></i> 小組線上實作工作坊
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold font-serif-title text-slate-900">
+            「探究臺灣」小組討論企劃案與布展藍圖
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            小組成員共同討論填寫，系統自動儲存於瀏覽器，並支援「一鍵複製全文」與「友善列印」！
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="saveToLocalStorage(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold border border-slate-300 shadow-sm transition">
+            <i class="fa-solid fa-floppy-disk text-emerald-600"></i> 手動儲存
+          </button>
+          <button onclick="copyFullPlan()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition">
+            <i class="fa-solid fa-copy"></i> 一鍵複製完整企劃文案
+          </button>
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition">
+            <i class="fa-solid fa-print"></i> 列印 / 轉存 PDF
+          </button>
+          <button onclick="clearAllContent()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-200 hover:bg-rose-100 hover:text-rose-700 hover:border-rose-300 text-slate-700 text-xs font-medium border border-transparent transition" title="清除工作區目前所有輸入內容">
+            <i class="fa-solid fa-trash-can"></i> 一鍵清除
+          </button>
+        </div>
+      </div>
+
+      <!-- Workshop Main Form Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left: Form Inputs (8 cols) -->
+        <div class="lg:col-span-8 space-y-6">
+          
+          <!-- Basic Info Card -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center justify-between">
+              <span><i class="fa-solid fa-id-card text-emerald-600 mr-2"></i> 一、基本資料與小組配置</span>
+              <span id="saveStatus" class="text-xs font-normal text-slate-400">已自動儲存</span>
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">班級</label>
+                <input type="text" id="inputClass" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50" placeholder="例：801 班">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">小組組別</label>
+                <select id="inputGroup" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50">
+                  <option value="第 1 組">第 1 組</option>
+                  <option value="第 2 組">第 2 組</option>
+                  <option value="第 3 組">第 3 組</option>
+                  <option value="第 4 組">第 4 組</option>
+                  <option value="第 5 組">第 5 組</option>
+                  <option value="第 6 組">第 6 組</option>
+                  <option value="第 7 組">第 7 組</option>
+                  <option value="第 8 組">第 8 組</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">小組成員名冊與分工</label>
+                <input type="text" id="inputMembers" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50" placeholder="例：組長王小明、資料張小華、美編李小美、說書陳大同">
+              </div>
+            </div>
+          </div>
+
+          <!-- Problem & Sub-questions Card -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center justify-between">
+              <span><i class="fa-solid fa-bullseye text-emerald-600 mr-2"></i> 二、定義問題：核心大問題與三大子題</span>
+              <span class="text-xs text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">核心思考樞紐</span>
+            </h3>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">探究議題名稱 (Topic)</label>
+              <input type="text" id="inputTopicName" oninput="handleInputUpdate()" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50" placeholder="例：石虎的夜行哀歌：苗栗淺山棲地與路殺防制">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">
+                🎯 核心探究大問題 (Big Question) <span class="text-slate-400 font-normal">（具爭議、有深度、需要綜合分析的宏觀提問）</span>
+              </label>
+              <textarea id="inputBigQuestion" oninput="handleInputUpdate()" rows="2" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50" placeholder="例：在鄉村道路擴建與生態廊道之間，苗栗淺山如何實現石虎與人類的安全共存？"></textarea>
+            </div>
+
+            <div class="space-y-3 pt-2">
+              <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                <label class="block text-xs font-bold text-amber-900 mb-1">子題 1：現象與爭議聚焦 (Sub-Question 1: Phenomenon & Focus)</label>
+                <input type="text" id="inputSub1" oninput="handleInputUpdate()" class="w-full px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white" placeholder="例：苗栗淺山石虎路殺頻繁發生的時空分布與關鍵熱點？">
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200">
+                <label class="block text-xs font-bold text-rose-900 mb-1">子題 2：深層成因與利益衝突 (Sub-Question 2: Causes & Conflicts)</label>
+                <input type="text" id="inputSub2" oninput="handleInputUpdate()" class="w-full px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white" placeholder="例：農路拓寬開發背後的地方需求與動保團體的爭端成因？">
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200">
+                <label class="block text-xs font-bold text-emerald-900 mb-1">子題 3：解決方案與青年倡議 (Sub-Question 3: Solutions & Youth Actions)</label>
+                <input type="text" id="inputSub3" oninput="handleInputUpdate()" class="w-full px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white" placeholder="例：聲光圍欄、動物地下通道與「石虎米」友善農作的實際效益？">
+              </div>
+            </div>
+          </div>
+
+          <!-- 5W1H Matrix Card -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center justify-between">
+              <span><i class="fa-solid fa-cube text-emerald-600 mr-2"></i> 三、六何法深入探究矩陣 (5W1H Inquiry Analysis)</span>
+              <span class="text-xs text-slate-400">小組腦力激盪填寫</span>
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- WHO -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="block text-xs font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-md bg-amber-500 text-white text-[10px] flex items-center justify-center font-black">W</span>
+                  Who 何人（牽涉的利害關係人與受影響者）
+                </label>
+                <textarea id="inputWho" rows="2" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white" placeholder="如：苗栗淺山居民、石虎棲息族群、農業部林業署、台灣石虎保育協會、農運駕駛人。"></textarea>
+              </div>
+
+              <!-- WHAT -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="block text-xs font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-md bg-emerald-600 text-white text-[10px] flex items-center justify-center font-black">W</span>
+                  What 何事（關鍵現象、客觀事實與爭議）
+                </label>
+                <textarea id="inputWhat" rows="2" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white" placeholder="如：苗栗縣境內石虎路殺年均超過20起，農路拓寬造成棲地切割碎片化與獵食危機。"></textarea>
+              </div>
+
+              <!-- WHEN -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="block text-xs font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-md bg-blue-600 text-white text-[10px] flex items-center justify-center font-black">W</span>
+                  When 何時（時間演進與急迫性週期）
+                </label>
+                <textarea id="inputWhen" rows="2" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white" placeholder="如：近十年農村發展道路急速拓寬；石虎於夜間傍晚活動覓食時段最易遭遇車擊，種群瀕臨滅絕。"></textarea>
+              </div>
+
+              <!-- WHERE -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="block text-xs font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-md bg-rose-600 text-white text-[10px] flex items-center justify-center font-black">W</span>
+                  Where 何地（特定地理場域與空間界線）
+                </label>
+                <textarea id="inputWhere" rows="2" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white" placeholder="如：苗栗通霄、西湖、苑裡一帶之丘陵淺山農路、省道台13甲線、國道三號涵洞。"></textarea>
+              </div>
+
+              <!-- WHY -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="block text-xs font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-md bg-purple-600 text-white text-[10px] flex items-center justify-center font-black">W</span>
+                  Why 何因（深層體制、經濟利益與動機）
+                </label>
+                <textarea id="inputWhy" rows="2" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white" placeholder="如：農村人口希望道路平坦寬敞促進觀光發展，但工程缺乏生態工法規劃，忽視野生動物習性。"></textarea>
+              </div>
+
+              <!-- HOW -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="block text-xs font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-md bg-teal-600 text-white text-[10px] flex items-center justify-center font-black">H</span>
+                  How 如何（目前改善策略與公民行動解方）
+                </label>
+                <textarea id="inputHow" rows="2" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white" placeholder="如：增設反光板與AI感應聲光警示器、建造跨越式動物陸橋與涵洞、支持無毒石虎米農耕標章。"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expo Booth Curation Card -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center justify-between">
+              <span><i class="fa-solid fa-store text-emerald-600 mr-2"></i> 四、臺灣博覽會攤位布展設計 (Expo Booth Plan)</span>
+              <span class="text-xs bg-amber-100 text-amber-900 font-semibold px-2 py-0.5 rounded border border-amber-200">期末實作</span>
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">展位主題名稱 (Booth Name)</label>
+                <input type="text" id="inputBoothName" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50" placeholder="例：【夜行者的微光】淺山石虎守護特展">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">展位標語 / 口號 (Booth Slogan)</label>
+                <input type="text" id="inputBoothSlogan" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50" placeholder="例：放慢十公里，讓石虎安心回家！">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">
+                🎨 三折海報視覺展板規劃 (Left / Center / Right Board Layout)
+              </label>
+              <textarea id="inputBoardLayout" rows="2" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50" placeholder="左板：臺灣石虎危機地圖與血淚路殺數據；中板：5W1H探究架構與紅外線拍攝日常；右板：動物通道模型、石虎米理念與全民守護公約。"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">💡 五感互動與趣味體驗機制</label>
+                <textarea id="inputInteractiveExp" rows="2" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50" placeholder="設置「夜間開車視角模擬箱」、減速闖關小測驗、參觀者承諾便利貼愛心牆。"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">🎙️ 說書人 30 秒開場 Hook 與引導台詞</label>
+                <textarea id="inputPresenterScript" rows="2" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50" placeholder="「嗨！你知道全臺灣只剩不到 500 隻石虎嗎？請花 30 秒跟我們看看，一條小小的農路，如何改變牠們一生的命運！」"></textarea>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">📚 多媒體展品與文獻展示清單 (DM、照片、影音、實物)</label>
+              <input type="text" id="inputMediaItems" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50" placeholder="自製《石虎安全小卡》DM、石虎毛皮花紋比對板、〈臺灣的心跳聲〉背景輕音樂播放、石虎米樣品包裝。">
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Right: Real-time Summary Card & Fast Tools (4 cols) -->
+        <div class="lg:col-span-4 space-y-6">
+          
+          <!-- Sticky Summary Card -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm sticky top-20">
+            <h3 class="font-bold text-slate-900 text-sm mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
+              <span><i class="fa-solid fa-list-check text-emerald-600 mr-1.5"></i> 小組探究進度即時儀表</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold" id="completionRate">4 / 4 已完成</span>
+            </h3>
+
+            <!-- Checklist Status -->
+            <div class="space-y-2 text-xs mb-5">
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                <span class="text-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check text-emerald-600"></i> 定義探究大問題
+                </span>
+                <span class="text-slate-400 font-mono" id="chkBigQ">OK</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                <span class="text-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check text-emerald-600"></i> 三個層次子題
+                </span>
+                <span class="text-slate-400 font-mono" id="chkSubQ">OK</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                <span class="text-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check text-emerald-600"></i> 六何法多維剖析
+                </span>
+                <span class="text-slate-400 font-mono" id="chk5W1H">OK</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                <span class="text-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check text-emerald-600"></i> 博覽會展位企劃
+                </span>
+                <span class="text-slate-400 font-mono" id="chkBooth">OK</span>
+              </div>
+            </div>
+
+            <!-- Quick Export Tools -->
+            <div class="space-y-2 pt-2 border-t border-slate-100">
+              <a href="[八下閱思龍門]探究臺灣_學習單.pdf" download="[八下閱思龍門]探究臺灣_學習單.pdf" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm text-center">
+                <i class="fa-solid fa-file-pdf"></i> 下載【探究臺灣】學習單 (PDF)
+              </a>
+              <button onclick="copyFullPlan()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-copy"></i> 複製小組企劃文案
+              </button>
+              <button onclick="window.print()" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-print"></i> 友善列印本頁
+              </button>
+              <button onclick="downloadJsonBackup()" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-download"></i> 匯出 JSON 備份檔
+              </button>
+            </div>
+
+
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER (完全遵循 yuesilongmen-web-title-spec) ==================== -->
+  <footer class="bg-slate-100 text-slate-600 py-6 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <!-- Left: Logo, Title & Tagline -->
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 text-center sm:text-left">
+          <div class="flex items-center space-x-2">
+            <img src="assets/badge-yuesilongmen.png" alt="閱思龍門" class="w-8 h-8 rounded-full shadow-sm">
+            <span class="font-serif font-bold text-slate-800 text-base">八下閱思龍門・探究臺灣</span>
+          </div>
+          <span class="hidden sm:inline text-slate-300">|</span>
+          <span class="text-xs text-slate-500 font-medium">以六何法深究島嶼脈絡・發想臺灣博覽會創意布展</span>
+        </div>
+
+        <!-- Right: Copyright & Teacher Attribution -->
+        <div class="text-center sm:text-right">
+          <div class="text-xs text-slate-500 font-medium">
+            © 2026 學思軒
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1 font-mono tracking-wide">
+            &gt;&lt;&gt; &gt;&lt;&gt; &gt;&lt;&gt; ˙˙˙本網頁由黃于珊老師與AI協作生成，僅供教學使用。˙˙˙&lt;&gt;&lt; &lt;&gt;&lt; &lt;&gt;&lt;
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Box -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 text-sm font-medium">
+    <i class="fa-solid fa-check-circle text-emerald-400"></i>
+    <span id="toastMsg">已成功複製到剪貼簿！</span>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // 預設 6 大臺灣探究範本資料庫
+    const PRESET_TOPICS = [
+      {
+        topic: "石虎的夜行哀歌：苗栗淺山棲地與路殺防制",
+        bigQ: "在鄉村道路擴建與生態廊道之間，苗栗淺山如何實現石虎與人類的安全共存？",
+        sub1: "苗栗淺山石虎路殺頻繁發生的時空分布與關鍵熱點？",
+        sub2: "農路拓寬開發背後的地方需求與動保團體的爭端成因？",
+        sub3: "聲光圍欄、動物地下通道與「石虎米」友善農作的實際效益？",
+        who: "苗栗淺山居民、石虎棲息族群、農業部林業署、台灣石虎保育協會、農運駕駛人。",
+        what: "苗栗縣境內石虎路殺年均超過20起，農路拓寬造成棲地切割碎片化與獵食危機。",
+        when: "近十年農村發展道路急速拓寬；石虎於夜間傍晚活動覓食時段最易遭遇車擊，種群瀕臨滅絕。",
+        where: "苗栗通霄、西湖、苑裡一帶之丘陵淺山農路、省道台13甲線、國道三號涵洞。",
+        why: "農村人口希望道路平坦寬敞促進觀光發展，但工程缺乏生態工法規劃，忽視野生動物習性。",
+        how: "增設反光板與AI感應聲光警示器、建造跨越式動物陸橋與涵洞、支持無毒石虎米農耕標章。",
+        booth: "【夜行者的微光】淺山石虎守護特展",
+        slogan: "放慢十公里，讓石虎安心回家！",
+        layout: "左板：臺灣石虎危機地圖與血淚路殺數據；中板：5W1H探究架構與紅外線拍攝日常；右板：動物通道模型、石虎米理念與全民守護公約。",
+        exp: "設置「夜間開車視角模擬箱」、減速闖關小測驗、參觀者承諾便利貼愛心牆。",
+        script: "「嗨！你知道全臺灣只剩不到 500 隻石虎嗎？請花 30 秒跟我們看看，一條小小的農路，如何改變牠們一生的命運！」",
+        media: "自製《石虎安全小卡》DM、石虎毛皮花紋比對板、〈臺灣的心跳聲〉背景輕音樂播放、石虎米樣品包裝。"
+      },
+      {
+        topic: "神農茶香新篇章：臺灣高山茶轉型與青年返鄉",
+        bigQ: "面對手搖飲進口混茶與採茶工老齡化，臺灣傳統茶園如何透過文創與精品化逆轉勝？",
+        sub1: "外來茶混充高山茶對臺灣在地茶農造成的經濟與信譽衝擊？",
+        sub2: "採茶工高齡化斷層的困境，以及青年返鄉接班面臨的技術門檻？",
+        sub3: "產地身分證(溯源系統)、精品茶包裝與食農體驗的創新契機？",
+        who: "南投鹿谷/嘉義阿里山茶農、返鄉二代青農、進口手搖飲業者、愛茶消費者。",
+        what: "進口越南茶混充在地高山茶謀取暴利，且採茶阿嬤平均年齡逾65歲面臨無人採茶困局。",
+        when: "近15年手搖飲商機爆發推動低成本進口茶；老一輩製茶師傅逐漸退休凋零。",
+        where: "南投鹿谷凍頂山、嘉義阿里山石棹、坪林文山包種茶區。",
+        why: "傳統農村勞動繁重年輕人不願回流；進口茶成本僅在地三分之一，缺乏全面產地檢驗。",
+        how: "導入多同位素產地DNA檢驗、青年品牌精品化設計、茶席體驗與手採茶DIY深度觀光。",
+        booth: "【山嵐甘韻】神農百草高山茶品香展位",
+        slogan: "一口回甘，喝出這座島嶼的土壤厚度！",
+        layout: "左板：進口混茶大踢爆與真假高山茶分辨指南；中板：茶葉烘焙五度層次與青農故事；右板：茶園永續生態與新創茶包裝設計。",
+        exp: "茶香盲測聞香瓶挑戰（聞香辨茶種）、高山冷泡茶試飲杯、手揉茶葉香氣體驗。",
+        script: "「你今天喝手搖杯了嗎？但你知道手裡那杯茶究竟來自哪座山頭？來這裡，只要聞三秒，帶你走遍臺灣茶山！」",
+        media: "精美手繪茶山地圖DM、烘茶竹簍器具、高山茶冷泡樣品組、茶園縮時縮影錄像。"
+      },
+      {
+        topic: "糖業時光的甜蜜重逢：百年糖廠與糖鐵文創活化",
+        bigQ: "當臺灣糖業輝煌不再，閒置的糖廠與五分車鐵道如何轉化為傳承記憶的文化綠洲？",
+        sub1: "臺灣糖廠從日治全盛時期到停產關閉的歷史軌跡與現狀？",
+        sub2: "糖廠轉型僅販售枝仔冰的「商業同質化」危機與反思？",
+        sub3: "如橋頭糖廠、蒜頭糖廠成功導入藝術家駐村與五分車觀光的模式？",
+        who: "老糖廠退休工人、台糖公司、文化資產保存審議委員、文創園區經營團隊、旅客。",
+        what: "日治製糖工廠停產後大量工業遺產閒置，面臨建物破舊坍塌或過度商業化只賣冰品的窘境。",
+        when: "1980年代起國際糖價大跌臺灣糖廠陸續關閉；2000年後文資保存意識抬頭。",
+        where: "高雄橋頭糖廠、嘉義蒜頭糖廠、臺南麻豆總爺藝文中心、彰化溪湖糖廠。",
+        why: "糖業在臺灣經濟中失去主力地位，糖廠幅員廣大維護成本極高，地方政府預算有限。",
+        how: "結合五分車鐵道串連高鐵站（觀光鐵道）、工業遺構改成當代美術館、糖業文史沉浸導覽。",
+        booth: "【蔗裡有甜】臺灣糖鐵記憶時光機",
+        slogan: "載著甜蜜歲月，五分車再度啟程！",
+        layout: "左板：臺灣糖業全盛版圖與老黑白歷史老照片；中板：壓榨機工業遺構解析與鐵道軌跡；右板：藝術家駐村成果與老糖廠未來藍圖。",
+        exp: "復古五分車硬卡車票打洞紀念、甘蔗甜度計手動量測體驗、老糖廠手搖鈴打卡。",
+        script: "「第一憨，種甘蔗給會社磅！你知道臺灣曾靠這根細細的甘蔗賺進全世界的外匯嗎？歡迎走進我們的時光機！」",
+        media: "復古硬卡火車票、糖業鐵路地圖手冊、老糖包麻袋、五分車汽笛聲音效放音機。"
+      },
+      {
+        topic: "島嶼的塑命圍城：臺灣海岸海廢寶特瓶與源頭減量",
+        bigQ: "臺灣四面環海，為何淨灘永遠撿不完海廢？如何從生產端與循環經濟達成源頭減廢？",
+        sub1: "全臺海岸線廢棄物組成調查（洋流漂流垃圾 vs 境內生活垃圾）？",
+        sub2: "夜市外帶與手搖杯文化造成一次性塑膠氾濫的結構性成因？",
+        sub3: "海廢塑膠抽絲製成球衣、押金環保杯租借系統的具體實踐成果？",
+        who: "淨灘志工、海巡署、手搖飲消費者、塑膠製造業者、回收循環新創團隊。",
+        what: "每年數萬噸塑膠垃圾沖上臺灣海灘，海洋生物誤食塑膠微粒，破壞食物鏈。",
+        when: "過去30年塑膠製品氾濫，近年淨灘次數增加但海廢總量未顯著下降。",
+        where: "新北八里左岸、桃園觀音藻礁海岸、台南黃金海岸、澎湖望安七美海灘。",
+        why: "外食外帶生活便利性優先於環境代價，回收體系價格低廉導致再生誘因不足。",
+        how: "推廣循環租借杯系統、海廢變黃金（再生纖維機能衣）、校園無塑園遊會法規推動。",
+        booth: "【塑不可耐】海廢重生實驗室",
+        slogan: "別讓海龜吸吸管！給大海一口清淨呼吸。",
+        layout: "左板：臺灣海廢九宮格展示（驚人海灘廢棄物實物貼板）；中板：塑膠微粒食物鏈巡迴圖；右板：循環經濟寶特瓶機能衣解構展。",
+        exp: "「海廢沙灘摸摸樂」盲摸分類、環保杯租借流程模擬、減塑承諾愛心貼紙。",
+        script: "「大家週末喜歡去海邊吹風嗎？但你有看過滿地的免洗餐盒與吸管嗎？今天我們不只撿垃圾，更要告訴你如何讓它徹底消失！」",
+        media: "海廢實物展示瓶、再生環保布料小樣、減塑生活手冊DM、澎湖廢棄浮標彩繪作品。"
+      },
+      {
+        topic: "山林傳唱的歌謠：臺灣原住民族語流失與數位復振",
+        bigQ: "面對都市化與耆老凋零，新一代原住民青年如何透過流行音樂與新媒體找回母語之根？",
+        sub1: "聯合國瀕危語言名單中，臺灣原住民多個語族面臨的傳承斷層現狀？",
+        sub2: "都會區原民青年缺乏自然母語溝通環境與家庭代溝成因？",
+        sub3: "母語嘻哈音樂、YouTube族語頻道、沉浸式部落學校的活化案例？",
+        who: "部落耆老、原民青年學生、原住民族語言研究發展基金會、母語創作歌手。",
+        what: "青年族語流利率大幅下降，多個語族瀕臨極度危險階段。",
+        when: "自國語推行政策歷經數十年衝擊，近年雖列入國家語言但家庭日常對話極度缺乏。",
+        where: "花蓮阿美族部落、屏東排灣族部落、都會區原住民聚居社區。",
+        why: "生活重心理在都會區，職場與升學環境皆使用華語或英語，缺乏母語使用動機。",
+        how: "饒舌嘻哈音樂結合族語、Podcast母語聊天節目、族語手遊App開發推廣。",
+        booth: "【山籟回音】島嶼原聲母語酷體驗",
+        slogan: "古老的語言，最潮的旋律！",
+        layout: "左板：臺灣16族語言分佈與瀕危警示燈號；中板：新世代族語饒舌歌詞深度賞析；右板：部落傳承與數位母語學習工具集。",
+        exp: "族語問候發音互動挑戰（按鈕發音）、族語日常單字記憶翻翻卡、戴耳機聆聽原民古調。",
+        script: "「Sa'suvaw！你知道這句是哪一族的問候嗎？語言不只是溝通工具，更是看世界的獨特雙眼！一起來聽聽山林的聲音！」",
+        media: "族語隨身單字手卡、傳統圖騰編織作品、耳機音樂播放站、母語Podcast宣傳QR Code。"
+      },
+      {
+        topic: "矽島的光與影：半導體科學園區與周邊土地水電平衡",
+        bigQ: "臺灣半導體舉世聞名，但在高用水用電需求下，如何與農田灌溉、居民生活形成綠色衡平？",
+        sub1: "科學園區每日用水電規模與乾旱季節農業停灌的矛盾現況？",
+        sub2: "高科技經濟成長與地方環境承載力之間的價值權衡？",
+        sub3: "再生水廠、100%綠電採購(RE100)與智慧減碳科技的落實策略？",
+        who: "半導體高科技企業、周邊農田水利署、在地農民、環保團體、水資源局。",
+        what: "先進製程晶圓廠用水電量極大，缺水期需靠水車載水，引發農業用水調度爭議。",
+        when: "2021年百年大旱事件引發全臺關注；未來晶圓廠擴建面臨能源轉型考驗。",
+        where: "新竹科學園區、中部科學園區、臺南善化新市園區、高雄楠梓園區。",
+        why: "科技產業為臺灣經濟國安命脈，但天然水資源豐枯不均且綠電供不應求。",
+        how: "興建高科技工業再生水廠達成一滴水用3.5次、大規模投資離岸風電與屋頂太陽能。",
+        booth: "【晶圓背後的綠水滴】科技與生態天平特展",
+        slogan: "算力護國，更要護衛島嶼清泉！",
+        layout: "左板：一張晶圓的水電旅程（驚人數據可視化）；中板：2021大旱農民與科技園區水權對話錄；右板：工業再生水回收技術與未來綠能藍圖。",
+        exp: "「一滴水循環3.5次」流程積木拼圖、晶圓模型放大鏡檢視、綠電用水天平量秤體驗。",
+        script: "「你手上的智慧手機，需要多少滴乾淨的水才能做出來？今天我們帶你走進晶圓廠最神秘的水循環奇蹟！」",
+        media: "晶圓回收展示片、再生水樣品比對瓶、科技水資源科普摺頁DM、3D科學園區模型圖。"
+      }
+    ];
+
+    // 初始化載入
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFromLocalStorage();
+      handleInputUpdate();
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileDropdown = document.getElementById('mobileDropdown');
+      if (mobileBtn && mobileDropdown) {
+        mobileBtn.addEventListener('click', () => {
+          mobileDropdown.classList.toggle('hidden');
+        });
+      }
+    });
+
+    // 載入預設範本
+    function loadPresetTopic(index) {
+      const data = PRESET_TOPICS[index];
+      if (!data) return;
+
+      document.getElementById('inputTopicName').value = data.topic;
+      document.getElementById('inputBigQuestion').value = data.bigQ;
+      document.getElementById('inputSub1').value = data.sub1;
+      document.getElementById('inputSub2').value = data.sub2;
+      document.getElementById('inputSub3').value = data.sub3;
+
+      document.getElementById('inputWho').value = data.who;
+      document.getElementById('inputWhat').value = data.what;
+      document.getElementById('inputWhen').value = data.when;
+      document.getElementById('inputWhere').value = data.where;
+      document.getElementById('inputWhy').value = data.why;
+      document.getElementById('inputHow').value = data.how;
+
+      document.getElementById('inputBoothName').value = data.booth;
+      document.getElementById('inputBoothSlogan').value = data.slogan;
+      document.getElementById('inputBoardLayout').value = data.layout;
+      document.getElementById('inputInteractiveExp').value = data.exp;
+      document.getElementById('inputPresenterScript').value = data.script;
+      document.getElementById('inputMediaItems').value = data.media;
+
+      handleInputUpdate();
+      saveToLocalStorage(false);
+      showToast(`已載入範本：${data.topic.split('：')[0]}`);
+
+      // 平滑滾動至工作區
+      document.getElementById('workshop-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 一鍵清除：清空工作坊目前所有欄位與暫存
+    function clearAllContent() {
+      if (confirm('確定要清除目前所有輸入的內容嗎？清除後所有欄位將恢復為空白。')) {
+        document.getElementById('inputClass').value = '';
+        document.getElementById('inputGroup').value = '第 1 組';
+        document.getElementById('inputMembers').value = '';
+        document.getElementById('inputTopicName').value = '';
+        document.getElementById('inputBigQuestion').value = '';
+        document.getElementById('inputSub1').value = '';
+        document.getElementById('inputSub2').value = '';
+        document.getElementById('inputSub3').value = '';
+
+        document.getElementById('inputWho').value = '';
+        document.getElementById('inputWhat').value = '';
+        document.getElementById('inputWhen').value = '';
+        document.getElementById('inputWhere').value = '';
+        document.getElementById('inputWhy').value = '';
+        document.getElementById('inputHow').value = '';
+
+        document.getElementById('inputBoothName').value = '';
+        document.getElementById('inputBoothSlogan').value = '';
+        document.getElementById('inputBoardLayout').value = '';
+        document.getElementById('inputInteractiveExp').value = '';
+        document.getElementById('inputPresenterScript').value = '';
+        document.getElementById('inputMediaItems').value = '';
+
+        try {
+          localStorage.removeItem('yuesilongmen_inquiry_taiwan_v2');
+          localStorage.removeItem('yuesilongmen_inquiry_taiwan');
+        } catch (e) {
+          console.error(e);
+        }
+
+        const statusEl = document.getElementById('saveStatus');
+        if (statusEl) {
+          statusEl.innerText = '等待輸入';
+          statusEl.className = 'text-xs text-slate-400 font-normal';
+        }
+
+        handleInputUpdate();
+        showToast('已清空工作區所有內容！');
+      }
+    }
+
+    // 更新即時連動架構圖與儀表板
+    function handleInputUpdate() {
+      const bigQ = document.getElementById('inputBigQuestion').value.trim() || '（請由下方點選範本載入，或自行填寫核心探究大問題）';
+      const sub1 = document.getElementById('inputSub1').value.trim() || '（子題一：現象聚焦）';
+      const sub2 = document.getElementById('inputSub2').value.trim() || '（子題二：成因爭議）';
+      const sub3 = document.getElementById('inputSub3').value.trim() || '（子題三：解方行動）';
+
+      document.getElementById('tree-root-display').innerText = bigQ;
+      document.getElementById('tree-sub1-display').innerText = sub1;
+      document.getElementById('tree-sub2-display').innerText = sub2;
+      document.getElementById('tree-sub3-display').innerText = sub3;
+
+      // 更新進度檢查點
+      let doneCount = 0;
+      const chkBigQ = document.getElementById('inputBigQuestion').value.trim().length > 5;
+      const chkSub = document.getElementById('inputSub1').value.trim().length > 3 &&
+                     document.getElementById('inputSub2').value.trim().length > 3 &&
+                     document.getElementById('inputSub3').value.trim().length > 3;
+      const chk5W = document.getElementById('inputWho').value.trim().length > 3 &&
+                    document.getElementById('inputWhat').value.trim().length > 3 &&
+                    document.getElementById('inputWhy').value.trim().length > 3;
+      const chkBooth = document.getElementById('inputBoothName').value.trim().length > 3;
+
+      document.getElementById('chkBigQ').innerText = chkBigQ ? 'OK' : '未填寫';
+      document.getElementById('chkBigQ').className = chkBigQ ? 'text-emerald-600 font-bold font-mono' : 'text-slate-400 font-mono';
+      if (chkBigQ) doneCount++;
+
+      document.getElementById('chkSubQ').innerText = chkSub ? 'OK' : '未填寫';
+      document.getElementById('chkSubQ').className = chkSub ? 'text-emerald-600 font-bold font-mono' : 'text-slate-400 font-mono';
+      if (chkSub) doneCount++;
+
+      document.getElementById('chk5W1H').innerText = chk5W ? 'OK' : '未填寫';
+      document.getElementById('chk5W1H').className = chk5W ? 'text-emerald-600 font-bold font-mono' : 'text-slate-400 font-mono';
+      if (chk5W) doneCount++;
+
+      document.getElementById('chkBooth').innerText = chkBooth ? 'OK' : '未填寫';
+      document.getElementById('chkBooth').className = chkBooth ? 'text-emerald-600 font-bold font-mono' : 'text-slate-400 font-mono';
+      if (chkBooth) doneCount++;
+
+      if (doneCount === 4) {
+        document.getElementById('completionRate').innerText = '4 / 4 已全數完成';
+        document.getElementById('completionRate').className = 'text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold';
+      } else if (doneCount === 0) {
+        document.getElementById('completionRate').innerText = '0 / 4 待填寫';
+        document.getElementById('completionRate').className = 'text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-semibold';
+      } else {
+        document.getElementById('completionRate').innerText = `${doneCount} / 4 進行中`;
+        document.getElementById('completionRate').className = 'text-[10px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold';
+      }
+      
+      // 只有當使用者有實質輸入時才自動靜默暫存
+      if (chkBigQ || chkSub || chk5W || chkBooth) {
+        saveToLocalStorage(false);
+      }
+    }
+
+    // LocalStorage 儲存
+    function saveToLocalStorage(manual = true) {
+      const data = {
+        cls: document.getElementById('inputClass').value,
+        group: document.getElementById('inputGroup').value,
+        members: document.getElementById('inputMembers').value,
+        topic: document.getElementById('inputTopicName').value,
+        bigQ: document.getElementById('inputBigQuestion').value,
+        sub1: document.getElementById('inputSub1').value,
+        sub2: document.getElementById('inputSub2').value,
+        sub3: document.getElementById('inputSub3').value,
+        who: document.getElementById('inputWho').value,
+        what: document.getElementById('inputWhat').value,
+        when: document.getElementById('inputWhen').value,
+        where: document.getElementById('inputWhere').value,
+        why: document.getElementById('inputWhy').value,
+        how: document.getElementById('inputHow').value,
+        booth: document.getElementById('inputBoothName').value,
+        slogan: document.getElementById('inputBoothSlogan').value,
+        layout: document.getElementById('inputBoardLayout').value,
+        exp: document.getElementById('inputInteractiveExp').value,
+        script: document.getElementById('inputPresenterScript').value,
+        media: document.getElementById('inputMediaItems').value,
+        updatedAt: new Date().toLocaleTimeString('zh-TW', { hour12: false })
+      };
+
+      try {
+        localStorage.setItem('yuesilongmen_inquiry_taiwan_v2', JSON.stringify(data));
+        const statusEl = document.getElementById('saveStatus');
+        if (statusEl) {
+          statusEl.innerText = `已儲存 (${data.updatedAt})`;
+          statusEl.className = 'text-xs text-emerald-600 font-medium';
+        }
+        if (manual) {
+          showToast('企劃案已手動儲存至瀏覽器！');
+        }
+      } catch (e) {
+        console.error('Save failed:', e);
+      }
+    }
+
+    // LocalStorage 讀取（初始預設為空白，點選主題範本才載入）
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem('yuesilongmen_inquiry_taiwan_v2');
+        if (raw) {
+          const data = JSON.parse(raw);
+          if (data.cls !== undefined) document.getElementById('inputClass').value = data.cls;
+          if (data.group !== undefined) document.getElementById('inputGroup').value = data.group;
+          if (data.members !== undefined) document.getElementById('inputMembers').value = data.members;
+          if (data.topic !== undefined) document.getElementById('inputTopicName').value = data.topic;
+          if (data.bigQ !== undefined) document.getElementById('inputBigQuestion').value = data.bigQ;
+          if (data.sub1 !== undefined) document.getElementById('inputSub1').value = data.sub1;
+          if (data.sub2 !== undefined) document.getElementById('inputSub2').value = data.sub2;
+          if (data.sub3 !== undefined) document.getElementById('inputSub3').value = data.sub3;
+          if (data.who !== undefined) document.getElementById('inputWho').value = data.who;
+          if (data.what !== undefined) document.getElementById('inputWhat').value = data.what;
+          if (data.when !== undefined) document.getElementById('inputWhen').value = data.when;
+          if (data.where !== undefined) document.getElementById('inputWhere').value = data.where;
+          if (data.why !== undefined) document.getElementById('inputWhy').value = data.why;
+          if (data.how !== undefined) document.getElementById('inputHow').value = data.how;
+          if (data.booth !== undefined) document.getElementById('inputBoothName').value = data.booth;
+          if (data.slogan !== undefined) document.getElementById('inputBoothSlogan').value = data.slogan;
+          if (data.layout !== undefined) document.getElementById('inputBoardLayout').value = data.layout;
+          if (data.exp !== undefined) document.getElementById('inputInteractiveExp').value = data.exp;
+          if (data.script !== undefined) document.getElementById('inputPresenterScript').value = data.script;
+          if (data.media !== undefined) document.getElementById('inputMediaItems').value = data.media;
+
+          const statusEl = document.getElementById('saveStatus');
+          if (statusEl && data.updatedAt) {
+            statusEl.innerText = `已恢復暫存 (${data.updatedAt})`;
+            statusEl.className = 'text-xs text-emerald-600 font-medium';
+          }
+          return;
+        }
+      } catch (e) {
+        console.error('Load failed:', e);
+      }
+
+      // 預設為全空白狀態，不自動填入範本
+      const statusEl = document.getElementById('saveStatus');
+      if (statusEl) {
+        statusEl.innerText = '等待輸入';
+        statusEl.className = 'text-xs text-slate-400 font-normal';
+      }
+    }
+
+    // 一鍵複製完整企劃文案
+    function copyFullPlan() {
+      const cls = document.getElementById('inputClass').value || '未填班級';
+      const group = document.getElementById('inputGroup').value;
+      const members = document.getElementById('inputMembers').value || '未填成員';
+      const topic = document.getElementById('inputTopicName').value || '未命名議題';
+      const bigQ = document.getElementById('inputBigQuestion').value;
+      const sub1 = document.getElementById('inputSub1').value;
+      const sub2 = document.getElementById('inputSub2').value;
+      const sub3 = document.getElementById('inputSub3').value;
+
+      const who = document.getElementById('inputWho').value;
+      const what = document.getElementById('inputWhat').value;
+      const when = document.getElementById('inputWhen').value;
+      const where = document.getElementById('inputWhere').value;
+      const why = document.getElementById('inputWhy').value;
+      const how = document.getElementById('inputHow').value;
+
+      const booth = document.getElementById('inputBoothName').value;
+      const slogan = document.getElementById('inputBoothSlogan').value;
+      const layout = document.getElementById('inputBoardLayout').value;
+      const exp = document.getElementById('inputInteractiveExp').value;
+      const script = document.getElementById('inputPresenterScript').value;
+      const media = document.getElementById('inputMediaItems').value;
+
+      const fullText = `【八下閱思龍門・探究臺灣】小組探究企劃與博覽會布展藍圖
+======================================================
+一、基本資料
+- 班級：${cls}
+- 組別：${group}
+- 成員分工：${members}
+
+二、定義問題與探究架構
+- 探究議題：${topic}
+- 🎯 核心探究大問題 (Big Question)：
+  ${bigQ}
+- 子題 1 (現象聚焦)：${sub1}
+- 子題 2 (成因爭議)：${sub2}
+- 子題 3 (解方行動)：${sub3}
+
+三、六何法深入探究矩陣 (5W1H)
+- [Who 何人]：${who}
+- [What 何事]：${what}
+- [When 何時]：${when}
+- [Where 何地]：${where}
+- [Why 何因]：${why}
+- [How 如何]：${how}
+
+四、臺灣博覽會攤位布展設計
+- 展位名稱：${booth}
+- 展位標語 (Slogan)：${slogan}
+- 三折視覺展板配置：${layout}
+- 五感互動體驗機制：${exp}
+- 說書人30秒Hook開場台詞：${script}
+- 多媒體展品與文獻清單：${media}
+======================================================
+© 2026 學思軒・閱思龍門系列專案`;
+
+      navigator.clipboard.writeText(fullText).then(() => {
+        showToast('已複製小組完整企劃案！可直接貼至作業區');
+      }).catch(err => {
+        console.error('Clipboard copy error:', err);
+        // Fallback
+        const textarea = document.createElement('textarea');
+        textarea.value = fullText;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('已複製小組完整企劃案！');
+      });
+    }
+
+    // 匯出 JSON 備份檔
+    function downloadJsonBackup() {
+      const raw = localStorage.getItem('yuesilongmen_inquiry_taiwan_v2') || '{}';
+      const blob = new Blob([raw], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `閱思龍門_探究臺灣_${document.getElementById('inputGroup').value}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已下載 JSON 備份檔案！');
+    }
+
+    // Toast 提示框
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>

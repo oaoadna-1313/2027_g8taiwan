@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>八下[閱思龍門]看見臺灣・課程主題網頁 | 龍門國中國文領域</title>
+  
+  <!-- Google Fonts: Noto Serif TC (思源宋體) & Noto Sans TC (思源黑體) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            taiwan: {
+              teal: '#0d9488',
+              emerald: '#059669',
+              amber: '#d97706',
+              rose: '#e11d48',
+              blue: '#2563eb',
+              indigo: '#4f46e5',
+              purple: '#7e22ce'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    
+    /* Chalkboard Texture Effect */
+    .chalkboard-bg {
+      background-color: #1e3a2b;
+      background-image: 
+        radial-gradient(rgba(255,255,255,0.08) 1px, transparent 0),
+        radial-gradient(rgba(255,255,255,0.05) 1px, #1a3325 100%);
+      background-size: 24px 24px, 100% 100%;
+    }
+
+    /* Paper texture card */
+    .paper-card {
+      background: #ffffff;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .paper-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px -4px rgba(13, 148, 136, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Active navigation highlight */
+    .nav-active {
+      color: #0f766e !important;
+      font-weight: 700;
+      border-bottom: 2px solid #0f766e;
+    }
+  </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 antialiased selection:bg-teal-200 selection:text-teal-900">
+
+  <!-- ==================== STICKY HEADER (yuesilongmen-web-title-spec) ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand & Title (閱思龍門標準品牌標題) -->
+      <div class="flex items-center space-x-3">
+        <a href="#hero" class="flex items-center space-x-2 group">
+          <img src="assets/badge-yuesilongmen.png" alt="閱思龍門" class="w-10 h-10 object-contain rounded-full shadow-sm group-hover:rotate-12 transition-transform duration-300">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="font-serif font-bold text-lg sm:text-xl text-slate-900 tracking-wide">看見臺灣</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 border border-teal-200">八下閱思龍門</span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-medium hidden md:block">走讀寶島山海地景與島嶼人文的跨域策展之旅</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center space-x-1 font-medium text-sm text-slate-600">
+        <a href="#overview" class="px-3 py-2 rounded-lg hover:text-teal-700 hover:bg-teal-50 transition-colors">課程理念</a>
+        <a href="#units" class="px-3 py-2 rounded-lg hover:text-teal-700 hover:bg-teal-50 font-bold text-teal-700 transition-colors flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+          單元教學網頁
+        </a>
+        <a href="#architecture" class="px-3 py-2 rounded-lg hover:text-teal-700 hover:bg-teal-50 transition-colors">八下架構</a>
+        <a href="#schedule" class="px-3 py-2 rounded-lg hover:text-teal-700 hover:bg-teal-50 transition-colors">20週進度</a>
+        <a href="#assessment" class="px-3 py-2 rounded-lg hover:text-teal-700 hover:bg-teal-50 transition-colors">多元評量</a>
+        <a href="#gallery" class="px-3 py-2 rounded-lg hover:text-teal-700 hover:bg-teal-50 transition-colors">官方圖鑑</a>
+      </nav>
+
+      <!-- Quick Action: Jump to Units or Schedule & 學習單一鍵總覽 -->
+      <div class="flex items-center space-x-2">
+        <button type="button" onclick="openAllWorksheetsModal()" class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-sm hover:shadow transition-all cursor-pointer active:scale-95 whitespace-nowrap gap-1.5" title="開啟八下六大單元學習單一鍵總覽">
+          <i class="fa-solid fa-file-pdf text-amber-100 text-xs"></i>
+          <span>學習單一鍵總覽</span>
+        </button>
+        <a href="#units" class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white shadow-sm hover:shadow transition-all">
+          <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+          單元教學入口
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION (主視覺與人文意境) ==================== -->
+  <section id="hero" class="relative overflow-hidden bg-gradient-to-b from-teal-50/70 via-white to-slate-50 pt-12 pb-16 lg:pt-16 lg:pb-24 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Top Badges -->
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold tracking-wide border border-teal-200 mb-4 shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+          龍門國中國文領域 SINCE 2019・校本彈性學習課程
+        </div>
+        
+        <h1 class="font-serif font-black text-3xl sm:text-5xl lg:text-5xl text-slate-900 tracking-tight leading-tight">
+          八年級下學期【看見臺灣】
+        </h1>
+        <p class="font-serif text-xl sm:text-2xl text-teal-800 font-semibold mt-3 tracking-wide">
+          走讀島嶼風土・策展屬於青少年的寶島人文記憶
+        </p>
+
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          結合「愉閱龍門（Reading）」、「文心雕龍（Writing）」與「畫龍點睛（Thinking）」三大維度，
+          從島嶼歌謠賞析、五大思維圖解、詠物抒情書寫、飛閱文學地景、六何法議題探究到時事論說思辨，最終匯聚為期末表現任務——<span class="font-semibold text-teal-900 underline decoration-teal-400 underline-offset-4">「臺灣博覽會」主題策展</span>。
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a href="#architecture" class="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-medium text-sm shadow-md hover:shadow-lg transition-all flex items-center">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            探索課程架構
+          </a>
+          <a href="#schedule" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-medium text-sm border border-slate-300 shadow-xs hover:border-teal-300 transition-all flex items-center">
+            <svg class="w-4 h-4 mr-2 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            20週教學進度
+          </a>
+          <a href="#assessment" class="px-6 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-medium text-sm border border-emerald-200 transition-all flex items-center">
+            <svg class="w-4 h-4 mr-2 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            評量標準（80% + 20%）
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 六個學期學習主軸 (成長火箭梯隊) ==================== -->
+  <section id="ladder" class="py-10 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-6">
+        <h2 class="font-serif font-bold text-xl sm:text-2xl text-slate-900">國中三年六學期・閱思龍門學習主軸脈絡</h2>
+        <p class="text-sm text-slate-500 mt-1">由近及遠、由自身到世界，循序漸進開展孩子的情感與視野</p>
+      </div>
+
+      <!-- Step Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <!-- 7上 -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <span class="inline-block text-[11px] font-bold text-slate-500 px-2 py-0.5 rounded bg-slate-200 mb-1">七年級上</span>
+          <div class="font-serif font-bold text-slate-700 text-base">認識龍門</div>
+          <p class="text-xs text-slate-400 mt-1">校園生活・古蹟濂讓居</p>
+        </div>
+
+        <!-- 7下 -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <span class="inline-block text-[11px] font-bold text-slate-500 px-2 py-0.5 rounded bg-slate-200 mb-1">七年級下</span>
+          <div class="font-serif font-bold text-slate-700 text-base">遇見大安</div>
+          <p class="text-xs text-slate-400 mt-1">社區自然・大安森林公園</p>
+        </div>
+
+        <!-- 8上 -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <span class="inline-block text-[11px] font-bold text-slate-500 px-2 py-0.5 rounded bg-slate-200 mb-1">八年級上</span>
+          <div class="font-serif font-bold text-slate-700 text-base">探索臺北</div>
+          <p class="text-xs text-slate-400 mt-1">地誌文學・印象臺北</p>
+        </div>
+
+        <!-- 8下 (Active Highlight) -->
+        <div class="p-3.5 rounded-xl bg-teal-50 border-2 border-teal-500 text-center relative shadow-sm scale-105 transition-transform">
+          <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-teal-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">本學期焦點</span>
+          <span class="inline-block text-[11px] font-bold text-teal-700 px-2 py-0.5 rounded bg-teal-100 mb-1">八年級下</span>
+          <div class="font-serif font-black text-teal-900 text-lg">看見臺灣</div>
+          <p class="text-xs text-teal-700 font-medium mt-1">寶島真情・臺灣博覽會</p>
+        </div>
+
+        <!-- 9上 -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <span class="inline-block text-[11px] font-bold text-slate-500 px-2 py-0.5 rounded bg-slate-200 mb-1">九年級上</span>
+          <div class="font-serif font-bold text-slate-700 text-base">放眼世界</div>
+          <p class="text-xs text-slate-400 mt-1">全球視野・世界沙龍</p>
+        </div>
+
+        <!-- 9下 -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <span class="inline-block text-[11px] font-bold text-slate-500 px-2 py-0.5 rounded bg-slate-200 mb-1">九年級下</span>
+          <div class="font-serif font-bold text-slate-700 text-base">思考未來</div>
+          <p class="text-xs text-slate-400 mt-1">生涯探究・未來簡報王</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 課程設計理念與八年級願景 ==================== -->
+  <section id="overview" class="py-14 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mx-auto text-center mb-10">
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-slate-900">八年級課程設計理念與素養願景</h2>
+        <div class="w-12 h-1 bg-teal-600 mx-auto mt-3 rounded-full"></div>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+          藉由「探索臺北」、「看見臺灣」兩大主題，結合本校「創新」、「多元」願景，培養學生媒體識讀及關心本土事務的素養，進一步運用資訊能力參與公眾事務。
+        </p>
+      </div>
+
+      <!-- 3 大願景柱石 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 柱石 1 -->
+        <div class="paper-card rounded-2xl p-6 border border-slate-200/80">
+          <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-slate-900">關懷寶島土地・在地認同</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            從臺灣歌謠、家鄉美食與文學地景出發，引領學生體察島嶼山海與多元族群風貌，涵養對鄉土的情感共鳴與文化認同。
+          </p>
+        </div>
+
+        <!-- 柱石 2 -->
+        <div class="paper-card rounded-2xl p-6 border border-slate-200/80">
+          <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-slate-900">圖像組織思維・議題思辨</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            運用五大思維圖表與六何法（5W1H）梳理龐雜資訊並定義問題，針對臺灣時事新聞因事說理，培養邏輯思辨與理性溝通力。
+          </p>
+        </div>
+
+        <!-- 柱石 3 -->
+        <div class="paper-card rounded-2xl p-6 border border-slate-200/80">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-slate-900">跨域策展實作・公眾參與</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            整合美食 DM、美景圖文、進階美編與口語表達技巧，將專題研究轉化為精采的「臺灣博覽會」創意攤位，向同儕分享臺灣之美。
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 六大單元教學網頁平台專區 (Interactive Unit Platforms) ==================== -->
+  <section id="units" class="py-16 bg-gradient-to-b from-teal-50/70 via-white to-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold tracking-wide border border-teal-200 mb-2">
+          <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+          學思軒・閱思龍門八下專屬互動平台
+        </div>
+        <h2 class="font-serif font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">
+          八下【看見臺灣】六大單元互動教學網頁
+        </h2>
+        <div class="w-16 h-1 bg-teal-600 mx-auto mt-3 rounded-full"></div>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+          串聯音樂地誌、五大思維圖表、詠物抒情書寫、飛閱文學地景、六何法探究布展與時事論說思辨，點擊即可直達各單元全功能互動課堂！
+        </p>
+        <div class="mt-4 flex items-center justify-center gap-2">
+          <button type="button" onclick="openAllWorksheetsModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all cursor-pointer">
+            <i class="fa-solid fa-file-pdf text-amber-200"></i>
+            <span>八下【看見臺灣】六大單元學習單一鍵總覽</span>
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 大單元平台卡片 Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- 單元 1: 歌 SONG 臺灣 -->
+        <div class="paper-card rounded-2xl p-6 border-2 border-blue-200 bg-white flex flex-col justify-between hover:border-blue-400 group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                第 1 - 3 週
+              </span>
+              <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
+                畫龍點睛 (Thinking)
+              </span>
+            </div>
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm">
+                🎵
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-slate-900 group-hover:text-blue-700 transition-colors">歌 SONG 臺灣</h3>
+                <p class="text-xs text-slate-500 font-medium">音樂地誌互動教學平台</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              欣賞〈台灣的心跳聲〉、〈在旅行的路上〉、〈晚安台灣〉，體會寶島文化縮影與土地深情。內建擬真黑膠唱盤／MV 雙模播放、歌詞挖洞翻牌、田字格注音與台羅拼音對照。
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4 text-[11px] text-slate-500">
+              <span class="px-2 py-0.5 rounded bg-slate-100">黑膠唱盤</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">MV播放器</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">歌詞翻牌</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">台羅對照</span>
+            </div>
+          </div>
+          <div class="space-y-2 mt-4 pt-3 border-t border-slate-100">
+            <a href="gesong_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow transition-all group-hover:bg-blue-700">
+              <span>開啟【歌 SONG 臺灣】教學網頁</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openWorksheetModal('gesong', 'student')" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 shadow-2xs flex items-center justify-center gap-1.5 transition-all cursor-pointer" title="查看或下載學用學習單PDF">
+                <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                <span>學用學習單</span>
+              </button>
+              <button type="button" onclick="openWorksheetModal('gesong', 'teacher')" class="py-1.5 px-3 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 shadow-2xs flex items-center justify-center gap-1.5 transition-all cursor-pointer" title="查看或下載教用學習單PDF">
+                <i class="fa-solid fa-graduation-cap text-rose-600 text-xs"></i>
+                <span>教用</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 單元 2: 圖解臺灣 -->
+        <div class="paper-card rounded-2xl p-6 border-2 border-emerald-200 bg-white flex flex-col justify-between hover:border-emerald-400 group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                第 4 - 7 週
+              </span>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+                愉閱龍門 (Reading)
+              </span>
+            </div>
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm">
+                🧩
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-slate-900 group-hover:text-emerald-700 transition-colors">圖解臺灣</h3>
+                <p class="text-xs text-slate-500 font-medium">五大思維神器與圖像組織工作坊</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              將龐雜的臺灣地理、民俗節慶與人文文本轉化為結構化圖像組織，靈活運用心智圖、魚骨圖、文氏圖、時間軸與九宮格，提供線上圖解工作室與博覽會攤位設計素材。
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4 text-[11px] text-slate-500">
+              <span class="px-2 py-0.5 rounded bg-slate-100">五大思維神器</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">主題文本庫</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">互動圖解工作室</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">攤位佈置</span>
+            </div>
+          </div>
+          <div class="space-y-2 mt-4 pt-3 border-t border-slate-100">
+            <a href="tujie_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow transition-all group-hover:bg-emerald-700">
+              <span>開啟【圖解臺灣】教學網頁</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openWorksheetModal('tujie', 'student')" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 shadow-2xs flex items-center justify-center gap-1.5 transition-all cursor-pointer" title="查看或下載學用學習單PDF">
+                <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                <span>學用學習單</span>
+              </button>
+              <button type="button" onclick="openWorksheetModal('tujie', 'teacher')" class="py-1.5 px-3 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 shadow-2xs flex items-center justify-center gap-1.5 transition-all cursor-pointer" title="查看或下載教用學習單PDF">
+                <i class="fa-solid fa-graduation-cap text-rose-600 text-xs"></i>
+                <span>教用</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 單元 3: 寶島戀真情 -->
+        <div class="paper-card rounded-2xl p-6 border-2 border-amber-200 bg-white flex flex-col justify-between hover:border-amber-400 group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                第 8 - 10 週
+              </span>
+              <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
+                文心雕龍 (Writing)
+              </span>
+            </div>
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm">
+                🍲
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-slate-900 group-hover:text-amber-700 transition-colors">寶島戀真情</h3>
+                <p class="text-xs text-slate-500 font-medium">「我的家鄉味」詠物抒情寫作指南</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              探索臺灣在地美食記憶，運用「詠物、物與我、抒情」三層面構思心法與五步全彩視覺指引，透過多感摹寫與生活扣連，借物抒發對臺灣土地的深摯情懷。
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4 text-[11px] text-slate-500">
+              <span class="px-2 py-0.5 rounded bg-slate-100">在地美食</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">詠物三層面</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">五步全彩圖解</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">AI寫作引導</span>
+            </div>
+          </div>
+          <div class="space-y-2 mt-4 pt-3 border-t border-slate-100">
+            <a href="baodao_love/u6-taiwan-love.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow transition-all group-hover:bg-amber-700">
+              <span>開啟【寶島戀真情】教學網頁</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openWorksheetModal('baodao', 'student')" class="w-full py-1.5 px-3 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 shadow-2xs flex items-center justify-center gap-1.5 transition-all cursor-pointer" title="查看或下載學用學習單PDF">
+                <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                <span>學用學習單（線上預覽與下載）</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 單元 4: 臺灣文青打卡趣 -->
+        <div class="paper-card rounded-2xl p-6 border-2 border-purple-200 bg-white flex flex-col justify-between hover:border-purple-400 group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-purple-200">
+                第 11 - 13 週
+              </span>
+              <span class="text-xs font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded">
+                畫龍點睛 (Thinking)
+              </span>
+            </div>
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm">
+                🗺️
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-slate-900 group-hover:text-purple-700 transition-colors">臺灣文青打卡趣</h3>
+                <p class="text-xs text-slate-500 font-medium">飛閱文學地景・看見臺灣之美</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              精選五部《飛閱文學地景》影音走訪太魯閣、九份、西子灣與菊島，結合多色互動修辭高亮、臺灣行政區地圖標記與進階美編心法，練習設計博覽會攤位海報。
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4 text-[11px] text-slate-500">
+              <span class="px-2 py-0.5 rounded bg-slate-100">飛閱文學地景</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">五部影音賞析</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">互動修辭高亮</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">臺灣行政地圖</span>
+            </div>
+          </div>
+          <div class="space-y-2 mt-4 pt-3 border-t border-slate-100">
+            <a href="wenchin_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow transition-all group-hover:bg-purple-700">
+              <span>開啟【臺灣文青打卡趣】教學網頁</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openWorksheetModal('wenchin', 'student')" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 shadow-2xs flex items-center justify-center gap-1.5 transition-all cursor-pointer" title="查看或下載學用學習單PDF">
+                <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                <span>學用學習單</span>
+              </button>
+              <button type="button" onclick="openWorksheetModal('wenchin', 'teacher')" class="py-1.5 px-3 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 shadow-2xs flex items-center justify-center gap-1.5 transition-all cursor-pointer" title="查看或下載教用學習單PDF">
+                <i class="fa-solid fa-graduation-cap text-rose-600 text-xs"></i>
+                <span>教用</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 單元 5: 探究臺灣 -->
+        <div class="paper-card rounded-2xl p-6 border-2 border-teal-200 bg-white flex flex-col justify-between hover:border-teal-400 group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800 border border-teal-200">
+                第 14 - 16 週
+              </span>
+              <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">
+                愉閱龍門 (Reading)
+              </span>
+            </div>
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm">
+                🧭
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-slate-900 group-hover:text-teal-700 transition-colors">探究臺灣</h3>
+                <p class="text-xs text-slate-500 font-medium">數位閱讀定義問題與布展工作坊</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              引導各組從島嶼發現問題，運用「六何法（5W1H）」將關心的生態、飲食與文化議題拆解為具體探究子題，繪製探究架構圖並發想臺灣博覽會創意布展。
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4 text-[11px] text-slate-500">
+              <span class="px-2 py-0.5 rounded bg-slate-100">六何法5W1H</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">議題與子題</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">探究架構圖</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">博覽會布展</span>
+            </div>
+          </div>
+          <div class="space-y-2 mt-4 pt-3 border-t border-slate-100">
+            <a href="tanjiu_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow transition-all group-hover:bg-teal-700">
+              <span>開啟【探究臺灣】教學網頁</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openWorksheetModal('tanjiu', 'student')" class="w-full py-1.5 px-3 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 shadow-2xs flex items-center justify-center gap-1.5 transition-all cursor-pointer" title="查看或下載學用學習單PDF">
+                <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                <span>學用學習單（線上預覽與下載）</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 單元 6: 臺灣議言堂 -->
+        <div class="paper-card rounded-2xl p-6 border-2 border-indigo-200 bg-white flex flex-col justify-between hover:border-indigo-400 group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                第 17 - 19 週
+              </span>
+              <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">
+                文心雕龍 (Writing)
+              </span>
+            </div>
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm">
+                🎙️
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-slate-900 group-hover:text-indigo-700 transition-colors">臺灣議言堂</h3>
+                <p class="text-xs text-slate-500 font-medium">「從一則新聞談起」時事論說指南</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              搜尋臺灣時事新聞並融入生命教育與人權思辨，透過 5W1H 客觀剪裁與先敘後議、夾敘夾議等論說手法，搭配五步全彩圖解與口語表達訓練，理性闡述觀點。
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4 text-[11px] text-slate-500">
+              <span class="px-2 py-0.5 rounded bg-slate-100">時事新聞思辨</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">因事說理</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">五步全彩圖解</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100">口語表達</span>
+            </div>
+          </div>
+          <div class="space-y-2 mt-4 pt-3 border-t border-slate-100">
+            <a href="taiwan_forum/u7-taiwan-forum.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow transition-all group-hover:bg-indigo-700">
+              <span>開啟【臺灣議言堂】教學網頁</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openWorksheetModal('forum', 'student')" class="w-full py-1.5 px-3 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 shadow-2xs flex items-center justify-center gap-1.5 transition-all cursor-pointer" title="查看或下載學用學習單PDF">
+                <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                <span>學用學習單（線上預覽與下載）</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 下方溫馨提示條 -->
+      <div class="mt-8 rounded-xl bg-teal-50/80 p-4 border border-teal-200/80 text-xs text-teal-900 flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-teal-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span>以上各單元教學網頁皆具備獨立互動體驗，點擊按鈕將於新分頁開啟，方便課堂搭配投影與學生自學瀏覽。</span>
+        </div>
+        <span class="font-bold text-teal-700">6 大主題教材 100% 完整收錄</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 八下課程架構 (Architecture Module) ==================== -->
+  <section id="architecture" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 border border-teal-200 mb-2">
+          八年級下學期主題
+        </span>
+        <h2 class="font-serif font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">
+          八下【看見臺灣】核心課程架構
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          以三大核心面向支撐，層層推進，最後聚焦於期末綜合表現任務「臺灣博覽會」
+        </p>
+      </div>
+
+      <!-- 架構卡片與視覺圖 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        
+        <!-- 面向 1: 愉閱龍門 (Reading) -->
+        <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-6 flex flex-col justify-between relative shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <!-- Header Tag -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-xs">Reading 面向</span>
+              <span class="text-xs font-bold text-emerald-800 tracking-wider">圖像組織與問題探究</span>
+            </div>
+
+            <!-- Title & Graphic -->
+            <div class="mb-4">
+              <img src="assets/魚躍龍門NNN.png" alt="愉閱龍門" class="w-full h-auto rounded-xl shadow-xs border border-emerald-100 bg-white">
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              <strong>面向核心理念：</strong>閱讀不同形式及內容的臺灣主題文本，運用圖像組織與六何法定義探究問題，培養資料統整力。
+            </p>
+
+            <!-- 兩大核心子單元 -->
+            <div class="space-y-3">
+              <div class="bg-white rounded-xl p-3.5 border border-emerald-200 shadow-xs">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-serif font-bold text-slate-900 text-sm">圖解臺灣</h4>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">第4-7週</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">運用五大思維圖表整理臺灣主題資料，彙整為結構化圖像紀錄，提供博覽會攤位設計素材。</p>
+                <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span class="text-[11px] text-emerald-700 font-medium">圖像組織轉譯</span>
+                  <a href="tujie_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-2xs hover:shadow transition-all">
+                    <span>教學網頁</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-3.5 border border-emerald-200 shadow-xs">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-serif font-bold text-slate-900 text-sm">探究臺灣</h4>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">第14-16週</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">運用六何法（5W1H）界定臺灣議題探究問題與子題，繪製探究架構，規劃博覽會布展設計。</p>
+                <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span class="text-[11px] text-emerald-700 font-medium">數位閱讀定義問題</span>
+                  <a href="tanjiu_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-2xs hover:shadow transition-all">
+                    <span>教學網頁</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-3 border-t border-emerald-200/60 text-xs text-emerald-800 font-medium flex items-center">
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            培養圖像統整與深度問題定義力
+          </div>
+        </div>
+
+        <!-- 面向 2: 文心雕龍 (Writing) -->
+        <div class="rounded-2xl border-2 border-green-300 bg-green-50/40 p-6 flex flex-col justify-between relative shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <!-- Header Tag -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-green-700 text-white shadow-xs">Writing 面向</span>
+              <span class="text-xs font-bold text-green-900 tracking-wider">詠物抒情與因事說理</span>
+            </div>
+
+            <!-- Title & Graphic -->
+            <div class="mb-4">
+              <img src="assets/文心雕龍NNN.png" alt="文心雕龍" class="w-full h-auto rounded-xl shadow-xs border border-green-100 bg-white">
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              <strong>面向核心理念：</strong>練習抒情與論說多元文體寫作，善用修辭雕琢文句，抒發家鄉情懷並理性表達公共觀點。
+            </p>
+
+            <!-- 兩大核心子單元 -->
+            <div class="space-y-3">
+              <div class="bg-white rounded-xl p-3.5 border border-green-200 shadow-xs">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-serif font-bold text-slate-900 text-sm">寶島戀真情</h4>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-green-100 text-green-800 font-semibold">第8-10週</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">認識臺灣本土美食，運用「詠物三層面」藉物抒懷，完成《我的家鄉味》並發想攤位名稱。</p>
+                <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span class="text-[11px] text-green-700 font-medium">詠物抒情書寫</span>
+                  <a href="baodao_love/u6-taiwan-love.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-700 hover:bg-green-800 text-white font-bold text-xs shadow-2xs hover:shadow transition-all">
+                    <span>教學網頁</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-3.5 border border-green-200 shadow-xs">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-serif font-bold text-slate-900 text-sm">臺灣議言堂</h4>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-green-100 text-green-800 font-semibold">第17-19週</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">搜尋臺灣時事新聞，運用因事說理寫作手法與口語表達技巧，理性闡述個人觀點與反思。</p>
+                <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span class="text-[11px] text-green-700 font-medium">時事論說思辨</span>
+                  <a href="taiwan_forum/u7-taiwan-forum.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-700 hover:bg-green-800 text-white font-bold text-xs shadow-2xs hover:shadow transition-all">
+                    <span>教學網頁</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-3 border-t border-green-200/60 text-xs text-green-800 font-medium flex items-center">
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+            鍛鍊情感深度與理性論述張力
+          </div>
+        </div>
+
+        <!-- 面向 3: 畫龍點睛 (Thinking) -->
+        <div class="rounded-2xl border-2 border-blue-200 bg-blue-50/40 p-6 flex flex-col justify-between relative shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <!-- Header Tag -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white shadow-xs">Thinking 面向</span>
+              <span class="text-xs font-bold text-blue-900 tracking-wider">歌謠思辨與地景美學</span>
+            </div>
+
+            <!-- Title & Graphic -->
+            <div class="mb-4">
+              <img src="assets/畫龍點睛NNN.png" alt="畫龍點睛" class="w-full h-auto rounded-xl shadow-xs border border-blue-100 bg-white">
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              <strong>面向核心理念：</strong>透過臺灣歌謠與文學地景影音探討島嶼文化議題，分享個人生命經驗、感受與美感創意。
+            </p>
+
+            <!-- 兩大核心子單元 -->
+            <div class="space-y-3">
+              <div class="bg-white rounded-xl p-3.5 border border-blue-200 shadow-xs">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-serif font-bold text-slate-900 text-sm">歌SONG臺灣</h4>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">第1-3週</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">欣賞〈台灣的心跳聲〉、〈在旅行的路上〉、〈晚安台灣〉，討論歌詞意涵與島嶼認同。</p>
+                <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span class="text-[11px] text-blue-700 font-medium">音樂地誌賞析</span>
+                  <a href="gesong_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-2xs hover:shadow transition-all">
+                    <span>教學網頁</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-3.5 border border-blue-200 shadow-xs">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-serif font-bold text-slate-900 text-sm">臺灣文青打卡趣</h4>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">第11-13週</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">走訪《飛閱文學地景》臺灣景點，繪製行政區圖，學習進階美編設計博覽會攤位海報。</p>
+                <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span class="text-[11px] text-blue-700 font-medium">文學地景與美編</span>
+                  <a href="wenchin_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-2xs hover:shadow transition-all">
+                    <span>教學網頁</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-3 border-t border-blue-200/60 text-xs text-blue-800 font-medium flex items-center">
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+            跨域美學、文化共鳴與創意表達
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 20 週教學進度表 (Weekly Schedule & Interactive Timeline) ==================== -->
+  <section id="schedule" class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs font-bold text-teal-700 tracking-wider uppercase">Teaching Syllabus</span>
+          <h2 class="font-serif font-black text-2xl sm:text-3xl text-slate-900 tracking-tight mt-1">
+            八下【看見臺灣】20週教學進度表
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            依據官方教學進度表與彈性學習課程計畫完整拆解，提供即時向度篩選
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="flex flex-wrap gap-2 text-xs font-semibold" id="schedule-filter-buttons">
+          <button onclick="filterSchedule('all')" id="btn-filter-all" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white shadow-xs transition-colors cursor-pointer">
+            全部週次 (20週)
+          </button>
+          <button onclick="filterSchedule('thinking')" id="btn-filter-thinking" class="px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:border-blue-400 transition-colors cursor-pointer">
+            畫龍點睛 (Thinking)
+          </button>
+          <button onclick="filterSchedule('reading')" id="btn-filter-reading" class="px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:border-emerald-400 transition-colors cursor-pointer">
+            愉閱龍門 (Reading)
+          </button>
+          <button onclick="filterSchedule('writing')" id="btn-filter-writing" class="px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:border-green-400 transition-colors cursor-pointer">
+            文心雕龍 (Writing)
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Table / Timeline Cards -->
+      <div class="space-y-4" id="schedule-list">
+
+        <!-- 第 1-3 週: 歌 SONG 臺灣 -->
+        <div class="schedule-card paper-card rounded-2xl p-5 border border-slate-200/90 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-type="thinking">
+          <div class="flex items-start space-x-4">
+            <div class="w-16 h-16 rounded-xl bg-blue-100 text-blue-800 flex flex-col items-center justify-center shrink-0 border border-blue-200">
+              <span class="text-[10px] font-bold">WEEKS</span>
+              <span class="font-serif font-black text-lg">1 - 3</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                  畫龍點睛 (Thinking)
+                </span>
+                <span class="text-xs text-slate-400">|</span>
+                <span class="text-xs text-slate-500 font-medium">生命教育議題融入</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-slate-900 mt-1">歌 SONG 臺灣</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                <strong>學習活動：</strong>能欣賞〈台灣的心跳聲〉、〈在旅行的路上〉、〈晚安台灣〉三首歌曲之美，並討論歌詞所承載的島嶼風景、多元文化與時代情懷。
+              </p>
+              <div class="mt-3 flex items-center gap-2 flex-wrap">
+                <a href="gesong_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs hover:shadow transition-all group">
+                  <span>開啟【歌 SONG 臺灣】教學網頁</span>
+                  <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <button type="button" onclick="openWorksheetModal('gesong', 'student')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs shadow-2xs hover:shadow transition-all cursor-pointer active:scale-95" title="歌 SONG 臺灣 學習單線上預覽與下載">
+                  <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                  <span>該單元學習單（線上預覽與下載）</span>
+                </button>
+                <button type="button" onclick="openWorksheetModal('gesong', 'teacher')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-bold text-xs shadow-2xs hover:shadow transition-all cursor-pointer active:scale-95" title="教用學習單">
+                  <i class="fa-solid fa-graduation-cap text-rose-600 text-xs"></i>
+                  <span>教用</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-72 shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-200/80 text-xs">
+            <span class="font-bold text-slate-700 block mb-0.5">📌 形成性評量檢核點：</span>
+            <span class="text-slate-600">能從臺灣相關歌曲的意涵中思考，並主動分享自己對臺灣這塊土地的看法與感受。</span>
+          </div>
+        </div>
+
+        <!-- 第 4-7 週: 圖解臺灣 -->
+        <div class="schedule-card paper-card rounded-2xl p-5 border border-slate-200/90 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-type="reading">
+          <div class="flex items-start space-x-4">
+            <div class="w-16 h-16 rounded-xl bg-emerald-100 text-emerald-800 flex flex-col items-center justify-center shrink-0 border border-emerald-200">
+              <span class="text-[10px] font-bold">WEEKS</span>
+              <span class="font-serif font-black text-lg">4 - 7</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  愉閱龍門 (Reading)
+                </span>
+                <span class="text-xs text-slate-400">|</span>
+                <span class="text-xs text-slate-500 font-medium">圖像組織與攤位設計</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-slate-900 mt-1">圖解臺灣</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                <strong>學習活動：</strong>1. 能針對以臺灣為主題的資料，運用五大思維圖表進行圖像組織整理；2. 指導期末臺灣博覽會攤位佈置與視覺呈現要點。
+              </p>
+              <div class="mt-3 flex items-center gap-2 flex-wrap">
+                <a href="tujie_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs hover:shadow transition-all group">
+                  <span>開啟【圖解臺灣】教學網頁</span>
+                  <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <button type="button" onclick="openWorksheetModal('tujie', 'student')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs shadow-2xs hover:shadow transition-all cursor-pointer active:scale-95" title="圖解臺灣 學習單線上預覽與下載">
+                  <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                  <span>該單元學習單（線上預覽與下載）</span>
+                </button>
+                <button type="button" onclick="openWorksheetModal('tujie', 'teacher')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-bold text-xs shadow-2xs hover:shadow transition-all cursor-pointer active:scale-95" title="教用學習單">
+                  <i class="fa-solid fa-graduation-cap text-rose-600 text-xs"></i>
+                  <span>教用</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-72 shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-200/80 text-xs">
+            <span class="font-bold text-slate-700 block mb-0.5">📌 形成性評量檢核點：</span>
+            <span class="text-slate-600">透過分組討論，針對臺灣相關資料彙整成圖像紀錄，提供臺灣博覽會攤位設計素材。</span>
+          </div>
+        </div>
+
+        <!-- 第 8-10 週: 寶島戀真情 -->
+        <div class="schedule-card paper-card rounded-2xl p-5 border border-slate-200/90 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-type="writing">
+          <div class="flex items-start space-x-4">
+            <div class="w-16 h-16 rounded-xl bg-green-100 text-green-800 flex flex-col items-center justify-center shrink-0 border border-green-200">
+              <span class="text-[10px] font-bold">WEEKS</span>
+              <span class="font-serif font-black text-lg">8 - 10</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800 border border-green-200">
+                  文心雕龍 (Writing)
+                </span>
+                <span class="text-xs text-slate-400">|</span>
+                <span class="text-xs text-slate-500 font-medium">在地美食與藉物抒懷</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-slate-900 mt-1">寶島戀真情</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                <strong>學習活動：</strong>1. 認識臺灣各地本土特色美食；2. 運用「詠物三層面」藉物抒懷的寫作手法，書寫《我的家鄉味》表達對臺灣本土的深厚情懷。
+              </p>
+              <div class="mt-3 flex items-center gap-2 flex-wrap">
+                <a href="baodao_love/u6-taiwan-love.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs hover:shadow transition-all group">
+                  <span>開啟【寶島戀真情】教學網頁</span>
+                  <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <button type="button" onclick="openWorksheetModal('baodao', 'student')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs shadow-2xs hover:shadow transition-all cursor-pointer active:scale-95" title="寶島戀真情 學習單線上預覽與下載">
+                  <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                  <span>該單元學習單（線上預覽與下載）</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-72 shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-200/80 text-xs">
+            <span class="font-bold text-slate-700 block mb-0.5">📌 形成性評量檢核點：</span>
+            <span class="text-slate-600">能說出臺灣特色美食，運用藉物抒情手法表達對臺灣的情感，並發想博覽會攤位名稱。</span>
+          </div>
+        </div>
+
+        <!-- 第 11-13 週: 臺灣文青打卡趣 -->
+        <div class="schedule-card paper-card rounded-2xl p-5 border border-slate-200/90 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-type="thinking">
+          <div class="flex items-start space-x-4">
+            <div class="w-16 h-16 rounded-xl bg-purple-100 text-purple-800 flex flex-col items-center justify-center shrink-0 border border-purple-200">
+              <span class="text-[10px] font-bold">WEEKS</span>
+              <span class="font-serif font-black text-lg">11 - 13</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-purple-200">
+                  畫龍點睛 (Thinking)
+                </span>
+                <span class="text-xs text-slate-400">|</span>
+                <span class="text-xs text-slate-500 font-medium">海洋教育融入・文學地景與美編</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-slate-900 mt-1">臺灣文青打卡趣</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                <strong>學習活動：</strong>1. 欣賞臺灣山海與文化之美；2. 透過《飛閱文學地景》判別文學作品中的臺灣景點並完成學習單；3. 指導進階海報美編技巧。
+              </p>
+              <div class="mt-3 flex items-center gap-2 flex-wrap">
+                <a href="wenchin_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-xs hover:shadow transition-all group">
+                  <span>開啟【臺灣文青打卡趣】教學網頁</span>
+                  <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <button type="button" onclick="openWorksheetModal('wenchin', 'student')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs shadow-2xs hover:shadow transition-all cursor-pointer active:scale-95" title="臺灣文青打卡趣 學習單線上預覽與下載">
+                  <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                  <span>該單元學習單（線上預覽與下載）</span>
+                </button>
+                <button type="button" onclick="openWorksheetModal('wenchin', 'teacher')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-bold text-xs shadow-2xs hover:shadow transition-all cursor-pointer active:scale-95" title="教用學習單">
+                  <i class="fa-solid fa-graduation-cap text-rose-600 text-xs"></i>
+                  <span>教用</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-72 shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-200/80 text-xs">
+            <span class="font-bold text-slate-700 block mb-0.5">📌 形成性評量檢核點：</span>
+            <span class="text-slate-600">能欣賞影片文本作品中的臺灣景點，製作臺灣行政區圖，並練習設計博覽會攤位海報圖片。</span>
+          </div>
+        </div>
+
+        <!-- 第 14-16 週: 探究臺灣 -->
+        <div class="schedule-card paper-card rounded-2xl p-5 border border-slate-200/90 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-type="reading">
+          <div class="flex items-start space-x-4">
+            <div class="w-16 h-16 rounded-xl bg-teal-100 text-teal-800 flex flex-col items-center justify-center shrink-0 border border-teal-200">
+              <span class="text-[10px] font-bold">WEEKS</span>
+              <span class="font-serif font-black text-lg">14 - 16</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 border border-teal-200">
+                  愉閱龍門 (Reading)
+                </span>
+                <span class="text-xs text-slate-400">|</span>
+                <span class="text-xs text-slate-500 font-medium">數位閱讀：定義問題</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-slate-900 mt-1">探究臺灣――數位閱讀：定義問題</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                <strong>學習活動：</strong>1. 確切了解想探究的臺灣議題，分組討論訂定各組的探究問題及子題；2. 指導進階口語表達與策展簡報技巧。
+              </p>
+              <div class="mt-3 flex items-center gap-2 flex-wrap">
+                <a href="tanjiu_taiwan/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-xs hover:shadow transition-all group">
+                  <span>開啟【探究臺灣】教學網頁</span>
+                  <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <button type="button" onclick="openWorksheetModal('tanjiu', 'student')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs shadow-2xs hover:shadow transition-all cursor-pointer active:scale-95" title="探究臺灣 學習單線上預覽與下載">
+                  <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                  <span>該單元學習單（線上預覽與下載）</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-72 shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-200/80 text-xs">
+            <span class="font-bold text-slate-700 block mb-0.5">📌 形成性評量檢核點：</span>
+            <span class="text-slate-600">運用六何法找出欲探究臺灣議題的相關問題，分組討論繪製探究架構，發想博覽會攤位布展設計。</span>
+          </div>
+        </div>
+
+        <!-- 第 17-19 週: 臺灣議言堂 -->
+        <div class="schedule-card paper-card rounded-2xl p-5 border border-slate-200/90 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-type="writing">
+          <div class="flex items-start space-x-4">
+            <div class="w-16 h-16 rounded-xl bg-indigo-100 text-indigo-800 flex flex-col items-center justify-center shrink-0 border border-indigo-200">
+              <span class="text-[10px] font-bold">WEEKS</span>
+              <span class="font-serif font-black text-lg">17 - 19</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                  文心雕龍 (Writing)
+                </span>
+                <span class="text-xs text-slate-400">|</span>
+                <span class="text-xs text-slate-500 font-medium">生命教育・人權議題融入</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-slate-900 mt-1">臺灣議言堂</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                <strong>學習活動：</strong>1. 能運用因事說理的寫作手法，針對臺灣時事議題表達個人理性看法；2. 指導初階口語表達與公眾溝通技巧。
+              </p>
+              <div class="mt-3 flex items-center gap-2 flex-wrap">
+                <a href="taiwan_forum/u7-taiwan-forum.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs hover:shadow transition-all group">
+                  <span>開啟【臺灣議言堂】教學網頁</span>
+                  <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <button type="button" onclick="openWorksheetModal('forum', 'student')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs shadow-2xs hover:shadow transition-all cursor-pointer active:scale-95" title="臺灣議言堂 學習單線上預覽與下載">
+                  <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+                  <span>該單元學習單（線上預覽與下載）</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-72 shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-200/80 text-xs">
+            <span class="font-bold text-slate-700 block mb-0.5">📌 形成性評量檢核點：</span>
+            <span class="text-slate-600">能搜尋一則臺灣時事新聞，運用因事說理的寫作手法，清晰闡述個人觀點與改善思辨。</span>
+          </div>
+        </div>
+
+        <!-- 第 20 週: 臺灣博覽會 (期末總結性) -->
+        <div class="schedule-card paper-card rounded-2xl p-5 border-2 border-teal-400 bg-teal-50/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-type="all">
+          <div class="flex items-start space-x-4">
+            <div class="w-16 h-16 rounded-xl bg-teal-700 text-white flex flex-col items-center justify-center shrink-0 shadow-md">
+              <span class="text-[10px] font-bold tracking-wider">FINAL</span>
+              <span class="font-serif font-black text-xl">第20週</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-700 text-white">
+                  閱思龍門 (總結任務)
+                </span>
+                <span class="text-xs text-teal-700 font-bold">期末總結性表現任務</span>
+              </div>
+              <h3 class="font-serif font-black text-xl text-teal-950 mt-1">臺灣博覽會</h3>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                <strong>學習活動：</strong>學生結合本學期所學的知識與技能，收集與臺灣相關的美食 DM、美景圖片、文章書籍、歌曲影片，分組佈置主題展攤。
+              </p>
+            </div>
+          </div>
+          <div class="md:w-72 shrink-0 bg-white p-3 rounded-xl border border-teal-200 text-xs shadow-xs">
+            <span class="font-bold text-teal-900 block mb-0.5">🏆 期末總結性評量：</span>
+            <span class="text-slate-700 font-medium">各組舉辦實體或數位「臺灣博覽會」，化身小小策展人導覽分享臺灣之美，並進行自評與同儕互評。</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 評量方式及比例 (Assessment Module) ==================== -->
+  <section id="assessment" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold text-emerald-700 tracking-wider uppercase">Assessment & Criteria</span>
+        <h2 class="font-serif font-black text-3xl sm:text-4xl text-slate-900 tracking-tight mt-1">
+          評量方式及成績比例規範
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          兼顧多元技能評估與學習歷程表現，注重自我反思與同儕協作
+        </p>
+      </div>
+
+      <div class="max-w-xl mx-auto">
+        
+        <!-- 擬真黑板視覺 (呼應原始板書圖片) -->
+        <div class="chalkboard-bg rounded-3xl p-6 sm:p-8 text-white shadow-2xl border-8 border-amber-900/80 relative">
+          <!-- Blackboard Border & Chalk Details -->
+          <div class="text-center mb-6 border-b border-emerald-600/40 pb-4">
+            <div class="font-serif font-bold text-2xl tracking-widest text-emerald-100">
+              閱思龍門評量方式及比例
+            </div>
+            <div class="text-[11px] text-emerald-300/80 mt-1 tracking-wider">
+              LONGMEN READING & THINKING EVALUATION
+            </div>
+          </div>
+
+          <!-- Big Numbers -->
+          <div class="space-y-6 my-6">
+            <div class="bg-black/20 rounded-2xl p-4 flex items-center justify-between border border-emerald-500/20">
+              <div class="flex items-center space-x-3">
+                <span class="w-3 h-3 rounded-full bg-amber-400 animate-ping"></span>
+                <span class="font-serif font-bold text-xl text-amber-300">多元評量</span>
+              </div>
+              <div class="font-mono font-black text-4xl text-amber-400">80%</div>
+            </div>
+
+            <div class="bg-black/20 rounded-2xl p-4 flex items-center justify-between border border-emerald-500/20">
+              <div class="flex items-center space-x-3">
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                <span class="font-serif font-bold text-xl text-emerald-200">學習態度</span>
+              </div>
+              <div class="font-mono font-black text-4xl text-emerald-300">20%</div>
+            </div>
+          </div>
+
+          <!-- Chalk Erase Accent -->
+          <div class="flex justify-between items-center text-[11px] text-emerald-300/60 pt-2 border-t border-emerald-600/30">
+            <span>多元表現・態度第一</span>
+            <span>100% 總結學期成績</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 官方圖鑑展示區 (Original Curriculum Gallery) ==================== -->
+  <section id="gallery" class="py-16 bg-slate-100 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold text-teal-700 tracking-wider uppercase">Original Curriculum Materials</span>
+        <h2 class="font-serif font-black text-2xl sm:text-3xl text-slate-900 tracking-tight mt-1">
+          閱思龍門官方課程原稿與圖鑑展示
+        </h2>
+        <p class="text-slate-600 mt-1 text-xs sm:text-sm">
+          點擊圖片可放大檢視龍門國中原創手稿與課綱進度
+        </p>
+      </div>
+
+      <!-- 4 原稿卡片 Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Card 1: 課程架構 -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-lg transition-all group">
+          <div class="aspect-4/3 overflow-hidden bg-slate-100 cursor-pointer" onclick="openModal('assets/閱思龍門8年級課程架構.jpg', '八年級課程架構')">
+            <img src="assets/閱思龍門8年級課程架構.jpg" alt="八年級課程架構" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-4">
+            <h4 class="font-serif font-bold text-sm text-slate-900">八年級課程架構圖</h4>
+            <p class="text-xs text-slate-500 mt-1">涵蓋八上「探索臺北」與八下「看見臺灣」之三維度關聯圖</p>
+          </div>
+        </div>
+
+        <!-- Card 2: 教學進度 -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-lg transition-all group">
+          <div class="aspect-4/3 overflow-hidden bg-slate-100 cursor-pointer" onclick="openModal('assets/閱思龍門8年級教學進度.jpg', '八年級教學進度表')">
+            <img src="assets/閱思龍門8年級教學進度.jpg" alt="八年級教學進度" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-4">
+            <h4 class="font-serif font-bold text-sm text-slate-900">八年級教學進度表</h4>
+            <p class="text-xs text-slate-500 mt-1">完整八上 21 週與八下 20 週單元進度與週次分配規劃</p>
+          </div>
+        </div>
+
+        <!-- Card 3: 評量方式 -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-lg transition-all group">
+          <div class="aspect-4/3 overflow-hidden bg-slate-100 cursor-pointer" onclick="openModal('assets/閱思龍門評量方式及比例.png', '評量方式及比例')">
+            <img src="assets/閱思龍門評量方式及比例.png" alt="評量方式及比例" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-4">
+            <h4 class="font-serif font-bold text-sm text-slate-900">評量方式及比例板書</h4>
+            <p class="text-xs text-slate-500 mt-1">多元評量 80% 與學習態度 20% 之經典黑板視覺圖</p>
+          </div>
+        </div>
+
+        <!-- Card 4: 課程介紹 -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-lg transition-all group">
+          <div class="aspect-4/3 overflow-hidden bg-slate-100 cursor-pointer" onclick="openModal('assets/閱思龍門_課程介紹.jpg', '閱思龍門課程介紹總覽')">
+            <img src="assets/閱思龍門_課程介紹.jpg" alt="課程介紹總覽" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-4">
+            <h4 class="font-serif font-bold text-sm text-slate-900">閱思龍門課程介紹報紙</h4>
+            <p class="text-xs text-slate-500 mt-1">龍門國中國文領域 SINCE 2019 經典報紙風格介紹</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 圖片點擊放大 Modal (Lightbox) ==================== -->
+  <div id="image-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="relative max-w-4xl max-h-[90vh] bg-white rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      <div class="p-3 bg-slate-900 text-white flex items-center justify-between">
+        <span id="modal-title" class="font-serif font-bold text-sm">圖片預覽</span>
+        <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="p-2 overflow-auto flex items-center justify-center bg-slate-100 max-h-[80vh]">
+        <img id="modal-img" src="" alt="預覽圖" class="max-w-full max-h-[75vh] object-contain rounded-lg">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER (yuesilongmen-web-title-spec) ==================== -->
+  <footer class="bg-slate-100 text-slate-600 py-6 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        
+        <!-- Left: Logo, Title & Tagline -->
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 text-center sm:text-left">
+          <div class="flex items-center space-x-2">
+            <img src="assets/badge-yuesilongmen.png" alt="閱思龍門" class="w-8 h-8 rounded-full shadow-sm">
+            <span class="font-serif font-bold text-slate-800 text-base">八下閱思龍門・看見臺灣</span>
+          </div>
+          <span class="hidden sm:inline text-slate-300">|</span>
+          <span class="text-xs text-slate-500 font-medium">走讀寶島山海地景與島嶼人文的跨域策展之旅</span>
+        </div>
+
+        <!-- Right: Copyright -->
+        <div class="text-xs text-slate-500 font-medium text-center sm:text-right space-y-1">
+          <div>© 2026 學思軒</div>
+          <div class="text-[11px] text-slate-400 tracking-tight">&gt;&lt;&gt; &gt;&lt;&gt; &gt;&lt;&gt; ˙˙˙本網頁由黃于珊老師與AI協作生成，僅供教學使用。˙˙˙&lt;&gt;&lt; &lt;&gt;&lt; &lt;&gt;&lt;</div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Schedule Filter function
+    function filterSchedule(category) {
+      const cards = document.querySelectorAll('.schedule-card');
+      const buttons = {
+        'all': document.getElementById('btn-filter-all'),
+        'thinking': document.getElementById('btn-filter-thinking'),
+        'reading': document.getElementById('btn-filter-reading'),
+        'writing': document.getElementById('btn-filter-writing')
+      };
+
+      // Reset button styles
+      for (let key in buttons) {
+        if (buttons[key]) {
+          buttons[key].className = 'px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:border-teal-400 transition-colors cursor-pointer';
+        }
+      }
+
+      // Highlight active button
+      if (buttons[category]) {
+        buttons[category].className = 'px-3 py-1.5 rounded-lg bg-teal-700 text-white shadow-xs transition-colors cursor-pointer';
+      }
+
+      // Filter cards
+      cards.forEach(card => {
+        const type = card.getAttribute('data-type');
+        if (category === 'all' || type === category || type === 'all') {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Modal functions for Image Lightbox
+    function openModal(src, title) {
+      const modal = document.getElementById('image-modal');
+      const img = document.getElementById('modal-img');
+      const titleElem = document.getElementById('modal-title');
+      
+      img.src = src;
+      titleElem.textContent = title;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('image-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close on click outside
+    document.getElementById('image-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeWorksheetModal();
+        closeAllWorksheetsModal();
+      }
+    });
+
+    // ==================== 八下六大單元學習單系統 (Worksheet Modal System) ====================
+    const unitWorksheetsData = {
+      "gesong": {
+        unitId: "01",
+        unitName: "八下・歌SONG臺灣",
+        badgeClass: "bg-blue-100 text-blue-800",
+        title: "歌SONG臺灣 全單元完整學習單",
+        desc: "全單元三首曲目合輯・歌詞挖洞・田字格注音・台羅拼音與深層探究學習單",
+        student: "worksheets/worksheet-01-gesong-taiwan-student.pdf",
+        teacher: "worksheets/worksheet-01-gesong-taiwan-teacher.pdf",
+        songs: [
+          { id: 1, title: "台灣的心跳聲", artist: "蔡依林", student: "gesong_taiwan/worksheet-taiwan-heartbeat-student.pdf", teacher: "gesong_taiwan/worksheet-taiwan-heartbeat-teacher.pdf" },
+          { id: 2, title: "在旅行的路上", artist: "徐佳瑩", student: "gesong_taiwan/worksheet-on-the-road-student.pdf", teacher: "gesong_taiwan/worksheet-on-the-road-teacher.pdf" },
+          { id: 3, title: "晚安台灣", artist: "滅火器", student: "gesong_taiwan/worksheet-goodnight-taiwan-student.pdf", teacher: "gesong_taiwan/worksheet-goodnight-taiwan-teacher.pdf" }
+        ]
+      },
+      "tujie": {
+        unitId: "02",
+        unitName: "八下・圖解臺灣",
+        badgeClass: "bg-emerald-100 text-emerald-800",
+        title: "圖解臺灣 全單元完整學習單",
+        desc: "五大思維神器（心智圖／魚骨圖／文氏圖／時間軸／九宮格）・臺灣主題文本解析與攤位設計素材學習單",
+        student: "worksheets/worksheet-02-tujie-taiwan-student.pdf",
+        teacher: "worksheets/worksheet-02-tujie-taiwan-teacher.pdf"
+      },
+      "baodao": {
+        unitId: "03",
+        unitName: "八下・寶島戀真情",
+        badgeClass: "bg-amber-100 text-amber-800",
+        title: "寶島戀真情《我的家鄉味》寫作學習單",
+        desc: "臺灣在地美食探索・詠物三層面構思表・五感摹寫與五步寫作鷹架學習單",
+        student: "worksheets/worksheet-03-baodao-love-student.pdf",
+        teacher: null
+      },
+      "wenchin": {
+        unitId: "04",
+        unitName: "八下・臺灣文青打卡趣",
+        badgeClass: "bg-purple-100 text-purple-800",
+        title: "臺灣文青打卡趣 全單元完整學習單",
+        desc: "五部《飛閱文學地景》影音賞析・修辭特色分析・臺灣行政區地圖標記與進階海報美編學習單",
+        student: "worksheets/worksheet-04-wenchin-taiwan-student.pdf",
+        teacher: "worksheets/worksheet-04-wenchin-taiwan-teacher.pdf"
+      },
+      "tanjiu": {
+        unitId: "05",
+        unitName: "八下・探究臺灣",
+        badgeClass: "bg-teal-100 text-teal-800",
+        title: "探究臺灣 數位閱讀與布展規劃學習單",
+        desc: "六何法（5W1H）問題定義・小組探究議題與子題藍圖・臺灣博覽會攤位布展企劃學習單",
+        student: "worksheets/worksheet-05-tanjiu-taiwan-student.pdf",
+        teacher: null
+      },
+      "forum": {
+        unitId: "06",
+        unitName: "八下・臺灣議言堂",
+        badgeClass: "bg-indigo-100 text-indigo-800",
+        title: "臺灣議言堂《從一則新聞談起》寫作學習單",
+        desc: "臺灣時事新聞剪裁・5W1H 客觀摘要・因事說理架構與論說文寫作鷹架學習單",
+        student: "worksheets/worksheet-06-taiwan-forum-student.pdf",
+        teacher: null
+      }
+    };
+
+    function openWorksheetModal(unitKey, type) {
+      const data = unitWorksheetsData[unitKey];
+      if (!data) return;
+
+      const isStudent = (type === 'student');
+      const typeText = isStudent ? '學用學習單' : '教用學習單';
+      const iconClass = isStudent ? 'fa-solid fa-file-pen' : 'fa-solid fa-graduation-cap';
+      const iconBoxBg = isStudent ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
+      const typeTagBg = isStudent ? 'bg-amber-500 text-white' : 'bg-slate-800 text-white';
+
+      document.getElementById('wsModalBadge').textContent = data.unitName;
+      document.getElementById('wsModalBadge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + data.badgeClass;
+
+      document.getElementById('wsModalTypeTag').textContent = typeText;
+      document.getElementById('wsModalTypeTag').className = 'px-2 py-0.5 rounded-full text-[10px] font-bold ' + typeTagBg;
+
+      document.getElementById('wsModalTitle').textContent = data.unitName + '・' + typeText;
+
+      const iconBox = document.getElementById('wsModalIconBox');
+      iconBox.className = 'w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 shadow-xs ' + iconBoxBg;
+      document.getElementById('wsModalIcon').className = iconClass;
+
+      const targetFile = data[type];
+      let listHtml = '';
+
+      if (targetFile) {
+        const cardBorder = isStudent ? 'border-amber-300 bg-amber-50/80' : 'border-rose-300 bg-rose-50/80';
+        const badgeBg = isStudent ? 'bg-amber-600 text-white' : 'bg-rose-600 text-white';
+        const previewBtnBg = isStudent ? 'border-amber-300 text-amber-900 hover:bg-amber-100/70' : 'border-rose-300 text-rose-900 hover:bg-rose-100/70';
+        const downloadBtnBg = isStudent ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white';
+
+        listHtml += '<div class="p-3.5 rounded-2xl ' + cardBorder + ' border-2 shadow-2xs space-y-2">' +
+          '<div class="flex items-center justify-between">' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="px-2 py-0.5 rounded-md text-[10px] font-black ' + badgeBg + '">推薦首選</span>' +
+              '<span class="font-bold text-slate-900 text-xs sm:text-sm">' + data.title + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="text-[11px] text-slate-500 leading-tight">' + data.desc + '</p>' +
+          '<div class="flex items-center gap-2 pt-1">' +
+            '<a href="' + targetFile + '" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-3 rounded-xl bg-white ' + previewBtnBg + ' border font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all">' +
+              '<i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>' +
+              '<span>線上預覽 (另開新分頁)</span>' +
+            '</a>' +
+            '<a href="' + targetFile + '" download class="py-1.5 px-3.5 rounded-xl ' + downloadBtnBg + ' font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="下載 PDF">' +
+              '<i class="fa-solid fa-download text-[10px]"></i>' +
+              '<span>下載</span>' +
+            '</a>' +
+          '</div>' +
+        '</div>';
+      }
+
+      // 如果有子項目（例如歌SONG臺灣的 3 首單曲）
+      if (data.songs && data.songs.length > 0) {
+        listHtml += '<div class="pt-2">' +
+          '<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">' +
+            '<span>單曲個別學習單 (' + data.songs.length + ' 首)</span>' +
+            '<span class="text-slate-400 font-normal text-[10px]">可獨立預覽或下載</span>' +
+          '</div>' +
+          '<div class="space-y-1.5">';
+
+        data.songs.forEach(function(song) {
+          const sFile = song[type];
+          listHtml += '<div class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 transition-all flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-2.5 min-w-0">' +
+              '<span class="w-5 h-5 rounded-full bg-white text-slate-700 border border-slate-200 text-[10px] font-bold flex items-center justify-center shrink-0">' + song.id + '</span>' +
+              '<div class="min-w-0">' +
+                '<span class="font-bold text-slate-800 text-xs truncate block">' + song.title + '</span>' +
+                '<span class="text-[10px] text-slate-400 truncate block">' + song.artist + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+              '<a href="' + sFile + '" target="_blank" rel="noopener noreferrer" class="py-1 px-2.5 rounded-lg bg-white hover:bg-slate-200/70 border border-slate-200 text-slate-700 font-medium text-xs flex items-center gap-1 transition-all" title="線上預覽">' +
+                '<i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>' +
+                '<span>預覽</span>' +
+              '</a>' +
+              '<a href="' + sFile + '" download class="py-1 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-medium text-xs flex items-center gap-1 transition-all" title="下載 PDF">' +
+                '<i class="fa-solid fa-download text-[10px]"></i>' +
+                '<span>下載</span>' +
+              '</a>' +
+            '</div>' +
+          '</div>';
+        });
+
+        listHtml += '</div></div>';
+      }
+
+      document.getElementById('wsModalList').innerHTML = listHtml;
+      const modal = document.getElementById('worksheetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWorksheetModal() {
+      const modal = document.getElementById('worksheetModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // 全單元學習單一鍵總覽 Modal
+    function openAllWorksheetsModal() {
+      const modal = document.getElementById('allWorksheetsModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeAllWorksheetsModal() {
+      const modal = document.getElementById('allWorksheetsModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = 'auto';
+      }
+    }
+  </script>
+
+  <!-- ==================== 單元學習單 Modal ==================== -->
+  <div id="worksheetModal" onclick="closeWorksheetModal()" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 transition-opacity">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100 relative space-y-4 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      
+      <!-- Close button -->
+      <button onclick="closeWorksheetModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-700 flex items-center justify-center transition-colors cursor-pointer" aria-label="關閉">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="flex items-center gap-3 pr-8">
+        <div id="wsModalIconBox" class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 shadow-xs bg-amber-100 text-amber-800">
+          <i id="wsModalIcon" class="fa-solid fa-file-pen"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="wsModalBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">單元</span>
+            <span id="wsModalTypeTag" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white">學用學習單</span>
+          </div>
+          <h3 id="wsModalTitle" class="text-lg sm:text-xl font-serif font-bold text-slate-900 mt-1 truncate">學習單線上預覽與下載</h3>
+        </div>
+      </div>
+
+      <!-- Hint banner -->
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center justify-between gap-2">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-regular fa-lightbulb text-amber-500"></i>
+          點擊「線上預覽」另開分頁檢視，點擊「下載」儲存 PDF。
+        </span>
+        <span class="text-[10px] text-slate-400 font-mono shrink-0">PDF 格式</span>
+      </div>
+
+      <!-- Worksheets Container -->
+      <div id="wsModalList" class="space-y-2.5">
+        <!-- Dynamically rendered -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-[11px] text-slate-400">閱思龍門專用教材</span>
+        <button onclick="closeWorksheetModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer">
+          關閉視窗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 全六大單元學習單一鍵總覽 Modal ==================== -->
+  <div id="allWorksheetsModal" onclick="closeAllWorksheetsModal()" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 transition-opacity">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-100 relative space-y-4 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      
+      <!-- Close button -->
+      <button onclick="closeAllWorksheetsModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-700 flex items-center justify-center transition-colors cursor-pointer" aria-label="關閉">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="flex items-center gap-3 pr-8">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 shadow-xs bg-amber-500 text-white">
+          <i class="fa-solid fa-folder-open"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">八年級下學期</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-white">全套學習單</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-serif font-bold text-slate-900 mt-1">
+            八下【看見臺灣】六大單元學習單總覽
+          </h3>
+        </div>
+      </div>
+
+      <!-- Hint banner -->
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center justify-between gap-2">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-regular fa-lightbulb text-amber-500"></i>
+          點擊「線上預覽」立即於新分頁開啟，點擊「下載」儲存各單元 PDF 檔案。
+        </span>
+        <span class="text-[10px] text-slate-400 font-mono shrink-0">6 大單元全收錄</span>
+      </div>
+
+      <!-- 6 大單元清單 -->
+      <div class="space-y-3">
+        
+        <!-- 01 歌 SONG 臺灣 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+              <span class="font-bold text-slate-900 text-sm">歌 SONG 臺灣 全單元學習單</span>
+            </div>
+            <span class="text-[11px] text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full font-semibold">音樂地誌</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-tight">全單元三首曲目合輯・歌詞挖洞・田字格注音・台羅拼音與深層探究學習單</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="worksheets/worksheet-01-gesong-taiwan-student.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-3 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all">
+              <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+              <span>學用線上預覽</span>
+            </a>
+            <a href="worksheets/worksheet-01-gesong-taiwan-student.pdf" download class="py-1.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition-all" title="下載學用PDF">
+              <i class="fa-solid fa-download text-xs"></i>
+              <span>學用下載</span>
+            </a>
+            <a href="worksheets/worksheet-01-gesong-taiwan-teacher.pdf" target="_blank" rel="noopener noreferrer" class="py-1.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-800 font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition-all" title="教用預覽">
+              <i class="fa-solid fa-graduation-cap text-rose-600 text-xs"></i>
+              <span>教用版</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 02 圖解臺灣 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-300 transition-all space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+              <span class="font-bold text-slate-900 text-sm">圖解臺灣 全單元學習單</span>
+            </div>
+            <span class="text-[11px] text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full font-semibold">圖像組織</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-tight">五大思維圖表（心智圖／魚骨圖／文氏圖／時間軸／九宮格）與博覽會攤位設計素材</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="worksheets/worksheet-02-tujie-taiwan-student.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-3 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all">
+              <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+              <span>學用線上預覽</span>
+            </a>
+            <a href="worksheets/worksheet-02-tujie-taiwan-student.pdf" download class="py-1.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition-all" title="下載學用PDF">
+              <i class="fa-solid fa-download text-xs"></i>
+              <span>學用下載</span>
+            </a>
+            <a href="worksheets/worksheet-02-tujie-taiwan-teacher.pdf" target="_blank" rel="noopener noreferrer" class="py-1.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-800 font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition-all" title="教用預覽">
+              <i class="fa-solid fa-graduation-cap text-rose-600 text-xs"></i>
+              <span>教用版</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 03 寶島戀真情 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition-all space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+              <span class="font-bold text-slate-900 text-sm">寶島戀真情《我的家鄉味》學習單</span>
+            </div>
+            <span class="text-[11px] text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full font-semibold">詠物抒情</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-tight">臺灣在地美食探索・詠物三層面構思表・五感摹寫與五步寫作鷹架學習單</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="worksheets/worksheet-03-baodao-love-student.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-3 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              <span>線上預覽 (另開新分頁)</span>
+            </a>
+            <a href="worksheets/worksheet-03-baodao-love-student.pdf" download class="py-1.5 px-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="下載 PDF">
+              <i class="fa-solid fa-download text-[10px]"></i>
+              <span>下載 PDF</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 04 臺灣文青打卡趣 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-purple-300 transition-all space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+              <span class="font-bold text-slate-900 text-sm">臺灣文青打卡趣 全單元學習單</span>
+            </div>
+            <span class="text-[11px] text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full font-semibold">文學地景</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-tight">五部《飛閱文學地景》賞析・修辭解析・臺灣行政區地圖標記與進階海報美編實作</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="worksheets/worksheet-04-wenchin-taiwan-student.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-3 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all">
+              <i class="fa-solid fa-file-pen text-amber-600 text-xs"></i>
+              <span>學用線上預覽</span>
+            </a>
+            <a href="worksheets/worksheet-04-wenchin-taiwan-student.pdf" download class="py-1.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition-all" title="下載學用PDF">
+              <i class="fa-solid fa-download text-xs"></i>
+              <span>學用下載</span>
+            </a>
+            <a href="worksheets/worksheet-04-wenchin-taiwan-teacher.pdf" target="_blank" rel="noopener noreferrer" class="py-1.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-800 font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition-all" title="教用預覽">
+              <i class="fa-solid fa-graduation-cap text-rose-600 text-xs"></i>
+              <span>教用版</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 05 探究臺灣 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-300 transition-all space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">5</span>
+              <span class="font-bold text-slate-900 text-sm">探究臺灣 數位閱讀與布展規劃學習單</span>
+            </div>
+            <span class="text-[11px] text-teal-700 bg-teal-100 px-2 py-0.5 rounded-full font-semibold">問題定義</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-tight">六何法（5W1H）議題拆解・小組探究架構藍圖與臺灣博覽會攤位布展企劃</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="worksheets/worksheet-05-tanjiu-taiwan-student.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-3 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              <span>線上預覽 (另開新分頁)</span>
+            </a>
+            <a href="worksheets/worksheet-05-tanjiu-taiwan-student.pdf" download class="py-1.5 px-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="下載 PDF">
+              <i class="fa-solid fa-download text-[10px]"></i>
+              <span>下載 PDF</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 06 臺灣議言堂 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition-all space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">6</span>
+              <span class="font-bold text-slate-900 text-sm">臺灣議言堂《從一則新聞談起》學習單</span>
+            </div>
+            <span class="text-[11px] text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full font-semibold">時事論說</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-tight">臺灣時事新聞剪裁・5W1H 客觀摘要・因事說理架構與論說文寫作鷹架</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="worksheets/worksheet-06-taiwan-forum-student.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-3 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              <span>線上預覽 (另開新分頁)</span>
+            </a>
+            <a href="worksheets/worksheet-06-taiwan-forum-student.pdf" download class="py-1.5 px-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all" title="下載 PDF">
+              <i class="fa-solid fa-download text-[10px]"></i>
+              <span>下載 PDF</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-[11px] text-slate-400">閱思龍門專用教材</span>
+        <button onclick="closeAllWorksheetsModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer">
+          關閉視窗
+        </button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
